@@ -1,8 +1,9 @@
 import { Globe } from "lucide-react";
 import Link from "next/link";
 import type { Locale } from "@/lib/format";
-import { localePath, type Strings } from "@/lib/i18n";
+import { localeName, localePath, locales, type Strings } from "@/lib/i18n";
 import About from "./About";
+import Flag from "./Flag";
 import styles from "./Nav.module.css";
 
 interface Props {
@@ -12,20 +13,35 @@ interface Props {
 }
 
 export default function Nav({ locale, strings: s, year }: Props) {
-  const other: Locale = locale === "en" ? "fr" : "en";
   return (
     <nav className={styles.nav}>
-      <Link
-        className={styles.language}
-        href={localePath[other]}
-        hrefLang={other}
-        lang={other}
-        title={s.nav.switchLanguage}
-        aria-label={s.nav.switchLanguage}
-      >
-        <Globe className={`icon ${styles.globe}`} aria-hidden />
-        <span aria-hidden>{locale === "en" ? "🇬🇧" : "🇫🇷"}</span>
-      </Link>
+      {/* A <details> menu of plain links, so it works without JavaScript. */}
+      <details className={styles.menu}>
+        <summary
+          className={styles.language}
+          title={s.nav.language}
+          aria-label={`${s.nav.language}: ${localeName[locale]}`}
+        >
+          <Globe className={`icon ${styles.globe}`} aria-hidden />
+          <Flag locale={locale} />
+        </summary>
+        <ul className={styles.list}>
+          {locales.map((l) => (
+            <li key={l}>
+              <Link
+                className={styles.item}
+                href={localePath[l]}
+                hrefLang={l}
+                lang={l}
+                aria-current={l === locale ? "page" : undefined}
+              >
+                <Flag locale={l} />
+                {localeName[l]}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </details>
       <About strings={s} year={year} />
     </nav>
   );

@@ -36,7 +36,7 @@
     border 0.2s ease;
   cursor: pointer;
 }
-.language span {
+.language :global(.flag) {
   margin-left: 5px;
 }
 .globe {
@@ -48,4 +48,57 @@
 }
 .language:hover .globe {
   opacity: 1;
+}
+.menu {
+  position: relative;
+}
+.menu summary {
+  list-style: none;
+}
+.menu summary::-webkit-details-marker {
+  display: none;
+}
+.menu[open] .language {
+  border-color: var(--blue-dark-50);
+  background-color: var(--blue-light-translucent);
+}
+.list {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 10;
+  /* Size to the longest name, not to the narrow button it hangs from. */
+  width: max-content;
+  margin: 0;
+  padding: 4px;
+  list-style: none;
+  background: #fff;
+  border: solid 1.5px var(--blue-dark-30);
+  border-radius: 4px;
+  box-shadow: 0 4px 12px var(--blue-dark-30);
+}
+@media (min-width: 768px) {
+  .list {
+    left: auto;
+    right: 0;
+  }
+}
+.item {
+  display: flex;
+  align-items: center;
+  padding: 6px 10px;
+  border-radius: 3px;
+  color: var(--blue-dark);
+  text-decoration: none;
+  white-space: nowrap;
+}
+/* A margin, not a flex gap: Safari leaves the gap out when sizing the list. */
+.item :global(.flag) {
+  margin-right: 8px;
+}
+.item:hover {
+  background-color: var(--blue-light-translucent);
+}
+.item[aria-current="page"] {
+  font-weight: 600;
 }

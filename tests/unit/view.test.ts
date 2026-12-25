@@ -243,6 +243,11 @@ describe("chart", () => {
     }
   });
 
+  it("formats axis numbers in the page language", () => {
+    expect(chartConfig(plan, pbp2023, strings.de, "de").options.locale).toBe("de");
+    expect(chartConfig(plan, pbp2023, en, "en").options.locale).toBe("en");
+  });
+
   it("labels the limit line for the chosen wave", () => {
     const p84 = computePlan(pbp2023, settings({ waveId: "W" }));
     expect(chartConfig(p84, pbp2023, fr, "fr").data.datasets[1]!.label).toBe(

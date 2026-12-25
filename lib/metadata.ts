@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { currentEvent } from "@/data/events";
 import { fill, type Locale } from "./format";
-import { localePath, strings } from "./i18n";
+import { localePath, ogLocale, strings } from "./i18n";
 
 export const SITE_URL = "https://pbpcalc.com";
 
@@ -17,14 +17,14 @@ export function pageMetadata(locale: Locale): Metadata {
     keywords: fill(s.meta.keywords, values),
     alternates: {
       canonical: localePath[locale],
-      languages: { en: localePath.en, fr: localePath.fr },
+      languages: localePath,
     },
     openGraph: {
       title,
       description,
       type: "website",
       url: localePath[locale],
-      locale: locale === "fr" ? "fr_FR" : "en_US",
+      locale: ogLocale[locale],
       images: ["/og-image.png"],
     },
     twitter: {

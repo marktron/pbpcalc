@@ -42,6 +42,15 @@ h6 {
   overflow-wrap: break-word;
 }
 
+/* SVG country flags, see components/Flag.tsx. */
+.flag {
+  display: inline-block;
+  vertical-align: -1px;
+  border-radius: 2px;
+  box-shadow: 0 0 0 0.5px rgba(47, 57, 87, 0.3);
+  flex-shrink: 0;
+}
+
 :root {
   --black: rgba(0, 0, 0, 0.8);
   --blue-light: rgba(43, 198, 235, 1);

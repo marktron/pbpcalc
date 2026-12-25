@@ -277,6 +277,8 @@ export function chartConfig(
       ],
     },
     options: {
+      // Axis numbers follow the page language, e.g. "1.000" in German.
+      locale,
       responsive: true,
       maintainAspectRatio: false,
       scales: {

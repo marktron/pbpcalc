@@ -16,7 +16,7 @@ export const fr: Strings = {
     madeBy: "Créé au Canada par",
   },
   nav: {
-    switchLanguage: "Switch to English",
+    language: "Langue",
     about: "À propos de nous",
     close: "Fermer",
   },

@@ -16,7 +16,7 @@ export const en = {
     madeBy: "Made in Canada by",
   },
   nav: {
-    switchLanguage: "Passer en français",
+    language: "Language",
     about: "About",
     close: "Close",
   },
