@@ -58,6 +58,7 @@ export const en = {
     overLimit: "Over the {0} hour limit",
     arrival: "Arrival",
     arrivalTime: "Arrival Time",
+    timeInHand: "Time in Hand",
     hoursAtCtrl: "Hours at Control",
     departure: "Departure",
     departureTime: "Departure Time",

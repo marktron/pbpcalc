@@ -58,6 +58,7 @@ export const fr: Strings = {
     overLimit: "Au-delà du délai de {0} heures",
     arrival: "Arrivée",
     arrivalTime: "Heure d'arrivée",
+    timeInHand: "Marge de temps",
     hoursAtCtrl: "Heures au contrôle",
     departure: "Départ",
     departureTime: "Heure de départ",

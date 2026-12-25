@@ -97,6 +97,13 @@ export interface TableRow {
   arrival: string | null;
   /** Null at the finish. */
   departure: string | null;
+  /**
+   * Closing time minus arrival, e.g. "05:40", with ≈ while the closing time
+   * is estimated. Null at the start.
+   */
+  timeInHand: string | null;
+  /** The rider arrives after the stop has closed. */
+  behind: boolean;
   /** "Control closed at 06:59" or the over-limit message, when late. */
   warning: string | null;
 }
@@ -138,6 +145,10 @@ export function tableRows(plan: Plan, s: Strings, locale: Locale): TableRow[] {
       elapsed: formatDuration(row.arrivalHours),
       arrival,
       departure,
+      timeInHand: isStart
+        ? null
+        : approx(row) + formatDuration(row.timeInHandHours),
+      behind: !isStart && formatDuration(row.timeInHandHours).startsWith("-"),
       warning,
     };
   });

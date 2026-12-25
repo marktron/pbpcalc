@@ -38,6 +38,15 @@ describe("TimingTable with published closing times (2023)", () => {
     ).not.toBeInTheDocument();
   });
 
+  it("shows time in hand at each stop after the start", () => {
+    renderTable(20);
+    expect(screen.getByRole("columnheader", { name: "Time in Hand" })).toBeInTheDocument();
+    expect(
+      within(screen.getByTestId("row-villaines-la-juhel-out")).getByText("02:50"),
+    ).toBeInTheDocument();
+    expect(within(screen.getByTestId("row-finish")).getByText("20:00")).toBeInTheDocument();
+  });
+
   it("flags a finish over the time limit", () => {
     renderTable(15, 1);
     expect(

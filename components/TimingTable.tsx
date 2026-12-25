@@ -75,12 +75,13 @@ export default function TimingTable({
         <div className={`${styles.headerCell} ${styles.center}`} role="columnheader">{t.speed}</div>
         <div className={`${styles.headerCell} ${styles.left}`} role="columnheader">{t.elapsedTime}</div>
         <div className={`${styles.headerCell} ${styles.left} ${styles.grow}`} role="columnheader">{t.control}</div>
-        <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.arrival}</div>
+        <div className={`${styles.headerCell} ${styles.right} ${styles.wide}`} role="columnheader">{t.arrival}</div>
+        <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.timeInHand}</div>
         <div className={`${styles.headerCell} ${styles.center} ${styles.wide}`} role="columnheader">{t.hoursAtCtrl}</div>
-        <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.departure}</div>
+        <div className={`${styles.headerCell} ${styles.right} ${styles.wide}`} role="columnheader">{t.departure}</div>
       </div>
       {tableRows(plan, s, locale).map(
-        ({ row, isStart, isFinish, elapsed, arrival, departure, warning }) => {
+        ({ row, isStart, isFinish, elapsed, arrival, departure, timeInHand, behind, warning }) => {
           const { stop } = row;
           const override = state.overrides[stop.id];
           return (
@@ -126,6 +127,13 @@ export default function TimingTable({
                     {arrival}
                   </>
                 )}
+              </div>
+              <div
+                className={`${styles.cell} ${styles.inHand} ${behind ? styles.behind : ""}`}
+                role="cell"
+                data-label={t.timeInHand}
+              >
+                {timeInHand}
               </div>
               <div className={`${styles.cell} ${styles.stopTime}`} role="cell" data-label={t.hoursAtCtrl}>
                 {!isStart && !isFinish && (

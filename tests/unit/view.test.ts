@@ -92,6 +92,31 @@ describe("timing table rows", () => {
     expect(villaines.warning).toMatch(/^Control closed at ≈ \d\d:\d\d$/);
   });
 
+  it("gives time in hand at arrival, blank at the start", () => {
+    const rows = tableRows(computePlan(pbp2023, settings()), en, "en");
+    expect(rows[0]!.timeInHand).toBeNull();
+    expect(rows[0]!.behind).toBe(false);
+    // Villaines closes at 13:29 elapsed; arrival at 20 km/h is 10:39.
+    expect(rows[2]!.timeInHand).toBe("02:50");
+    expect(rows[2]!.behind).toBe(false);
+    // The finish is measured against the time limit: 90 h minus 70 h.
+    expect(rows.at(-1)!.timeInHand).toBe("20:00");
+  });
+
+  it("shows negative time in hand when the rider arrives after closing", () => {
+    const rows = tableRows(computePlan(pbp2023, settings({ avgSpeedKmh: 12 })), en, "en");
+    const villaines = rows.find((r) => r.row.stop.id === "villaines-la-juhel-out")!;
+    expect(villaines.timeInHand).toMatch(/^-\d\d:\d\d$/);
+    expect(villaines.behind).toBe(true);
+  });
+
+  it("marks time in hand against an estimated closing time", () => {
+    const rows = tableRows(computePlan(pbp2027, settings({ waveId: "sun-1745" })), en, "en");
+    expect(rows.find((r) => r.row.stop.id === "brest")!.timeInHand).toMatch(/^≈ \d\d:\d\d$/);
+    // The finish closes at the time limit, which is not an estimate.
+    expect(rows.at(-1)!.timeInHand).toMatch(/^\d\d:\d\d$/);
+  });
+
   it("warns at the finish when over the limit", () => {
     const rows = tableRows(
       computePlan(pbp2023, settings({ avgSpeedKmh: 15, avgStopHours: 1 })),
