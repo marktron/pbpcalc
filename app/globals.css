@@ -61,6 +61,8 @@ h6 {
   --blue-dark-translucent: rgba(47, 57, 87, 0.6);
   --blue-light-translucent: rgba(43, 198, 235, 0.2);
   --red: rgba(239, 69, 101, 1);
+  /* Red dark enough for text: 4.5:1 or better on white, striped and hovered rows. */
+  --red-text: rgb(201, 35, 74);
   --red-translucent: rgba(239, 69, 101, 0.1);
   --white: rgba(255, 255, 254, 0.9);
   --gray-light: rgba(175, 181, 188, 1);
@@ -103,4 +105,20 @@ body {
   color: var(--blue-dark);
   background: var(--blue-light-translucent);
   border-bottom-color: var(--blue-light-translucent);
+}
+
+/* A visible keyboard focus ring on every control. */
+:focus-visible {
+  outline: 2px solid var(--blue-med);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
 }

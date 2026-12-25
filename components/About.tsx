@@ -22,12 +22,31 @@ const External = ({ href, children }: { href: string; children: ReactNode }) => 
 
 export default function About({ strings: s, year }: { strings: Strings; year: number }) {
   const [open, setOpen] = useState(false);
-  const content = useRef<HTMLDivElement>(null);
+  const dialog = useRef<HTMLDialogElement>(null);
+
+  // A native modal <dialog>: the browser moves focus in, keeps Tab inside,
+  // closes on Escape and hands focus back to the button afterwards.
+  useEffect(() => {
+    const el = dialog.current;
+    if (!open || !el) return;
+    if (typeof el.showModal === "function") {
+      if (!el.open) el.showModal();
+    } else {
+      el.setAttribute("open", "");
+    }
+  }, [open]);
+
+  // Closing through the element, not just unmounting it, is what returns focus.
+  const close = () => {
+    const el = dialog.current;
+    if (el?.open && typeof el.close === "function") el.close();
+    setOpen(false);
+  };
 
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") close();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
@@ -48,26 +67,24 @@ export default function About({ strings: s, year }: { strings: Strings; year: nu
         <CircleHelp className="icon" aria-hidden />
       </button>
       {open && (
-        <div
+        <dialog
           className={styles.modal}
+          ref={dialog}
+          aria-labelledby="about-title"
+          onClose={() => setOpen(false)}
           onClick={(e) => {
-            if (!content.current?.contains(e.target as Node)) setOpen(false);
+            // A click on the dialog itself is a click on the backdrop.
+            if (e.target === e.currentTarget) close();
           }}
         >
-          <div
-            className={styles.content}
-            ref={content}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="about-title"
-          >
+          <div className={styles.content}>
             <div className={styles.header}>
               <h2 id="about-title">{s.about.title}</h2>
               <button
                 type="button"
                 className={styles.close}
                 aria-label={s.nav.close}
-                onClick={() => setOpen(false)}
+                onClick={close}
               >
                 <X className="icon" aria-hidden />
               </button>
@@ -108,7 +125,7 @@ export default function About({ strings: s, year }: { strings: Strings; year: nu
               </p>
             </div>
           </div>
-        </div>
+        </dialog>
       )}
     </>
   );

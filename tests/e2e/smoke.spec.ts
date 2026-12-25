@@ -114,12 +114,92 @@ for (const [path, lang, title, day, stopLabel] of [
   });
 }
 
-test("opens and closes the about dialog", async ({ page }) => {
+test("opens and closes the about dialog, keeping keyboard focus where it belongs", async ({
+  page,
+}) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "About" }).click();
-  await expect(page.getByRole("dialog", { name: "About this site" })).toBeVisible();
+  const about = page.getByRole("button", { name: "About" });
+  await about.click();
+  const dialog = page.getByRole("dialog", { name: "About this site" });
+  await expect(dialog).toBeVisible();
+
+  // Focus moves into the dialog and Tab cannot leave it for the page behind.
+  const focusInDialog = () =>
+    page.evaluate(() => !!document.activeElement?.closest("dialog"));
+  expect(await focusInDialog()).toBe(true);
+  for (let i = 0; i < 12; i++) {
+    await page.keyboard.press("Tab");
+    // Either inside the dialog, or on <body> while focus is in the browser's own UI.
+    expect(
+      await page.evaluate(() => {
+        const el = document.activeElement;
+        return el === document.body || !!el?.closest("dialog");
+      }),
+    ).toBe(true);
+  }
+
   await page.keyboard.press("Escape");
   await expect(page.getByRole("dialog")).toHaveCount(0);
+  await expect(about).toBeFocused();
+
+  // The close button and a click on the backdrop also close it.
+  await about.click();
+  await dialog.getByRole("button", { name: "Close" }).click();
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+  await about.click();
+  await page.mouse.click(5, 5);
+  await expect(page.getByRole("dialog")).toHaveCount(0);
+});
+
+test("closes the language menu on Escape and on a click outside", async ({ page }) => {
+  await page.goto("/");
+  const menu = page.locator("nav details");
+  const button = page.getByLabel("Language: English");
+  await button.click();
+  await expect(menu).toHaveAttribute("open", "");
+  await page.keyboard.press("Escape");
+  await expect(menu).not.toHaveAttribute("open", "");
+  await expect(button).toBeFocused();
+
+  await button.click();
+  await page.locator("h1").click();
+  await expect(menu).not.toHaveAttribute("open", "");
+});
+
+test("has no accessibility violations axe can detect", async ({ page }) => {
+  const scan = async () => {
+    await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+    return page.evaluate(async () => {
+      const axe = (window as unknown as { axe: { run: (...a: unknown[]) => Promise<{ violations: { id: string; nodes: unknown[] }[] }> } }).axe;
+      const result = await axe.run(document, {
+        runOnly: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa", "best-practice"],
+      });
+      return result.violations.map((v) => `${v.id} (${v.nodes.length})`);
+    });
+  };
+  await page.goto("/");
+  expect(await scan()).toEqual([]);
+
+  // A plan that is late everywhere shows every warning style.
+  await page.getByLabel("Speed (km/h)").fill("12");
+  await page.getByLabel("Speed (km/h)").blur();
+  await expect(row(page, "brest")).toContainText("Control closed at");
+  expect(await scan()).toEqual([]);
+
+  await page.getByLabel("Language: English").click();
+  expect(await scan()).toEqual([]);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "About" }).click();
+  expect(await scan()).toEqual([]);
+});
+
+test("turns off CSS transitions when the system asks for reduced motion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const transition = await page
+    .getByRole("button", { name: "About" })
+    .evaluate((el) => getComputedStyle(el).transitionDuration);
+  expect(transition).toBe("0s");
 });
 
 test("has correct social metadata", async ({ page }) => {

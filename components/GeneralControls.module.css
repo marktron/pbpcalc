@@ -25,7 +25,6 @@
   padding: 2px;
   font-weight: 400;
   transition: border 0.2s ease;
-  outline: none;
   border-radius: 5px;
 }
 .panel input:focus,
