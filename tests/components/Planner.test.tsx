@@ -134,14 +134,10 @@ describe("Planner", () => {
     expect((screen.getByLabelText("Time at Controls (hours)") as HTMLInputElement).value).toBe("0.75");
   });
 
-  it("shows the instructions until dismissed, and remembers that", async () => {
-    const first = render(<Planner locale="en" />);
-    expect(screen.getByText(/^Instructions:/)).toBeInTheDocument();
-    await user.click(screen.getByRole("button", { name: "Close" }));
-    expect(screen.queryByText(/^Instructions:/)).not.toBeInTheDocument();
-    first.unmount();
+  it("always shows the instructions, with no button to dismiss them", () => {
     render(<Planner locale="en" />);
-    expect(screen.queryByText(/^Instructions:/)).not.toBeInTheDocument();
+    expect(screen.getByText(/^Instructions:/)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Close" })).not.toBeInTheDocument();
   });
 
   it("renders in French, including input labels and day names", () => {

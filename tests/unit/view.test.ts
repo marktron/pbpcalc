@@ -9,6 +9,8 @@ import {
   tableRows,
   tooltipText,
   waveGroups,
+  summary,
+  visibleTicks,
 } from "@/lib/view";
 
 const en = strings.en;
@@ -132,6 +134,35 @@ describe("timing table rows", () => {
   });
 });
 
+describe("summary", () => {
+  it("gives the finish, elapsed time and time in hand", () => {
+    const plan = computePlan(pbp2023, settings());
+    expect(summary(plan, "en")).toEqual({
+      finish: "Wed 15:30",
+      elapsed: "70:00",
+      inHand: "20:00",
+      overLimit: false,
+    });
+  });
+
+  it("shows a late plan as over the limit with a negative margin", () => {
+    const plan = computePlan(pbp2023, settings({ avgSpeedKmh: 15, avgStopHours: 1 }));
+    const result = summary(plan, "fr");
+    expect(result.overLimit).toBe(true);
+    expect(result.inHand).toMatch(/^-\d\d:\d\d$/);
+    expect(result.finish).toMatch(/^[a-zé]+\. \d\d:\d\d$/);
+  });
+});
+
+describe("closing time hints in the table", () => {
+  it("says when each stop closes, except the start and the finish", () => {
+    const rows = tableRows(computePlan(pbp2023, settings()), en, "en");
+    expect(rows[0]!.closes).toBeNull();
+    expect(rows[2]!.closes).toBe("Control closes: Mon 06:59");
+    expect(rows.at(-1)!.closes).toBeNull();
+  });
+});
+
 describe("distance labels", () => {
   it("marks placeholder distances", () => {
     const plan = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
@@ -214,7 +245,6 @@ describe("chart", () => {
     const scales = options.scales as Record<string, { max: number }>;
     expect(scales.x!.max).toBe(1220);
     expect(scales.y!.max).toBe(90);
-    expect(data.datasets[1]!.label).toBe("90 Hour Average");
     expect(data.datasets[1]!.data.at(-1)).toMatchObject({ x: 1220, y: 90 });
 
     const slow = computePlan(pbp2023, settings({ avgSpeedKmh: 15, avgStopHours: 1 }));
@@ -248,11 +278,96 @@ describe("chart", () => {
     expect(chartConfig(plan, pbp2023, en, "en").options.locale).toBe("en");
   });
 
-  it("labels the limit line for the chosen wave", () => {
+  it("draws the closing times as the line to stay under", () => {
+    const line = chartConfig(plan, pbp2023, en, "en").data.datasets[1]!;
+    expect(line.label).toBe("Control closing times");
+    // The start, then every stop at its 90 hour closing time.
+    expect(line.data).toHaveLength(pbp2023.stops.length);
+    expect(line.data[0]).toMatchObject({ x: 0, y: 0 });
+    expect(line.data[2]).toMatchObject({ x: 203, y: 809 / 60 });
+    expect(line.data.at(-1)).toMatchObject({ x: 1220, y: 90 });
+
     const p84 = computePlan(pbp2023, settings({ waveId: "W" }));
-    expect(chartConfig(p84, pbp2023, fr, "fr").data.datasets[1]!.label).toBe(
-      "Moyenne de 84 heures",
+    const line84 = chartConfig(p84, pbp2023, fr, "fr").data.datasets[1]!;
+    expect(line84.label).toBe("Fermeture des contrôles");
+    expect(line84.data[2]).toMatchObject({ x: 203, y: 744 / 60 });
+    expect(line84.data.at(-1)).toMatchObject({ x: 1220, y: 84 });
+  });
+
+  it("marks the closing line as estimated while the times are estimates", () => {
+    const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    expect(chartConfig(p27, pbp2027, en, "en").data.datasets[1]!.label).toBe(
+      "≈ Control closing times",
     );
+  });
+
+  it("falls back to a straight average when there are no closing times at all", () => {
+    const bare = { ...pbp2027, closingReference: undefined };
+    const p84 = computePlan(bare, settings({ waveId: "mon-0500" }));
+    const line = chartConfig(p84, bare, fr, "fr").data.datasets[1]!;
+    expect(line.label).toBe("Moyenne de 84 heures");
+    expect(line.data).toEqual([
+      { x: 0, y: 0, rowIndex: -1, kind: "departure" },
+      { x: 1220, y: 84, rowIndex: -1, kind: "arrival" },
+    ]);
+  });
+
+  it("puts a tick at every stop on both x axes: distances above, towns below", () => {
+    const { options } = chartConfig(plan, pbp2023, en, "en");
+    const { x, towns } = options.scales as Record<string, any>;
+    for (const scale of [x, towns]) {
+      const axis = { ticks: [] as { value: number }[] };
+      scale.afterBuildTicks(axis);
+      expect(axis.ticks.map((tick) => tick.value)).toEqual(pbp2023.stops.map((s) => s.distanceKm));
+      expect(scale.max).toBe(1220);
+    }
+    expect(x.ticks.callback(604.3, 9)).toBe("604");
+    expect(towns.ticks.callback(604.3, 9)).toBe("Brest");
+    expect(towns.ticks.callback(0, 0)).toBe("Rambouillet");
+    // A narrow chart drops the town names and keeps the distances.
+    expect(towns.ticks.callback.call({ chart: { width: 360 } }, 604.3, 9)).toBe("");
+    expect(towns.ticks.callback.call({ chart: { width: 1100 } }, 604.3, 9)).toBe("Brest");
+  });
+
+  it("hides a tick label that would collide with its neighbour", () => {
+    const scale = {
+      chart: { width: 1100 },
+      ticks: [{ value: 0 }, { value: 100 }, { value: 110 }, { value: 300 }],
+      getPixelForValue: (value: number) => value,
+    };
+    const { x } = chartConfig(plan, pbp2023, en, "en").options.scales as Record<string, any>;
+    expect(scale.ticks.map((t, i) => x.ticks.callback.call(scale, t.value, i))).toEqual([
+      "0",
+      "100",
+      "",
+      "300",
+    ]);
+  });
+
+  it("gives both legend entries a line swatch", () => {
+    const { options, data } = chartConfig(plan, pbp2023, en, "en");
+    const chart = { data, isDatasetVisible: () => true };
+    const labels = (options.plugins!.legend!.labels as any).generateLabels(chart);
+    expect(labels.map((l: any) => [l.text, l.pointStyle, l.lineDash])).toEqual([
+      ["Projected Time", "line", []],
+      ["Control closing times", "line", [6, 4]],
+    ]);
+  });
+});
+
+describe("tick label thinning", () => {
+  it("keeps labels that are far enough apart", () => {
+    expect(visibleTicks([0, 50, 100], 30)).toEqual([true, true, true]);
+  });
+
+  it("drops a label too close to the one before it", () => {
+    expect(visibleTicks([0, 50, 60, 100], 30)).toEqual([true, true, false, true]);
+  });
+
+  it("always keeps the last label, at the cost of the one before", () => {
+    expect(visibleTicks([0, 50, 90, 100], 30)).toEqual([true, true, false, true]);
+    expect(visibleTicks([0], 30)).toEqual([true]);
+    expect(visibleTicks([], 30)).toEqual([]);
   });
 });
 

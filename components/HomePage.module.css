@@ -63,13 +63,12 @@
   max-width: 1400px;
   padding: 0 20px;
 }
+/* A note about the data, not an error: neutral, with a rule to set it apart. */
 .provisional {
-  border: solid 1px var(--red);
-  background-color: var(--red-translucent);
-  color: var(--black);
-  padding: 10px 20px;
-  border-radius: 5px;
-  margin-bottom: 20px;
+  border-left: solid 3px var(--gray-light);
+  font-size: 90%;
+  padding: 2px 0 2px 14px;
+  margin-bottom: 28px;
 }
 .footer {
   font-size: 80%;

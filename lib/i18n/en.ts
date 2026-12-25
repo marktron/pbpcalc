@@ -22,6 +22,12 @@ export const en = {
   },
   provisional:
     "Provisional: ACP has not yet published the full {year} route. Distances marked ≈ are placeholders, control closing times marked ≈ are estimated from the 2023 times, and start waves are shown by start time until wave letters are assigned.",
+  summary: {
+    label: "Your plan",
+    finish: "Finish",
+    elapsed: "Elapsed",
+    inHand: "Time in hand",
+  },
   chart: {
     xAxisLabel: "Kilometers",
     yAxisLabel: "Hours",
@@ -34,6 +40,7 @@ export const en = {
     projectedTime: "Projected Time",
     projectedFinishTime: "Projected Finish Time",
     limitAverage: "{0} Hour Average",
+    closingLine: "Control closing times",
     label: "Chart of projected elapsed time against distance",
   },
   instructions:

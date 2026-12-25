@@ -24,7 +24,8 @@ test("loads the English page with a plan and a drawn chart", async ({ page }) =>
     "2027 Paris–Brest–Paris Ride Calculator",
   );
   await expect(page.getByTestId(/^row-/)).toHaveCount(17);
-  await expect(page.getByTestId("projected-finish")).toHaveText(/Projected Finish Time – \d\d:\d\d/);
+  await expect(page.getByTestId("summary-elapsed")).toHaveText(/^\d\d:\d\d$/);
+  await expect(page.getByTestId("summary-in-hand")).toHaveText(/^\d\d:\d\d$/);
 
   // The chart actually painted something.
   const canvas = page.locator("canvas");
@@ -43,7 +44,7 @@ test("shows Paris time to a visitor in another timezone", async ({ page }) => {
 
 test("recalculates on input and keeps settings across a reload", async ({ page }) => {
   await page.goto("/");
-  const finish = page.getByTestId("projected-finish");
+  const finish = page.getByTestId("summary-elapsed");
   const before = await finish.textContent();
 
   await page.getByLabel("Starting Wave").selectOption("mon-0500");
@@ -183,7 +184,7 @@ test("has no accessibility violations axe can detect", async ({ page }) => {
   // A plan that is late everywhere shows every warning style.
   await page.getByLabel("Speed (km/h)").fill("12");
   await page.getByLabel("Speed (km/h)").blur();
-  await expect(row(page, "brest")).toContainText("Control closed at");
+  await expect(row(page, "brest").getByTitle(/Control closed at/)).toContainText(/-\d\d:\d\d/);
   expect(await scan()).toEqual([]);
 
   await page.getByLabel("Language: English").click();

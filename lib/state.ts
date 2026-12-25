@@ -6,9 +6,7 @@ import {
   type PlanSettings,
 } from "./plan";
 
-export interface PlannerState extends PlanSettings {
-  introDismissed: boolean;
-}
+export type PlannerState = PlanSettings;
 
 export const MAX_SPEED_KMH = 80;
 export const MAX_STOP_HOURS = 48;
@@ -24,7 +22,6 @@ export function defaultState(event: EventData): PlannerState {
     avgSpeedKmh: DEFAULT_SPEED_KMH,
     avgStopHours: DEFAULT_STOP_HOURS,
     overrides: {},
-    introDismissed: false,
   };
 }
 
@@ -39,8 +36,7 @@ export type Action =
       field: keyof Override;
       /** null clears the override so the general average applies again. */
       value: number | null;
-    }
-  | { type: "dismissIntro" };
+    };
 
 export function reducer(state: PlannerState, action: Action): PlannerState {
   switch (action.type) {
@@ -68,8 +64,6 @@ export function reducer(state: PlannerState, action: Action): PlannerState {
       else overrides[stopId] = next;
       return { ...state, overrides };
     }
-    case "dismissIntro":
-      return { ...state, introDismissed: true };
   }
 }
 
@@ -83,7 +77,6 @@ export const storageKey = (event: EventData) => `pbpcalc:${event.year}:v1`;
 export interface LegacyValues {
   avgSpeed?: string | null;
   avgCtrlTime?: string | null;
-  showIntroInstructions?: string | null;
 }
 
 export function serializeState(state: PlannerState): string {
@@ -112,7 +105,6 @@ export function restoreState(
         legacy.avgSpeed && isValidSpeed(speed) ? speed : base.avgSpeedKmh,
       avgStopHours:
         legacy.avgCtrlTime && isValidStop(stop) ? stop : base.avgStopHours,
-      introDismissed: legacy.showIntroInstructions === "false",
     };
   }
 
@@ -149,6 +141,5 @@ export function restoreState(
       ? stored.avgStopHours
       : base.avgStopHours,
     overrides,
-    introDismissed: stored.introDismissed === true,
   };
 }

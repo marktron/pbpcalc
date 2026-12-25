@@ -72,21 +72,21 @@ export default function TimingTable({
     <div className={styles.table} role="table">
       <div className={styles.header} role="row">
         <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.distance}</div>
+        <div className={`${styles.headerCell} ${styles.left}`} role="columnheader">{t.control}</div>
         <div className={`${styles.headerCell} ${styles.center}`} role="columnheader">{t.speed}</div>
-        <div className={`${styles.headerCell} ${styles.left}`} role="columnheader">{t.elapsedTime}</div>
-        <div className={`${styles.headerCell} ${styles.left} ${styles.grow}`} role="columnheader">{t.control}</div>
-        <div className={`${styles.headerCell} ${styles.right} ${styles.wide}`} role="columnheader">{t.arrival}</div>
+        <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.elapsedTime}</div>
+        <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.arrival}</div>
         <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.timeInHand}</div>
-        <div className={`${styles.headerCell} ${styles.center} ${styles.wide}`} role="columnheader">{t.hoursAtCtrl}</div>
-        <div className={`${styles.headerCell} ${styles.right} ${styles.wide}`} role="columnheader">{t.departure}</div>
+        <div className={`${styles.headerCell} ${styles.center}`} role="columnheader">{t.hoursAtCtrl}</div>
+        <div className={`${styles.headerCell} ${styles.right}`} role="columnheader">{t.departure}</div>
       </div>
       {tableRows(plan, s, locale).map(
-        ({ row, isStart, isFinish, elapsed, arrival, departure, timeInHand, behind, warning }) => {
+        ({ row, isStart, isFinish, elapsed, arrival, departure, timeInHand, behind, warning, closes }) => {
           const { stop } = row;
           const override = state.overrides[stop.id];
           return (
             <div
-              className={styles.row}
+              className={`${styles.row} ${!isStart && row.arrivalAtNight ? styles.night : ""}`}
               role="row"
               key={stop.id}
               data-testid={`row-${stop.id}`}
@@ -94,10 +94,13 @@ export default function TimingTable({
               <div
                 className={`${styles.cell} ${styles.distance}`}
                 role="cell"
-                data-label={t.distance}
                 title={stop.distanceConfirmed ? undefined : t.estimated}
               >
                 {distanceLabel(row)} km
+              </div>
+              <div className={`${styles.cell} ${styles.name}`} role="cell">
+                <StopIcon type={stop.type} strings={s} />
+                <strong>{stop.name}</strong>
               </div>
               <div className={`${styles.cell} ${styles.speed}`} role="cell" data-label={t.speedUnit}>
                 {!isStart && (
@@ -113,27 +116,24 @@ export default function TimingTable({
                 )}
               </div>
               <div className={`${styles.cell} ${styles.elapsed}`} role="cell" data-label={t.elapsedTime}>
-                {elapsed}
+                <span className={styles.value}>{elapsed}</span>
               </div>
-              <div className={`${styles.cell} ${styles.name}`} role="cell">
-                <StopIcon type={stop.type} strings={s} />
-                <strong>{stop.name}</strong>
-                {warning && <span className={styles.closed}>{warning}</span>}
-              </div>
-              <div className={`${styles.cell} ${styles.arrival}`} role="cell" data-label={t.arrivalTime}>
+              <div className={`${styles.cell} ${styles.arrival}`} role="cell" data-label={t.arrival}>
                 {arrival !== null && (
-                  <>
+                  <span className={styles.value}>
                     {row.arrivalAtNight && <NightIcon strings={s} />}
                     {arrival}
-                  </>
+                  </span>
                 )}
               </div>
+              {/* Hover or long-press shows when the stop closes, or that it has closed. */}
               <div
                 className={`${styles.cell} ${styles.inHand} ${behind ? styles.behind : ""}`}
                 role="cell"
                 data-label={t.timeInHand}
+                title={warning ?? closes ?? undefined}
               >
-                {timeInHand}
+                {timeInHand !== null && <span className={styles.value}>{timeInHand}</span>}
               </div>
               <div className={`${styles.cell} ${styles.stopTime}`} role="cell" data-label={t.hoursAtCtrl}>
                 {!isStart && !isFinish && (
@@ -148,12 +148,12 @@ export default function TimingTable({
                   />
                 )}
               </div>
-              <div className={`${styles.cell} ${styles.departure}`} role="cell" data-label={t.departureTime}>
+              <div className={`${styles.cell} ${styles.departure}`} role="cell" data-label={t.departure}>
                 {departure !== null && (
-                  <>
+                  <span className={styles.value}>
                     {row.departureAtNight && <NightIcon strings={s} />}
                     {departure}
-                  </>
+                  </span>
                 )}
               </div>
             </div>

@@ -54,13 +54,12 @@ describe("reducer", () => {
     expect(reducer(base, { type: "setAvgStop", value: 0 }).avgStopHours).toBe(0);
   });
 
-  it("updates wave, averages and the intro flag", () => {
+  it("updates wave and averages", () => {
     let s = reducer(base, { type: "setWave", waveId: "mon-0500" });
     s = reducer(s, { type: "setAvgSpeed", value: 23.5 });
     s = reducer(s, { type: "setAvgStop", value: 0.75 });
-    s = reducer(s, { type: "dismissIntro" });
     expect(s).toMatchObject({
-      waveId: "mon-0500", avgSpeedKmh: 23.5, avgStopHours: 0.75, introDismissed: true,
+      waveId: "mon-0500", avgSpeedKmh: 23.5, avgStopHours: 0.75,
     });
   });
 });
@@ -76,7 +75,6 @@ describe("persistence", () => {
       avgSpeedKmh: 22,
       avgStopHours: 0,
       overrides: { brest: { stopHours: 4, speedKmh: 17 }, pontivy: { stopHours: 0 } },
-      introDismissed: true,
     };
     expect(restoreState(serializeState(state), pbp2027)).toEqual(state);
   });
@@ -98,23 +96,22 @@ describe("persistence", () => {
         quedillac: { stopHours: 1 }, // not on the 2027 route
         pontivy: "nope",
       },
-      introDismissed: "yes",
+      introDismissed: true, // written by an earlier build, now ignored
     });
     expect(restoreState(raw, pbp2027)).toEqual({
       waveId: pbp2027.defaultWaveId,
       avgSpeedKmh: 20,
       avgStopHours: 1.25,
       overrides: { brest: { stopHours: 4 } },
-      introDismissed: false,
     });
   });
 
   it("carries the general pace over from the 2023 site on a first visit", () => {
     expect(
       restoreState(null, pbp2027, {
-        avgSpeed: "23.5", avgCtrlTime: "0.75", showIntroInstructions: "false",
+        avgSpeed: "23.5", avgCtrlTime: "0.75",
       }),
-    ).toEqual({ ...base, avgSpeedKmh: 23.5, avgStopHours: 0.75, introDismissed: true });
+    ).toEqual({ ...base, avgSpeedKmh: 23.5, avgStopHours: 0.75 });
   });
 
   it("ignores unusable 2023 values", () => {

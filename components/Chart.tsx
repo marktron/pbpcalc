@@ -14,7 +14,7 @@ import { useMemo, useSyncExternalStore } from "react";
 import { Scatter } from "react-chartjs-2";
 import { workSans } from "@/app/fonts";
 import type { EventData } from "@/data/events/types";
-import { formatDuration, type Locale } from "@/lib/format";
+import type { Locale } from "@/lib/format";
 import type { Strings } from "@/lib/i18n";
 import type { Plan } from "@/lib/plan";
 import { chartConfig, colors } from "@/lib/view";
@@ -63,18 +63,8 @@ export default function Chart({ plan, event, strings, locale }: Props) {
     return config;
   }, [plan, event, strings, locale, reducedMotion]);
   return (
-    <>
-      <div className={styles.wrapper}>
-        <Scatter
-          data={data}
-          options={options}
-          role="img"
-          aria-label={strings.chart.label}
-        />
-      </div>
-      <p className={styles.projection} data-testid="projected-finish">
-        {strings.chart.projectedFinishTime} – {formatDuration(plan.finishHours)}
-      </p>
-    </>
+    <div className={styles.wrapper}>
+      <Scatter data={data} options={options} role="img" aria-label={strings.chart.label} />
+    </div>
   );
 }

@@ -5,14 +5,15 @@
 .table :global(.icon) {
   margin-right: 6px;
 }
+/* White with a clear border, so the fields read as something you can type in. */
 .table input {
-  border: solid 1px var(--gray-med-translucent);
+  border: solid 1px var(--gray-light);
   border-radius: 5px;
   padding: 2px;
-  background-color: var(--gray-light-translucent);
+  background-color: #fff;
   width: 100%;
   max-width: 60px;
-  color: var(--gray-med);
+  color: var(--blue-dark);
   appearance: none;
   text-align: center;
   transition: border 0.2s ease;
@@ -20,10 +21,17 @@
 /* An empty field means "use the general setting", shown as the placeholder. */
 .table input::placeholder {
   color: var(--gray-med);
-  opacity: 0.75;
+  opacity: 1;
 }
+.table input:hover,
 .table input:focus {
-  border-color: var(--gray-light);
+  border-color: var(--gray-med);
+}
+/* A leg or stop the rider has set by hand stands out from the defaults. */
+.table input:not(:placeholder-shown) {
+  border-color: var(--blue-med);
+  box-shadow: inset 0 0 0 1px var(--blue-med);
+  font-weight: 600;
 }
 .table strong {
   font-weight: 600;
@@ -33,77 +41,114 @@
   display: none;
 }
 
+/*
+ * Narrow layout: each stop is a compact block of four short lines.
+ *   town            distance
+ *   arrival      time in hand
+ *   departure         elapsed
+ *   speed       hours at stop
+ */
 .row {
-  border: solid 1px var(--gray-light);
-  border-radius: 6px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  margin-top: 20px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-areas:
+    "town town"
+    "arrival inHand"
+    "departure elapsed"
+    "speed stopTime";
+  column-gap: 12px;
+  row-gap: 4px;
+  padding: 12px 8px;
+  border-top: solid 1px var(--gray-light);
 }
-.cell {
-  padding: 6px 12px;
-  width: 100%;
-  text-align: center;
+/* Arrivals in the dark share the chart's night tint. */
+.night {
+  background: var(--night-tint);
 }
 .cell:empty {
   display: none;
 }
-/* Phone layout: each value carries its own label. */
 .cell[data-label]::before {
-  content: attr(data-label) ": ";
+  content: attr(data-label) " ";
+  font-size: 85%;
+  color: var(--gray-med);
 }
+/* The town takes the whole first line; the distance sits at its right end. */
 .name {
-  order: 1;
-  flex-grow: 1;
-  background-color: var(--blue-dark);
-  color: var(--white);
-  border-radius: 6px 6px 0 0;
+  grid-row: 1;
+  grid-column: 1 / -1;
+  padding-right: 96px;
+  color: var(--blue-dark);
 }
 .distance {
-  order: 2;
+  grid-row: 1;
+  grid-column: 2;
+  text-align: right;
 }
-.speed {
-  order: 3;
-}
-.elapsed {
-  order: 4;
+/* A value never breaks in the middle; if space is short its label goes above it. */
+.value {
+  white-space: nowrap;
 }
 .arrival {
-  order: 5;
+  grid-area: arrival;
 }
 .inHand {
-  order: 6;
+  grid-area: inHand;
+  text-align: right;
+}
+.departure {
+  grid-area: departure;
+}
+.elapsed {
+  grid-area: elapsed;
+  text-align: right;
+}
+/* A long label wraps beside its field and never pushes the field to a new line. */
+.speed,
+.stopTime {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  line-height: 1.2;
+}
+.speed {
+  grid-area: speed;
+}
+.stopTime {
+  grid-area: stopTime;
+  justify-content: flex-end;
+  text-align: right;
+}
+.speed:empty,
+.stopTime:empty {
+  display: none;
+}
+.speed input,
+.stopTime input {
+  flex: 0 0 56px;
+  width: 56px;
 }
 .behind {
   color: var(--red-text);
 }
-.stopTime {
-  order: 7;
-}
-.departure {
-  order: 8;
-}
-.closed {
-  color: var(--white);
-  /* The darker red, so the white text on it reaches 4.5:1. */
-  background-color: var(--red-text);
-  border-radius: 2px;
-  margin-top: 5px;
-  display: block;
-}
 
 @media print, (min-width: 1000px) {
+  /* The header and every row share one column template, so they line up. */
+  .header,
+  .row {
+    display: grid;
+    grid-template-columns: 10% minmax(0, 1fr) 10% 10% 12% 10% 12% 12%;
+    grid-template-areas: none;
+    gap: 0;
+  }
   .header {
     border-bottom: solid 1px var(--gray-light);
     font-size: 90%;
-    display: flex;
-    flex-direction: row;
-    width: 100%;
+    align-items: end;
   }
   .headerCell {
     padding: 6px 8px;
-    width: 10%;
   }
   .left {
     text-align: left;
@@ -114,40 +159,24 @@
   .right {
     text-align: right;
   }
-  .grow {
-    flex-grow: 1;
-  }
-  .wide {
-    width: 12%;
-  }
 
   .row {
-    flex-direction: row;
-    align-items: stretch;
-    border: none;
-    border-radius: 0;
-    margin-top: 0;
+    padding: 0;
+    border-top: none;
     transition:
       background 0.2s ease,
       color 0.2s ease;
   }
-  .row:nth-child(even) {
-    background: var(--gray-light-translucent);
+  /* The tint goes on the row, so it also fills the gaps between cells. */
+  .row:hover {
+    background: var(--blue-light-translucent);
   }
   .row:hover .cell {
     color: var(--blue-dark);
-    background: var(--blue-light-translucent);
-  }
-  .row:hover input {
-    transition:
-      background 0.2s ease,
-      border-color 0.2s ease;
-    background-color: var(--white);
-    border-color: var(--gray-light);
   }
   .cell {
     padding: 6px 8px;
-    width: 10%;
+    grid-area: auto;
   }
   .cell:empty {
     display: block;
@@ -156,28 +185,32 @@
     content: none;
   }
   .distance {
-    order: 1;
     text-align: right;
     white-space: nowrap;
   }
+  .name {
+    text-align: left;
+    padding-right: 8px;
+    color: inherit;
+  }
+  .speed,
+  .stopTime {
+    display: block;
+    line-height: inherit;
+    margin-top: 0;
+  }
+  .speed:empty,
+  .stopTime:empty {
+    display: block;
+  }
   .speed {
-    order: 2;
     text-align: center;
   }
   .elapsed {
-    order: 3;
-    text-align: left;
-  }
-  .name {
-    order: 4;
-    text-align: left;
-    background-color: transparent;
-    color: inherit;
-    border-radius: 0;
+    text-align: right;
   }
   /* Room for a moon and a day name, e.g. "mer. 02:48". */
   .arrival {
-    width: 12%;
     text-align: right;
     white-space: nowrap;
   }
@@ -187,19 +220,14 @@
   }
   .stopTime {
     text-align: center;
-    width: 12%;
   }
   .departure {
-    width: 12%;
     text-align: right;
     white-space: nowrap;
   }
-  .closed {
-    color: var(--red-text);
-    margin-left: 5px;
-    margin-top: 0;
-    background-color: transparent;
-    display: inline;
+  .speed input,
+  .stopTime input {
+    width: 100%;
   }
 }
 @media print {
@@ -208,6 +236,7 @@
   }
   .table input {
     border: none;
+    box-shadow: none;
     background-color: transparent;
   }
 }

@@ -22,6 +22,12 @@ export const de: Strings = {
   },
   provisional:
     "Vorläufig: Der ACP hat die vollständige Strecke für {year} noch nicht veröffentlicht. Mit ≈ markierte Distanzen sind Platzhalter, mit ≈ markierte Kontrollschlusszeiten sind aus den Zeiten von 2023 geschätzt, und die Startgruppen werden nach Startzeit angezeigt, bis die Buchstaben vergeben sind.",
+  summary: {
+    label: "Dein Plan",
+    finish: "Ziel",
+    elapsed: "Fahrzeit",
+    inHand: "Zeitpuffer",
+  },
   chart: {
     xAxisLabel: "Kilometer",
     yAxisLabel: "Stunden",
@@ -34,6 +40,7 @@ export const de: Strings = {
     projectedTime: "Geplante Zeit",
     projectedFinishTime: "Geplante Zielzeit",
     limitAverage: "{0}-Stunden-Schnitt",
+    closingLine: "Kontrollschluss",
     label: "Diagramm der geplanten Fahrzeit über die Distanz",
   },
   instructions:
@@ -52,14 +59,14 @@ export const de: Strings = {
     distance: "Distanz",
     speed: "Tempo",
     speedUnit: "Geschwindigkeit (km/h)",
-    elapsedTime: "Fahrzeit gesamt",
+    elapsedTime: "Fahrzeit",
     control: "Kontrolle",
     controlClosed: "Kontrolle geschlossen um {0}",
     overLimit: "Über dem Zeitlimit von {0} Stunden",
     arrival: "Ankunft",
     arrivalTime: "Ankunftszeit",
     timeInHand: "Zeitpuffer",
-    hoursAtCtrl: "Stunden an der Kontrolle",
+    hoursAtCtrl: "Standzeit (Std.)",
     departure: "Abfahrt",
     departureTime: "Abfahrtszeit",
     controlPoint: "Kontrolle",

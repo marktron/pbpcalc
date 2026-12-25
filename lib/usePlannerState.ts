@@ -30,7 +30,6 @@ export function usePlannerState(
         state: restoreState(storage.getItem(storageKey(event)), event, {
           avgSpeed: storage.getItem("avgSpeed"),
           avgCtrlTime: storage.getItem("avgCtrlTime"),
-          showIntroInstructions: storage.getItem("showIntroInstructions"),
         }),
       });
     } catch {

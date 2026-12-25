@@ -24,17 +24,21 @@ const renderTable = (avgSpeedKmh: number, avgStopHours = 0.5) => {
 describe("TimingTable with published closing times (2023)", () => {
   it("shows no warnings on a plan inside the limits", () => {
     renderTable(22);
-    expect(screen.queryByText(/Control closed at/)).not.toBeInTheDocument();
-    expect(screen.queryByText(/Over the/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Control closed at/)).not.toBeInTheDocument();
+    expect(screen.queryByTitle(/Over the/)).not.toBeInTheDocument();
+    // Time in hand says when the control closes.
+    expect(
+      within(screen.getByTestId("row-villaines-la-juhel-out")).getByTitle("Control closes: Mon 06:59"),
+    ).toBeInTheDocument();
   });
 
   it("flags closed controls but not food stops", () => {
     renderTable(12);
     expect(
-      within(screen.getByTestId("row-villaines-la-juhel-out")).getByText("Control closed at 06:59"),
-    ).toBeInTheDocument();
+      within(screen.getByTestId("row-villaines-la-juhel-out")).getByTitle("Control closed at 06:59"),
+    ).toHaveTextContent(/^-\d\d:\d\d$/);
     expect(
-      within(screen.getByTestId("row-mortagne-au-perche-out")).queryByText(/closed/),
+      within(screen.getByTestId("row-mortagne-au-perche-out")).queryByTitle(/closed at/),
     ).not.toBeInTheDocument();
   });
 
@@ -50,8 +54,8 @@ describe("TimingTable with published closing times (2023)", () => {
   it("flags a finish over the time limit", () => {
     renderTable(15, 1);
     expect(
-      within(screen.getByTestId("row-finish")).getByText("Over the 90 hour limit"),
-    ).toBeInTheDocument();
+      within(screen.getByTestId("row-finish")).getByTitle("Over the 90 hour limit"),
+    ).toHaveTextContent(/^-\d\d:\d\d$/);
   });
 
   it("shows a moon on night arrivals only", () => {

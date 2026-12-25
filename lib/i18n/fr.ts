@@ -22,6 +22,12 @@ export const fr: Strings = {
   },
   provisional:
     "Provisoire : l'ACP n'a pas encore publié le parcours complet de {year}. Les distances marquées ≈ sont indicatives, les heures de fermeture des contrôles marquées ≈ sont estimées à partir de celles de 2023, et les vagues de départ sont indiquées par heure de départ en attendant l'attribution des lettres.",
+  summary: {
+    label: "Votre plan",
+    finish: "Arrivée",
+    elapsed: "Temps écoulé",
+    inHand: "Marge de temps",
+  },
   chart: {
     xAxisLabel: "Kilomètres",
     yAxisLabel: "Heures",
@@ -34,6 +40,7 @@ export const fr: Strings = {
     projectedTime: "Temps projeté",
     projectedFinishTime: "Heure de fin projetée",
     limitAverage: "Moyenne de {0} heures",
+    closingLine: "Fermeture des contrôles",
     label: "Graphique du temps écoulé projeté en fonction de la distance",
   },
   instructions:
