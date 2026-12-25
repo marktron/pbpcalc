@@ -1,0 +1,811 @@
+{
+ "source": "Gatsby src/pages/index.js at f59dec0, 2023 control data",
+ "scenarios": [
+  {
+   "name": "defaults",
+   "avgSpeed": 20,
+   "avgCtrlTime": 0.5,
+   "overrides": {},
+   "points": [
+    {
+     "distance": 0,
+     "location": "Rambouillet",
+     "elapsedTime": 0
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 5.95
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 6.45
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 10.65
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 11.15
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 15.625
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 16.125
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 19.175
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 19.675
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 20.925
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 21.425
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 24.265
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 24.765
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 27.1
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 27.6
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 29.245
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 29.745
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 34.215
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 34.715
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 39.355
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 39.855
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 41.58
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 42.08
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 44.61
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 45.11
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 48.115
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 48.615
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 49.865
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 50.365
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 53.41
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 53.91
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 58.385
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 58.885
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 62.95
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 63.45
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 67.345
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 67.845
+    },
+    {
+     "distance": 1220,
+     "location": "Rambouillet",
+     "elapsedTime": 70
+    }
+   ]
+  },
+  {
+   "name": "fast",
+   "avgSpeed": 27.5,
+   "avgCtrlTime": 0.25,
+   "overrides": {},
+   "points": [
+    {
+     "distance": 0,
+     "location": "Rambouillet",
+     "elapsedTime": 0
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 4.327
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 4.577
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 7.632
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 7.882
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 11.137
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 11.387
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 13.605
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 13.855
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 14.764
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 15.014
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 17.079
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 17.329
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 19.027
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 19.277
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 20.473
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 20.723
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 23.974
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 24.224
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 27.599
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 27.849
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 29.104
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 29.354
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 31.194
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 31.444
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 33.629
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 33.879
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 34.788
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 35.038
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 37.253
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 37.503
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 40.758
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 41.008
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 43.964
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 44.214
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 47.047
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 47.297
+    },
+    {
+     "distance": 1220,
+     "location": "Rambouillet",
+     "elapsedTime": 48.864
+    }
+   ]
+  },
+  {
+   "name": "slow",
+   "avgSpeed": 15,
+   "avgCtrlTime": 1,
+   "overrides": {},
+   "points": [
+    {
+     "distance": 0,
+     "location": "Rambouillet",
+     "elapsedTime": 0
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 7.933
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 8.933
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 14.533
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 15.533
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 21.5
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 22.5
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 26.567
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 27.567
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 29.234
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 30.234
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 34.021
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 35.021
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 38.134
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 39.134
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 41.327
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 42.327
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 48.287
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 49.287
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 55.474
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 56.474
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 58.774
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 59.774
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 63.147
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 64.147
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 68.154
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 69.154
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 70.821
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 71.821
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 75.881
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 76.881
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 82.848
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 83.848
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 89.268
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 90.268
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 95.461
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 96.461
+    },
+    {
+     "distance": 1220,
+     "location": "Rambouillet",
+     "elapsedTime": 99.334
+    }
+   ]
+  },
+  {
+   "name": "overrides",
+   "avgSpeed": 22,
+   "avgCtrlTime": 0.5,
+   "overrides": {
+    "1": {
+     "speedToControl": 26
+    },
+    "6": {
+     "timeAtControl": 5
+    },
+    "9": {
+     "speedToControl": 18,
+     "timeAtControl": 3.5
+    },
+    "14": {
+     "timeAtControl": 4
+    }
+   },
+   "points": [
+    {
+     "distance": 0,
+     "location": "Rambouillet",
+     "elapsedTime": 0
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 4.577
+    },
+    {
+     "distance": 119,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 5.077
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 8.895
+    },
+    {
+     "distance": 203,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 9.395
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 13.463
+    },
+    {
+     "distance": 292.5,
+     "location": "Fougères",
+     "elapsedTime": 13.963
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 16.736
+    },
+    {
+     "distance": 353.5,
+     "location": "Tinténiac",
+     "elapsedTime": 17.236
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 18.372
+    },
+    {
+     "distance": 378.5,
+     "location": "Quédillac",
+     "elapsedTime": 18.872
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 21.454
+    },
+    {
+     "distance": 435.3,
+     "location": "Loudéac",
+     "elapsedTime": 26.454
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 28.577
+    },
+    {
+     "distance": 482,
+     "location": "St Nicolas-du-Pélem",
+     "elapsedTime": 29.077
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 30.572
+    },
+    {
+     "distance": 514.9,
+     "location": "Carhaix",
+     "elapsedTime": 31.072
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 36.039
+    },
+    {
+     "distance": 604.3,
+     "location": "Brest",
+     "elapsedTime": 39.539
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 43.757
+    },
+    {
+     "distance": 697.1,
+     "location": "Carhaix",
+     "elapsedTime": 44.257
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 45.825
+    },
+    {
+     "distance": 731.6,
+     "location": "Gouarec",
+     "elapsedTime": 46.325
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 48.625
+    },
+    {
+     "distance": 782.2,
+     "location": "Loudéac",
+     "elapsedTime": 49.125
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 51.857
+    },
+    {
+     "distance": 842.3,
+     "location": "Quédillac",
+     "elapsedTime": 52.357
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 53.493
+    },
+    {
+     "distance": 867.3,
+     "location": "Tinténiac",
+     "elapsedTime": 57.493
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 60.261
+    },
+    {
+     "distance": 928.2,
+     "location": "Fougères",
+     "elapsedTime": 60.761
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 64.829
+    },
+    {
+     "distance": 1017.7,
+     "location": "Villaines-la-Juhel",
+     "elapsedTime": 65.329
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 69.024
+    },
+    {
+     "distance": 1099,
+     "location": "Mortagne-au-Perche",
+     "elapsedTime": 69.524
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 73.065
+    },
+    {
+     "distance": 1176.9,
+     "location": "Dreux",
+     "elapsedTime": 73.565
+    },
+    {
+     "distance": 1220,
+     "location": "Rambouillet",
+     "elapsedTime": 75.524
+    }
+   ]
+  }
+ ]
+}

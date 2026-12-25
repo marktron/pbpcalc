@@ -1,0 +1,220 @@
+import { describe, expect, it } from "vitest";
+import { pbp2023, pbp2027 } from "@/data/events";
+import { strings } from "@/lib/i18n";
+import { computePlan, type PlanSettings } from "@/lib/plan";
+import {
+  chartConfig,
+  chartPoints,
+  distanceLabel,
+  tableRows,
+  tooltipText,
+  waveGroups,
+} from "@/lib/view";
+
+const en = strings.en;
+const fr = strings.fr;
+const settings = (over: Partial<PlanSettings> = {}): PlanSettings => ({
+  waveId: "G",
+  avgSpeedKmh: 20,
+  avgStopHours: 0.5,
+  overrides: {},
+  ...over,
+});
+
+describe("wave picker", () => {
+  it("builds 2023 labels from the data, so picker and calculation cannot disagree", () => {
+    const groups = waveGroups(pbp2023, en, "en");
+    expect(groups.map((g) => g.label)).toEqual(["80 hours", "90 hours", "84 hours"]);
+    expect(groups[0]!.options[0]).toEqual({ id: "A", label: "A – 16:00" });
+    const v = groups[2]!.options.find((o) => o.id === "V")!;
+    const start = pbp2023.waves.find((w) => w.id === "V")!.start;
+    expect(v.label).toBe(`V – ${start.slice(11)}`);
+    expect(groups.flatMap((g) => g.options)).toHaveLength(pbp2023.waves.length);
+  });
+
+  it("labels 2027 waves by day and time until letters exist", () => {
+    const groups = waveGroups(pbp2027, en, "en");
+    expect(groups.map((g) => g.label)).toEqual(["80 hours", "90 hours", "84 hours"]);
+    expect(groups[0]!.options[0]!.label).toBe("Sun 16:00");
+    expect(groups[1]!.options.slice(0, 3).map((o) => o.label)).toEqual([
+      "Sun 17:00 (special machines)",
+      "Sun 17:15 (women's wave)",
+      "Sun 17:45",
+    ]);
+    expect(groups[2]!.options.at(-1)!.label).toBe("Mon 06:00 (all bikes)");
+  });
+
+  it("localizes labels", () => {
+    const groups = waveGroups(pbp2027, fr, "fr");
+    expect(groups[1]!.label).toBe("90 heures");
+    expect(groups[2]!.options[0]!.label).toBe("lun. 05:00");
+  });
+});
+
+describe("timing table rows", () => {
+  it("has no arrival at the start and no departure at the finish", () => {
+    const rows = tableRows(computePlan(pbp2023, settings()), en, "en");
+    expect(rows[0]).toMatchObject({ isStart: true, arrival: null, elapsed: "00:00" });
+    expect(rows.at(-1)).toMatchObject({ isFinish: true, departure: null, elapsed: "70:00" });
+  });
+
+  it("shows the day name only when the day changes", () => {
+    const rows = tableRows(computePlan(pbp2023, settings()), en, "en");
+    expect(rows[0]!.departure).toBe("Sun 17:30");
+    // Mortagne: in 23:27, out 23:57, same day as the start.
+    expect(rows[1]).toMatchObject({ arrival: "23:27", departure: "23:57" });
+    // Villaines: in 04:09 the next morning.
+    expect(rows[2]!.arrival).toBe("Mon 04:09");
+    expect(rows[2]!.departure).toBe("04:39");
+  });
+
+  it("uses French day names", () => {
+    const rows = tableRows(computePlan(pbp2023, settings()), fr, "fr");
+    expect(rows[0]!.departure).toBe("dim. 17:30");
+    expect(rows[2]!.arrival).toBe("lun. 04:09");
+  });
+
+  it("warns at a closed control with its closing time", () => {
+    const rows = tableRows(computePlan(pbp2023, settings({ avgSpeedKmh: 12 })), en, "en");
+    const villaines = rows.find((r) => r.row.stop.id === "villaines-la-juhel-out")!;
+    expect(villaines.warning).toBe("Control closed at 06:59");
+    const mortagne = rows.find((r) => r.row.stop.id === "mortagne-au-perche-out")!;
+    expect(mortagne.warning).toBeNull();
+  });
+
+  it("warns at the finish when over the limit", () => {
+    const rows = tableRows(
+      computePlan(pbp2023, settings({ avgSpeedKmh: 15, avgStopHours: 1 })),
+      en,
+      "en",
+    );
+    expect(rows.at(-1)!.warning).toBe("Over the 90 hour limit");
+  });
+
+  it("has no warnings on a comfortable plan", () => {
+    const rows = tableRows(computePlan(pbp2023, settings({ avgSpeedKmh: 25 })), en, "en");
+    expect(rows.every((r) => r.warning === null)).toBe(true);
+  });
+});
+
+describe("distance labels", () => {
+  it("marks placeholder distances", () => {
+    const plan = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    const label = (id: string) => distanceLabel(plan.rows.find((r) => r.stop.id === id)!);
+    expect(label("brest")).toBe("590");
+    expect(label("pontivy")).toMatch(/^≈ \d+$/);
+  });
+});
+
+describe("chart", () => {
+  const plan = computePlan(pbp2023, settings());
+
+  it("plots arrival and departure for each stop, one point at each end", () => {
+    const points = chartPoints(plan);
+    expect(points).toHaveLength(2 * pbp2023.stops.length - 2);
+    expect(points[0]).toEqual({ x: 0, y: 0, rowIndex: 0, kind: "departure" });
+    expect(points[1]).toMatchObject({ x: 119, rowIndex: 1, kind: "arrival" });
+    expect(points[2]).toMatchObject({ x: 119, rowIndex: 1, kind: "departure" });
+    expect(points.at(-1)).toMatchObject({ x: 1220, kind: "arrival" });
+    expect(points.at(-1)!.y).toBeCloseTo(70, 10);
+  });
+
+  it("describes a control in the tooltip", () => {
+    expect(tooltipText(plan, { rowIndex: 2, kind: "arrival" }, en, "en")).toEqual({
+      title: "Villaines-la-Juhel 203 km",
+      label: "Arrival time: Mon 04:09",
+      closes: "Control closes: Mon 06:59",
+      timeInHand: "Time in hand: 02:50",
+      next: "Distance to Fougères: 90 km",
+    });
+    expect(tooltipText(plan, { rowIndex: 2, kind: "departure" }, en, "en")!.label).toBe(
+      "Departure time: Mon 04:39",
+    );
+  });
+
+  it("shows negative time in hand when behind", () => {
+    const slow = computePlan(pbp2023, settings({ avgSpeedKmh: 12 }));
+    expect(tooltipText(slow, { rowIndex: 2, kind: "arrival" }, en, "en")!.timeInHand).toMatch(
+      /^Time in hand: -\d\d:\d\d$/,
+    );
+  });
+
+  it("has no next stop at the finish and no closing line without data", () => {
+    const last = plan.rows.length - 1;
+    const finish = tooltipText(plan, { rowIndex: last, kind: "arrival" }, en, "en")!;
+    expect(finish.next).toBeNull();
+    expect(finish.closes).toBeNull();
+    expect(finish.timeInHand).toBe("Time in hand: 20:00");
+
+    const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    const pontivy = tooltipText(p27, { rowIndex: 5, kind: "arrival" }, fr, "fr")!;
+    expect(pontivy.closes).toBeNull();
+    expect(pontivy.title).toMatch(/^Pontivy ≈ \d+ km$/);
+  });
+
+  it("returns nothing for a point that is not a stop", () => {
+    expect(tooltipText(plan, { rowIndex: -1, kind: "arrival" }, en, "en")).toBeNull();
+  });
+
+  it("draws one night box per night, spanning the whole route left to right", () => {
+    const { options } = chartConfig(plan, pbp2023, en, "en");
+    const boxes = Object.values(
+      (options.plugins!.annotation as { annotations: Record<string, any> }).annotations,
+    );
+    expect(boxes).toHaveLength(4);
+    for (const box of boxes) {
+      expect(box.xMin).toBe(0);
+      expect(box.xMax).toBe(1220);
+      expect(box.yMax).toBeGreaterThan(box.yMin);
+    }
+  });
+
+  it("scales the axes to the route and time limit, and grows for a slow plan", () => {
+    const { options, data } = chartConfig(plan, pbp2023, en, "en");
+    const scales = options.scales as Record<string, { max: number }>;
+    expect(scales.x!.max).toBe(1220);
+    expect(scales.y!.max).toBe(90);
+    expect(data.datasets[1]!.label).toBe("90 Hour Average");
+    expect(data.datasets[1]!.data.at(-1)).toMatchObject({ x: 1220, y: 90 });
+
+    const slow = computePlan(pbp2023, settings({ avgSpeedKmh: 15, avgStopHours: 1 }));
+    const slowScales = chartConfig(slow, pbp2023, en, "en").options.scales as Record<
+      string,
+      { max: number }
+    >;
+    expect(slowScales.y!.max).toBe(100);
+  });
+
+  it("labels the limit line for the chosen wave", () => {
+    const p84 = computePlan(pbp2023, settings({ waveId: "W" }));
+    expect(chartConfig(p84, pbp2023, fr, "fr").data.datasets[1]!.label).toBe(
+      "Moyenne de 84 heures",
+    );
+  });
+});
+
+describe("translations", () => {
+  const keys = (o: object, prefix = ""): string[] =>
+    Object.entries(o).flatMap(([k, v]) =>
+      typeof v === "object" ? keys(v, `${prefix}${k}.`) : [`${prefix}${k}`],
+    );
+  const get = (o: any, path: string) => path.split(".").reduce((a, k) => a[k], o) as string;
+  const tokens = (text: string) => [...text.matchAll(/\{\w+\}/g)].map((m) => m[0]).sort();
+
+  it("has the same keys in both languages", () => {
+    expect(keys(fr)).toEqual(keys(en));
+  });
+
+  it("uses the same placeholders in both languages", () => {
+    for (const key of keys(en)) {
+      expect(tokens(get(fr, key)), key).toEqual(tokens(get(en, key)));
+    }
+  });
+
+  it("has no empty strings", () => {
+    for (const key of keys(en)) {
+      expect(get(en, key).trim(), key).not.toBe("");
+      expect(get(fr, key).trim(), key).not.toBe("");
+    }
+  });
+});

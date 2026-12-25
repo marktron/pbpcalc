@@ -1,6 +1,10 @@
 node_modules/
-.cache/
-public
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+test-results/
+playwright-report/
 *.code-workspace
 .env
 .DS_Store

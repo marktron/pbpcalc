@@ -1,0 +1,97 @@
+/*
+  Josh's Custom CSS Reset
+  https://www.joshwcomeau.com/css/custom-css-reset/
+*/
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  margin: 0;
+}
+html,
+body {
+  height: 100%;
+}
+body {
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+img,
+picture,
+video,
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+}
+input,
+button,
+textarea,
+select {
+  font: inherit;
+}
+p,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  overflow-wrap: break-word;
+}
+
+:root {
+  --black: rgba(0, 0, 0, 0.8);
+  --blue-light: rgba(43, 198, 235, 1);
+  --blue-med: rgba(45, 128, 161, 1);
+  --blue-dark: rgba(47, 57, 87, 1);
+  --blue-dark-30: rgba(47, 57, 87, 0.3);
+  --blue-dark-50: rgba(47, 57, 87, 0.5);
+  --blue-dark-translucent: rgba(47, 57, 87, 0.6);
+  --blue-light-translucent: rgba(43, 198, 235, 0.2);
+  --red: rgba(239, 69, 101, 1);
+  --red-translucent: rgba(239, 69, 101, 0.1);
+  --white: rgba(255, 255, 254, 0.9);
+  --gray-light: rgba(175, 181, 188, 1);
+  --gray-med: rgba(95, 108, 123, 1);
+  --gray-med-translucent: rgba(95, 108, 123, 0.1);
+  --gray-light-translucent: rgba(175, 181, 188, 0.1);
+  --yellow: rgba(248, 234, 185, 1);
+  --page-background: rgb(255, 255, 254);
+}
+
+body {
+  background: var(--page-background);
+  margin: 0;
+  padding: 0;
+  color: var(--gray-med);
+  font-family: var(--font-work-sans), "Work Sans", sans-serif;
+  font-size: 16px;
+}
+@media print {
+  body {
+    font-size: 10pt;
+  }
+}
+
+/* Inline icons sized to the surrounding text. */
+.icon {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+  flex-shrink: 0;
+}
+
+.link {
+  color: var(--gray-med);
+  border-bottom: solid 1px var(--gray-light);
+  text-decoration: none;
+}
+.link:hover {
+  color: var(--blue-dark);
+  background: var(--blue-light-translucent);
+  border-bottom-color: var(--blue-light-translucent);
+}

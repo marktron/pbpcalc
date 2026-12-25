@@ -1,0 +1,7 @@
+# Static export: `next build` writes plain files to out/.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"

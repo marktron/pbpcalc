@@ -1,0 +1,198 @@
+.table {
+  width: 100%;
+  font-variant-numeric: tabular-nums;
+}
+.table :global(.icon) {
+  margin-right: 6px;
+}
+.table input {
+  border: solid 1px var(--gray-med-translucent);
+  border-radius: 5px;
+  padding: 2px;
+  background-color: var(--gray-light-translucent);
+  width: 100%;
+  max-width: 60px;
+  color: var(--gray-med);
+  outline: none;
+  appearance: none;
+  text-align: center;
+  transition: border 0.2s ease;
+}
+/* An empty field means "use the general setting", shown as the placeholder. */
+.table input::placeholder {
+  color: var(--gray-med);
+  opacity: 0.75;
+}
+.table input:focus {
+  border-color: var(--gray-light);
+}
+.table strong {
+  font-weight: 600;
+}
+
+.header {
+  display: none;
+}
+
+.row {
+  border: solid 1px var(--gray-light);
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: 20px;
+}
+.cell {
+  padding: 6px 12px;
+  width: 100%;
+  text-align: center;
+}
+.cell:empty {
+  display: none;
+}
+/* Phone layout: each value carries its own label. */
+.cell[data-label]::before {
+  content: attr(data-label) ": ";
+}
+.name {
+  order: 1;
+  flex-grow: 1;
+  background-color: var(--blue-dark);
+  color: var(--white);
+  border-radius: 6px 6px 0 0;
+}
+.distance {
+  order: 2;
+}
+.speed {
+  order: 3;
+}
+.elapsed {
+  order: 4;
+}
+.arrival {
+  order: 5;
+}
+.stopTime {
+  order: 6;
+}
+.departure {
+  order: 7;
+}
+.closed {
+  color: var(--white);
+  background-color: var(--red);
+  border-radius: 2px;
+  margin-top: 5px;
+  display: block;
+}
+
+@media print, (min-width: 768px) {
+  .header {
+    border-bottom: solid 1px var(--gray-light);
+    font-size: 90%;
+    display: flex;
+    flex-direction: row;
+    width: 100%;
+  }
+  .headerCell {
+    padding: 6px 12px;
+    width: 10%;
+  }
+  .left {
+    text-align: left;
+  }
+  .center {
+    text-align: center;
+  }
+  .right {
+    text-align: right;
+  }
+  .grow {
+    flex-grow: 1;
+  }
+  .wide {
+    width: 12%;
+  }
+
+  .row {
+    flex-direction: row;
+    align-items: stretch;
+    border: none;
+    border-radius: 0;
+    margin-top: 0;
+    transition:
+      background 0.2s ease,
+      color 0.2s ease;
+  }
+  .row:nth-child(even) {
+    background: var(--gray-light-translucent);
+  }
+  .row:hover .cell {
+    color: var(--blue-dark);
+    background: var(--blue-light-translucent);
+  }
+  .row:hover input {
+    transition:
+      background 0.2s ease,
+      border-color 0.2s ease;
+    background-color: var(--white);
+    border-color: var(--gray-light);
+  }
+  .cell {
+    width: 10%;
+  }
+  .cell:empty {
+    display: block;
+  }
+  .cell[data-label]::before {
+    content: none;
+  }
+  .distance {
+    order: 1;
+    text-align: right;
+  }
+  .speed {
+    order: 2;
+    text-align: center;
+  }
+  .elapsed {
+    order: 3;
+    text-align: left;
+  }
+  .name {
+    order: 4;
+    text-align: left;
+    background-color: transparent;
+    color: inherit;
+    border-radius: 0;
+  }
+  .arrival {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .stopTime {
+    text-align: center;
+    width: 12%;
+  }
+  .departure {
+    text-align: right;
+    white-space: nowrap;
+  }
+  .closed {
+    color: var(--red);
+    margin-left: 5px;
+    margin-top: 0;
+    background-color: transparent;
+    display: inline;
+  }
+}
+@media print {
+  .row {
+    border-bottom: solid 1px var(--gray-light);
+  }
+  .table input {
+    border: none;
+    background-color: transparent;
+  }
+}
