@@ -48,6 +48,14 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
+/* Japanese: break the title between words, not inside one, and give the
+   taller glyphs a little more line height. */
+.headline h1:lang(ja) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
 .headline em {
   font-weight: 400;
   font-style: italic;

@@ -16,6 +16,7 @@ const pages = [
   ["/de/", "og-image-de.png"],
   ["/it/", "og-image-it.png"],
   ["/es/", "og-image-es.png"],
+  ["/ja/", "og-image-ja.png"],
 ];
 const publicDir = fileURLToPath(new URL("../public/", import.meta.url));
 const server = spawn(

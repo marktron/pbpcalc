@@ -15,8 +15,8 @@ const placeholders = (text: string) => (text.match(/\{\w+\}/g) ?? []).sort();
 describe("translations", () => {
   const english = new Map(leaves(strings.en));
 
-  it("covers five languages, each with a path, a name and an Open Graph locale", () => {
-    expect(locales).toEqual(["en", "fr", "de", "it", "es"]);
+  it("covers six languages, each with a path, a name and an Open Graph locale", () => {
+    expect(locales).toEqual(["en", "fr", "de", "it", "es", "ja"]);
     for (const locale of locales) {
       expect(strings[locale]).toBeDefined();
       expect(localePath[locale]).toBe(locale === "en" ? "/" : `/${locale}/`);

@@ -15,6 +15,7 @@ describe("page metadata", () => {
       de: "/de/",
       it: "/it/",
       es: "/es/",
+      ja: "/ja/",
       "x-default": "/",
     });
     expect(meta.title).toContain(String(currentEvent.year));

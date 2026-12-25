@@ -89,6 +89,7 @@ for (const [path, lang, title, day, stopLabel] of [
   ["/de/", "de", "Paris–Brest–Paris 2027 Fahrtplaner", /So\.? 17:45/, "Stunden in Brest"],
   ["/it/", "it", "Calcolatore di tabella di marcia Paris–Brest–Paris 2027", /dom\.? 17:45/, "Ore a Brest"],
   ["/es/", "es", "Calculadora de ruta París–Brest–París 2027", /dom\.? 17:45/, "Horas en Brest"],
+  ["/ja/", "ja", "パリ・ブレスト・パリ（PBP）2027 走行計画ツール", /日 17:45/, "Brestでの滞在時間"],
 ] as const) {
   test(`serves the ${lang} page`, async ({ page }) => {
     await page.goto(path);
@@ -107,9 +108,9 @@ for (const [path, lang, title, day, stopLabel] of [
     );
     // The menu lists every language and marks the current one.
     await page.locator("summary").click();
-    await expect(page.locator("nav details a")).toHaveCount(5);
+    await expect(page.locator("nav details a")).toHaveCount(6);
     // Flags are SVG, not emoji, so they also show on Windows.
-    await expect(page.locator("nav details a svg[data-flag]")).toHaveCount(5);
+    await expect(page.locator("nav details a svg[data-flag]")).toHaveCount(6);
     await expect(page.locator(`summary svg[data-flag="${lang}"]`)).toBeVisible();
     await expect(page.locator('nav details a[aria-current="page"]')).toHaveAttribute("lang", lang);
   });
@@ -235,7 +236,7 @@ test("serves a 404 page for unknown URLs", async ({ page }) => {
   const errors = (page as unknown as { errors: string[] }).errors;
   errors.splice(0, errors.length, ...errors.filter((e) => !e.includes("status of 404")));
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
-  await expect(page.getByRole("link")).toHaveCount(5);
+  await expect(page.getByRole("link")).toHaveCount(6);
   await page.getByRole("link", { name: "Go home" }).click();
   await expect(page).toHaveURL(/\/$/);
 });

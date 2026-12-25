@@ -38,9 +38,9 @@ For a new edition, copy the file, point `currentEvent` in `data/events/index.ts`
 | `lib/plan.ts` | The calculation. Pure functions, no React. All times are Europe/Paris. |
 | `lib/view.ts` | Turns a plan into table rows, chart config and tooltip text. Also pure. |
 | `lib/state.ts` | Reducer and localStorage validation. |
-| `lib/i18n/` | English and French strings. |
+| `lib/i18n/` | Strings for English, French, German, Italian, Spanish and Japanese. |
 | `components/` | React components and their CSS Modules. |
-| `app/` | Two root layouts, `/` (English) and `/fr`, so each page has the right `<html lang>`. |
+| `app/` | One root layout per language (`/`, `/fr`, `/de`, `/it`, `/es`, `/ja`), so each page has the right `<html lang>`. |
 | `tests/` | `unit` and `components` run under Vitest, `e2e` under Playwright. |
 
 `tests/fixtures/legacy-2023.json` is the output of the original 2023 calculation. The engine is tested against it.

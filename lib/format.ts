@@ -1,6 +1,6 @@
 import type { DateTime } from "luxon";
 
-export type Locale = "en" | "fr" | "de" | "it" | "es";
+export type Locale = "en" | "fr" | "de" | "it" | "es" | "ja";
 
 /** Hours as hh:mm, truncated to the minute. Negative values get a minus sign. */
 export function formatDuration(hours: number): string {

@@ -64,6 +64,12 @@ export default function Flag({ locale }: { locale: Locale }) {
           <rect y="10" width="60" height="20" fill="#f1bf00" />
         </>
       )}
+      {locale === "ja" && (
+        <>
+          <rect width="60" height="40" fill="#fff" />
+          <circle cx="30" cy="20" r="12" fill="#bc002d" />
+        </>
+      )}
     </svg>
   );
 }
