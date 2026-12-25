@@ -105,6 +105,9 @@ export interface TableRow {
  * Clock labels carry the day name only when the day changes from the label
  * before it, reading across each row and then down.
  */
+/** Prefix for a closing time that is estimated, not published. */
+const approx = (row: PlanRow) => (row.closingEstimated ? "≈ " : "");
+
 export function tableRows(plan: Plan, s: Strings, locale: Locale): TableRow[] {
   let shownDay: string | null = null;
   const clock = (time: PlanRow["arrival"]) => {
@@ -125,7 +128,7 @@ export function tableRows(plan: Plan, s: Strings, locale: Locale): TableRow[] {
       warning = isFinish
         ? fill(s.timeTable.overLimit, { 0: plan.timeLimit })
         : fill(s.timeTable.controlClosed, {
-            0: formatClock(row.closing, locale, false),
+            0: approx(row) + formatClock(row.closing, locale, false),
           });
     }
     return {
@@ -188,8 +191,8 @@ export function tooltipText(
     )}`,
     // The finish "closing" is just the time limit, which the chart already shows.
     closes:
-      row.closing && row.stop.closingMinutes
-        ? `${s.chart.controlCloses} ${formatClock(row.closing, locale, true)}`
+      row.closing && (row.stop.closingMinutes || row.closingEstimated)
+        ? `${s.chart.controlCloses} ${approx(row)}${formatClock(row.closing, locale, true)}`
         : null,
     timeInHand: `${s.chart.timeInHand}: ${formatDuration(row.timeInHandHours)}`,
     next: next
@@ -207,11 +210,13 @@ export function chartConfig(
   locale: Locale,
 ): { data: ChartData<"scatter", ChartPoint[]>; options: ChartOptions<"scatter"> } {
   const total = event.totalDistanceKm;
-  // Grow the axis rather than letting a slow plan run off the top.
-  const yMax = Math.max(plan.timeLimit, Math.ceil(plan.finishHours));
+  // The axis ends at the time limit. A plan that goes over leaves the top of
+  // the chart at the point where it runs out of time.
+  const yMax = plan.timeLimit;
 
   const annotations: Record<string, AnnotationOptions> = {};
   plan.nightWindows.forEach((night, i) => {
+    if (night.fromHours >= yMax) return;
     annotations[`night${i}`] = {
       type: "box",
       backgroundColor: colors.blueLightTranslucent,
@@ -227,7 +232,7 @@ export function chartConfig(
       xMin: 0,
       xMax: total,
       yMin: night.fromHours,
-      yMax: night.toHours,
+      yMax: Math.min(night.toHours, yMax),
     };
   });
 

@@ -21,7 +21,7 @@ export const en = {
     close: "Close",
   },
   provisional:
-    "Provisional: ACP has not yet published the full {year} route. Distances marked ≈ are placeholders, control closing times are missing, and start waves are shown by start time until wave letters are assigned.",
+    "Provisional: ACP has not yet published the full {year} route. Distances marked ≈ are placeholders, control closing times marked ≈ are estimated from the 2023 times, and start waves are shown by start time until wave letters are assigned.",
   chart: {
     xAxisLabel: "Kilometers",
     yAxisLabel: "Hours",

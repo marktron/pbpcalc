@@ -21,7 +21,7 @@ The first `test:e2e` run needs `npx playwright install chromium`.
 Everything about an edition lives in one file, `data/events/2027.ts`. When ACP publishes the final route:
 
 1. **Distances.** Set each stop's `distanceKm` and change `placeholder(...)` to `confirmed(...)`.
-2. **Closing times.** Add `closingMinutes: { 80: …, 84: …, 90: … }` to each stop: minutes after the rider's own start.
+2. **Closing times.** Add `closingMinutes: { 80: …, 84: …, 90: … }` to each stop: minutes after the rider's own start. Until then each stop's closing time is estimated from the 2023 schedule at the same distance (`lib/estimateClosing.ts`) and shown with ≈.
 3. **Start waves.** Replace the generated `waves` list with the final one, add `letter` to each wave, and set `wavesConfirmed: true`. Check `defaultWaveId` still exists.
 4. Run `npm run check`. `tests/unit/events.test.ts` has a block pinned to what ACP had published on 2026-12-25 (which distances are confirmed, the start windows). Update it to match.
 

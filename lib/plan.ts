@@ -1,4 +1,5 @@
 import { DateTime } from "luxon";
+import { estimateClosingMinutes } from "./estimateClosing";
 import type { EventData, Stop, TimeLimit, Wave } from "@/data/events/types";
 
 export const DEFAULT_SPEED_KMH = 20;
@@ -38,15 +39,18 @@ export interface PlanRow {
   /** When this stop closes for the rider's time limit, if known. */
   closingHours: number | null;
   closing: DateTime | null;
+  /** The closing time is estimated from an earlier edition, not published. */
+  closingEstimated: boolean;
   /** Arrived after a control (or the finish) closed. */
   late: boolean;
   /** Closing time minus arrival. Negative when behind. */
   timeInHandHours: number;
   /**
-   * "closing" when measured against the published closing time, "average"
-   * when it falls back to a straight line from start to time limit.
+   * "closing" when measured against the published closing time, "estimate"
+   * against an estimated one, "average" when it falls back to a straight
+   * line from start to time limit.
    */
-  timeInHandBasis: "closing" | "average";
+  timeInHandBasis: "closing" | "estimate" | "average";
 }
 
 export interface NightWindow {
@@ -165,7 +169,21 @@ export function computePlan(event: EventData, settings: PlanSettings): Plan {
       seconds: Math.round(departureHours * 3600),
     });
 
-    const closingMinutes = stop.closingMinutes?.[timeLimit];
+    const published = stop.closingMinutes?.[timeLimit];
+    const closingEstimated =
+      !isStart &&
+      !isFinish &&
+      published === undefined &&
+      event.closingReference !== undefined;
+    const closingMinutes =
+      closingEstimated && event.closingReference
+        ? estimateClosingMinutes(
+            event.closingReference,
+            timeLimit,
+            stop.distanceKm,
+            event.totalDistanceKm,
+          )
+        : published;
     const closingHours = isFinish
       ? timeLimit
       : closingMinutes === undefined
@@ -190,13 +208,19 @@ export function computePlan(event: EventData, settings: PlanSettings): Plan {
         closingHours === null
           ? null
           : start.plus({ seconds: Math.round(closingHours * 3600) }),
+      closingEstimated,
       late: enforced && closingHours !== null && arrivalHours > closingHours,
       timeInHandHours:
         closingHours !== null
           ? closingHours - arrivalHours
           : (timeLimit / event.totalDistanceKm) * stop.distanceKm -
             arrivalHours,
-      timeInHandBasis: closingHours !== null ? "closing" : "average",
+      timeInHandBasis:
+        closingHours === null
+          ? "average"
+          : closingEstimated
+            ? "estimate"
+            : "closing",
     });
 
     clock = departureHours;
@@ -215,7 +239,10 @@ export function computePlan(event: EventData, settings: PlanSettings): Plan {
   };
 }
 
-/** True while any organiser data for the event is still missing. */
+/**
+ * True while any organiser data for the event is still missing. Estimated
+ * closing times still count as missing.
+ */
 export function provisionalStatus(event: EventData) {
   const distances = event.stops.some((s) => !s.distanceConfirmed);
   const closingTimes = event.stops.some(

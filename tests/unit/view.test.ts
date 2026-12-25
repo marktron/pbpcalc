@@ -82,6 +82,16 @@ describe("timing table rows", () => {
     expect(mortagne.warning).toBeNull();
   });
 
+  it("marks a warning based on an estimated closing time", () => {
+    const rows = tableRows(
+      computePlan(pbp2027, settings({ waveId: "sun-1745", avgSpeedKmh: 12 })),
+      en,
+      "en",
+    );
+    const villaines = rows.find((r) => r.row.stop.id === "villaines-out")!;
+    expect(villaines.warning).toMatch(/^Control closed at ≈ \d\d:\d\d$/);
+  });
+
   it("warns at the finish when over the limit", () => {
     const rows = tableRows(
       computePlan(pbp2023, settings({ avgSpeedKmh: 15, avgStopHours: 1 })),
@@ -148,7 +158,12 @@ describe("chart", () => {
 
     const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
     const pontivy = tooltipText(p27, { rowIndex: 5, kind: "arrival" }, fr, "fr")!;
-    expect(pontivy.closes).toBeNull();
+    expect(pontivy.closes).toMatch(/^Contrôle fermé à ≈ lun\. \d\d:\d\d$/);
+    const bare = computePlan(
+      { ...pbp2027, closingReference: undefined },
+      settings({ waveId: "sun-1745" }),
+    );
+    expect(tooltipText(bare, { rowIndex: 5, kind: "arrival" }, fr, "fr")!.closes).toBeNull();
     expect(pontivy.title).toMatch(/^Pontivy ≈ \d+ km$/);
   });
 
@@ -169,7 +184,7 @@ describe("chart", () => {
     }
   });
 
-  it("scales the axes to the route and time limit, and grows for a slow plan", () => {
+  it("scales the axes to the route and time limit, even for a slow plan", () => {
     const { options, data } = chartConfig(plan, pbp2023, en, "en");
     const scales = options.scales as Record<string, { max: number }>;
     expect(scales.x!.max).toBe(1220);
@@ -182,7 +197,25 @@ describe("chart", () => {
       string,
       { max: number }
     >;
-    expect(slowScales.y!.max).toBe(100);
+    expect(slow.finishHours).toBeGreaterThan(90);
+    expect(slowScales.y!.max).toBe(90);
+  });
+
+  it("ends the axis at the chosen wave's limit and keeps night boxes inside it", () => {
+    for (const [waveId, limit] of [["A", 80], ["W", 84], ["G", 90]] as const) {
+      const slow = computePlan(pbp2023, settings({ waveId, avgSpeedKmh: 8, avgStopHours: 2 }));
+      const { options } = chartConfig(slow, pbp2023, en, "en");
+      expect((options.scales as Record<string, { max: number }>).y!.max).toBe(limit);
+      const boxes = Object.values(
+        (options.plugins!.annotation as { annotations: Record<string, { yMin: number; yMax: number }> })
+          .annotations,
+      );
+      expect(boxes.length).toBeGreaterThan(0);
+      for (const box of boxes) {
+        expect(box.yMin).toBeLessThan(limit);
+        expect(box.yMax).toBeLessThanOrEqual(limit);
+      }
+    }
   });
 
   it("labels the limit line for the chosen wave", () => {

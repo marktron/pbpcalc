@@ -41,4 +41,9 @@ export interface EventData {
   defaultWaveId: string;
   /** False while the organiser has only published start windows, not final waves. */
   wavesConfirmed: boolean;
+  /**
+   * An earlier edition whose closing times are used to estimate this one's
+   * for any stop without closingMinutes.
+   */
+  closingReference?: EventData;
 }

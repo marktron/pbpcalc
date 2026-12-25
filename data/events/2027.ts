@@ -1,3 +1,4 @@
+import { pbp2023 } from "./2023";
 import type { EventData, Stop, Wave, WaveNote, TimeLimit } from "./types";
 
 // PBP 2027, from https://www.paris-brest-paris.org/en/route/ (read 2026-12-25).
@@ -7,7 +8,8 @@ import type { EventData, Stop, Wave, WaveNote, TimeLimit } from "./types";
 //   2. Stops: add closingMinutes (minutes after the rider's start) per time limit.
 //   3. Waves: replace the generated list with the final waves and letters,
 //      then set wavesConfirmed to true.
-// The provisional banner disappears once all three are done.
+// The provisional banner disappears once all three are done. Closing times
+// are estimated from 2023 (closingReference below) for any stop without them.
 //
 // Published so far: the stage towns and their order, which are controls,
 // three distances (Mortagne 119, Brest 590, finish 1220) and the start
@@ -104,4 +106,7 @@ export const pbp2027: EventData = {
   waves,
   defaultWaveId: "sun-1745",
   wavesConfirmed: false,
+  // Until ACP publishes closing times, they are estimated from the 2023
+  // schedule at the same distance. Published closingMinutes on a stop win.
+  closingReference: pbp2023,
 };

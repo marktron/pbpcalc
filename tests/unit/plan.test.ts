@@ -211,15 +211,52 @@ describe("closing times", () => {
   });
 
   it("falls back to a straight-line average when no closing time is published", () => {
-    const plan = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    const noReference = { ...pbp2027, closingReference: undefined };
+    const plan = computePlan(noReference, settings({ waveId: "sun-1745" }));
     const pontivy = row(plan, "pontivy");
     expect(pontivy.closingHours).toBeNull();
+    expect(pontivy.closingEstimated).toBe(false);
     expect(pontivy.late).toBe(false);
     expect(pontivy.timeInHandBasis).toBe("average");
     expect(pontivy.timeInHandHours).toBeCloseTo(
       (90 / 1220) * pontivy.stop.distanceKm - pontivy.arrivalHours,
       10,
     );
+  });
+
+  it("estimates a missing closing time from the reference edition", () => {
+    const plan = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    const brest = row(plan, "brest");
+    // 590 km sits between Carhaix (514.9 km, 2058 min) and Brest (604.3 km,
+    // 2419 min) on the 2023 90 hour schedule.
+    const expected = (2058 + ((2419 - 2058) * (590 - 514.9)) / (604.3 - 514.9)) / 60;
+    expect(brest.closingEstimated).toBe(true);
+    expect(brest.closingHours).toBeCloseTo(expected, 10);
+    expect(brest.timeInHandBasis).toBe("estimate");
+    expect(brest.timeInHandHours).toBeCloseTo(expected - brest.arrivalHours, 10);
+    expect(row(plan, "start").closingEstimated).toBe(false);
+    expect(row(plan, "finish").closingEstimated).toBe(false);
+    expect(row(plan, "finish").closingHours).toBe(90);
+  });
+
+  it("flags a rider who arrives after an estimated closing time", () => {
+    const plan = computePlan(pbp2027, settings({ waveId: "sun-1745", avgSpeedKmh: 12 }));
+    expect(row(plan, "villaines-out").late).toBe(true);
+    // Not a control, so never late.
+    expect(row(plan, "mortagne-out").late).toBe(false);
+  });
+
+  it("prefers a published closing time over the estimate", () => {
+    const event = {
+      ...pbp2027,
+      stops: pbp2027.stops.map((s) =>
+        s.id === "brest" ? { ...s, closingMinutes: { 80: 2100, 84: 2200, 90: 2300 } } : s,
+      ),
+    };
+    const brest = row(computePlan(event, settings({ waveId: "sun-1745" })), "brest");
+    expect(brest.closingEstimated).toBe(false);
+    expect(brest.closingHours).toBeCloseTo(2300 / 60, 10);
+    expect(brest.timeInHandBasis).toBe("closing");
   });
 
   it("goes negative when the rider is behind", () => {
@@ -294,5 +331,7 @@ describe("provisional status", () => {
 
   it("is set while 2027 data is missing", () => {
     expect(provisionalStatus(pbp2027).any).toBe(true);
+    // Estimated closing times do not count as published.
+    expect(provisionalStatus(pbp2027).closingTimes).toBe(true);
   });
 });

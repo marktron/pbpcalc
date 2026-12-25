@@ -21,7 +21,7 @@ export const fr: Strings = {
     close: "Fermer",
   },
   provisional:
-    "Provisoire : l'ACP n'a pas encore publié le parcours complet de {year}. Les distances marquées ≈ sont indicatives, les heures de fermeture des contrôles manquent, et les vagues de départ sont indiquées par heure de départ en attendant l'attribution des lettres.",
+    "Provisoire : l'ACP n'a pas encore publié le parcours complet de {year}. Les distances marquées ≈ sont indicatives, les heures de fermeture des contrôles marquées ≈ sont estimées à partir de celles de 2023, et les vagues de départ sont indiquées par heure de départ en attendant l'attribution des lettres.",
   chart: {
     xAxisLabel: "Kilomètres",
     yAxisLabel: "Heures",
