@@ -1,6 +1,9 @@
 import { defineConfig, devices } from "@playwright/test";
 
 const PORT = 4173;
+// Set E2E_BASE_URL to run the same tests against a deployed site, e.g.
+//   E2E_BASE_URL=https://deploy-preview-8--pbpcalc.netlify.app npm run test:e2e
+const remote = process.env.E2E_BASE_URL;
 
 // Smoke tests against the real static export in out/, in a visitor timezone
 // that is not France.
@@ -9,7 +12,7 @@ export default defineConfig({
   fullyParallel: true,
   reporter: "list",
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: remote ?? `http://localhost:${PORT}`,
     timezoneId: "America/Toronto",
     locale: "en-CA",
   },
@@ -17,10 +20,12 @@ export default defineConfig({
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },
     { name: "phone", use: { ...devices["Pixel 7"] } },
   ],
-  webServer: {
-    command: `npm run build && node tests/e2e/serve.mjs ${PORT}`,
-    url: `http://localhost:${PORT}`,
-    reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
-  },
+  webServer: remote
+    ? undefined
+    : {
+        command: `npm run build && node tests/e2e/serve.mjs ${PORT}`,
+        url: `http://localhost:${PORT}`,
+        reuseExistingServer: !process.env.CI,
+        timeout: 120_000,
+      },
 });
