@@ -1,7 +1,7 @@
 import { Permanent_Marker, Work_Sans } from "next/font/google";
 
 export const workSans = Work_Sans({
-  subsets: ["latin", "latin-ext"],
+  subsets: ["latin"],
   variable: "--font-work-sans",
   display: "swap",
 });
