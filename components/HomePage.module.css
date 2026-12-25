@@ -1,0 +1,97 @@
+.flag {
+  display: flex;
+  flex-direction: row;
+  height: 10px;
+  box-shadow: 0 -10px 25px var(--gray-med);
+}
+.stripeBlue,
+.stripeWhite,
+.stripeRed {
+  width: 33.333%;
+}
+.stripeBlue {
+  background-color: var(--blue-dark);
+}
+.stripeWhite {
+  background-color: var(--white);
+}
+.stripeRed {
+  background-color: var(--red);
+}
+.headline {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 40px;
+}
+.headline h1 {
+  font-weight: 900;
+  font-size: 2rem;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--blue-dark);
+  text-align: center;
+  background: linear-gradient(
+    45deg,
+    hsl(231deg 30% 26%) 0%,
+    hsl(223deg 34% 31%) 21%,
+    hsl(216deg 38% 35%) 30%,
+    hsl(211deg 42% 39%) 39%,
+    hsl(207deg 47% 42%) 46%,
+    hsl(203deg 52% 45%) 54%,
+    hsl(200deg 57% 48%) 61%,
+    hsl(197deg 62% 50%) 69%,
+    hsl(194deg 72% 52%) 79%,
+    hsl(192deg 83% 55%) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+/* Japanese: break the title between words, not inside one, and give the
+   taller glyphs a little more line height. */
+.headline h1:lang(ja) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+.headline em {
+  font-weight: 400;
+  font-style: italic;
+  font-family: var(--font-marker), "Permanent Marker", sans-serif;
+  font-size: 1.5rem;
+  margin-bottom: 5px;
+  transform: rotate(-2.5deg);
+}
+.content {
+  display: flex;
+  flex-direction: column;
+  margin: 30px auto;
+  max-width: 1400px;
+  padding: 0 20px;
+}
+/* A note about the data, not an error: neutral, with a rule to set it apart. */
+.provisional {
+  border-left: solid 3px var(--gray-light);
+  font-size: 90%;
+  padding: 2px 0 2px 14px;
+  margin-bottom: 28px;
+}
+.footer {
+  font-size: 80%;
+  text-align: center;
+  padding: 0 20px 20px 20px;
+}
+@media (min-width: 768px) {
+  .headline h1 {
+    font-size: 3rem;
+  }
+}
+@media print {
+  .flag,
+  .headline,
+  .footer {
+    display: none;
+  }
+}

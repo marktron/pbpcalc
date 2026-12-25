@@ -1,54 +1,46 @@
-<p align="center">
-  <a href="https://www.gatsbyjs.com/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter">
-    <img alt="Gatsby" src="https://www.gatsbyjs.com/Gatsby-Monogram.svg" width="60" />
-  </a>
-</p>
-<h1 align="center">
-  Gatsby minimal starter
-</h1>
+# pbpcalc
 
-## 🚀 Quick start
+Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night.
 
-1.  **Create a Gatsby site.**
+Next.js (App Router, static export), TypeScript, Chart.js. Hosted on Netlify.
 
-    Use the Gatsby CLI to create a new site, specifying the minimal starter.
+## Commands
 
-    ```shell
-    # create a new Gatsby site using the minimal starter
-    npm init gatsby
-    ```
+```sh
+npm install
+npm run dev        # http://localhost:3000
+npm run check      # type-check + unit and component tests
+npm run test:e2e   # builds, serves out/ and runs the Playwright smoke tests
+npm run build      # static site in out/
+npm run og         # builds, then redraws the social preview images in public/
+```
 
-2.  **Start developing.**
+The first `test:e2e` run needs `npx playwright install chromium`.
 
-    Navigate into your new site’s directory and start it up.
+## Updating the event data
 
-    ```shell
-    cd my-gatsby-site/
-    npm run develop
-    ```
+Everything about an edition lives in one file, `data/events/2027.ts`. When ACP publishes the final route:
 
-3.  **Open the code and start customizing!**
+1. **Distances.** Set each stop's `distanceKm` and change `placeholder(...)` to `confirmed(...)`.
+2. **Closing times.** Add `closingMinutes: { 80: …, 84: …, 90: … }` to each stop: minutes after the rider's own start. Until then each stop's closing time is estimated from the 2023 schedule at the same distance (`lib/estimateClosing.ts`) and shown with ≈.
+3. **Start waves.** Replace the generated `waves` list with the final one, add `letter` to each wave, and set `wavesConfirmed: true`. Check `defaultWaveId` still exists.
+4. Run `npm run check`. `tests/unit/events.test.ts` has a block pinned to what ACP had published on 2026-12-25 (which distances are confirmed, the start windows). Update it to match.
 
-    Your site is now running at http://localhost:8000!
+The red "Provisional" banner and the ≈ marks disappear on their own once all stops are confirmed, every control has closing times and `wavesConfirmed` is true.
 
-    Edit `src/pages/index.js` to see your site update in real-time!
+For a new edition, copy the file, point `currentEvent` in `data/events/index.ts` at it, and saved settings start fresh (the localStorage key includes the year). Then run `npm run og` and commit the images: the social preview cards carry the year and each language's page title.
 
-4.  **Learn more**
+## Layout
 
-    - [Documentation](https://www.gatsbyjs.com/docs/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
+| Path | What |
+|---|---|
+| `data/events/` | Typed event data: stops, waves, sunrise and sunset. 2023 is kept as a test fixture. |
+| `lib/plan.ts` | The calculation. Pure functions, no React. All times are Europe/Paris. |
+| `lib/view.ts` | Turns a plan into table rows, chart config and tooltip text. Also pure. |
+| `lib/state.ts` | Reducer and localStorage validation. |
+| `lib/i18n/` | Strings for English, French, German, Italian, Spanish and Japanese. |
+| `components/` | React components and their CSS Modules. |
+| `app/` | One root layout per language (`/`, `/fr`, `/de`, `/it`, `/es`, `/ja`), so each page has the right `<html lang>`. |
+| `tests/` | `unit` and `components` run under Vitest, `e2e` under Playwright. |
 
-    - [Tutorials](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Guides](https://www.gatsbyjs.com/tutorial/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [API Reference](https://www.gatsbyjs.com/docs/api-reference/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Plugin Library](https://www.gatsbyjs.com/plugins?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-    - [Cheat Sheet](https://www.gatsbyjs.com/docs/cheat-sheet/?utm_source=starter&utm_medium=readme&utm_campaign=minimal-starter)
-
-## 🚀 Quick start (Gatsby Cloud)
-
-Deploy this starter with one click on [Gatsby Cloud](https://www.gatsbyjs.com/cloud/):
-
-[<img src="https://www.gatsbyjs.com/deploynow.svg" alt="Deploy to Gatsby Cloud">](https://www.gatsbyjs.com/dashboard/deploynow?url=https://github.com/gatsbyjs/gatsby-starter-minimal)
+`tests/fixtures/legacy-2023.json` is the output of the original 2023 calculation. The engine is tested against it.

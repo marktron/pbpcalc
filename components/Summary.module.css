@@ -1,0 +1,35 @@
+/* One row of label-over-value pairs; two columns on a phone. */
+.summary {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 20px;
+  margin: 0 0 20px;
+  padding: 0 4px;
+  font-variant-numeric: tabular-nums;
+}
+.summary dt {
+  font-size: 85%;
+  color: var(--gray-med);
+}
+.summary dd {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--blue-dark);
+  overflow-wrap: anywhere;
+}
+.summary .behind {
+  color: var(--red-text);
+}
+@media print, (min-width: 1000px) {
+  .summary {
+    display: flex;
+    flex-direction: row;
+    justify-content: center;
+    gap: 56px;
+  }
+  .summary dd {
+    font-size: 1.75rem;
+  }
+}

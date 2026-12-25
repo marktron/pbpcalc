@@ -1,0 +1,11 @@
+/* A quiet hint, not a banner: it should not compete with the plan. */
+.instructions {
+  font-size: 90%;
+  padding: 0 4px;
+  margin-top: 20px;
+}
+@media print {
+  .instructions {
+    display: none;
+  }
+}
