@@ -12,6 +12,7 @@ npm run dev        # http://localhost:3000
 npm run check      # type-check + unit and component tests
 npm run test:e2e   # builds, serves out/ and runs the Playwright smoke tests
 npm run build      # static site in out/
+npm run og         # builds, then redraws the social preview images in public/
 ```
 
 The first `test:e2e` run needs `npx playwright install chromium`.
@@ -27,7 +28,7 @@ Everything about an edition lives in one file, `data/events/2027.ts`. When ACP p
 
 The red "Provisional" banner and the ≈ marks disappear on their own once all stops are confirmed, every control has closing times and `wavesConfirmed` is true.
 
-For a new edition, copy the file, point `currentEvent` in `data/events/index.ts` at it, and saved settings start fresh (the localStorage key includes the year).
+For a new edition, copy the file, point `currentEvent` in `data/events/index.ts` at it, and saved settings start fresh (the localStorage key includes the year). Then run `npm run og` and commit the images: the social preview cards carry the year and each language's page title.
 
 ## Layout
 

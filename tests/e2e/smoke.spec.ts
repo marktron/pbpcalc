@@ -206,8 +206,17 @@ test("has correct social metadata", async ({ page }) => {
   await page.goto("/fr/");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
     "content",
-    "https://pbpcalc.com/og-image.png",
+    "https://pbpcalc.com/og-image-fr.png",
   );
+  await expect(page.locator('link[rel="alternate"][hreflang="x-default"]')).toHaveAttribute(
+    "href",
+    "https://pbpcalc.com/",
+  );
+  // The image the tag points at is really served, as is robots.txt.
+  expect((await page.request.get("/og-image-fr.png")).status()).toBe(200);
+  const robots = await page.request.get("/robots.txt");
+  expect(robots.status()).toBe(200);
+  expect(await robots.text()).toContain("Sitemap: https://pbpcalc.com/sitemap.xml");
   await expect(page.locator('meta[property="og:url"]')).toHaveAttribute(
     "content",
     "https://pbpcalc.com/fr/",

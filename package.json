@@ -10,6 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "test:e2e": "playwright test",
+    "og": "next build && node scripts/og-images.mjs",
     "check": "npm run typecheck && npm run test"
   },
   "dependencies": {

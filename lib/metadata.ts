@@ -5,6 +5,13 @@ import { localePath, ogLocale, strings } from "./i18n";
 
 export const SITE_URL = "https://pbpcalc.com";
 
+/**
+ * The social preview image for a language, drawn by scripts/og-images.mjs.
+ * English keeps the original file name.
+ */
+export const ogImagePath = (locale: Locale) =>
+  locale === "en" ? "/og-image.png" : `/og-image-${locale}.png`;
+
 export function pageMetadata(locale: Locale): Metadata {
   const s = strings[locale];
   const values = { year: currentEvent.year };
@@ -17,7 +24,8 @@ export function pageMetadata(locale: Locale): Metadata {
     keywords: fill(s.meta.keywords, values),
     alternates: {
       canonical: localePath[locale],
-      languages: localePath,
+      // x-default: where to send a visitor whose language is none of these.
+      languages: { ...localePath, "x-default": localePath.en },
     },
     openGraph: {
       title,
@@ -25,13 +33,13 @@ export function pageMetadata(locale: Locale): Metadata {
       type: "website",
       url: localePath[locale],
       locale: ogLocale[locale],
-      images: ["/og-image.png"],
+      images: [ogImagePath(locale)],
     },
     twitter: {
       card: "summary_large_image",
       title,
       description,
-      images: ["/og-image.png"],
+      images: [ogImagePath(locale)],
     },
   };
 }
