@@ -30,6 +30,13 @@ ChartJS.register(
 );
 defaults.font.size = 14;
 defaults.font.family = workSans.style.fontFamily;
+
+/**
+ * The page's own font. Pages in a script Work Sans lacks use the system font
+ * (app/globals.css), and the chart's labels should match the text around it.
+ */
+const pageFont = () =>
+  typeof document === "undefined" ? undefined : getComputedStyle(document.body).fontFamily;
 defaults.color = colors.grayMed;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
@@ -60,6 +67,8 @@ export default function Chart({ plan, event, strings, locale }: Props) {
     const config = chartConfig(plan, event, strings, locale);
     // The line redraws in place, without easing, when motion is reduced.
     if (reducedMotion) config.options.animation = false;
+    const family = pageFont();
+    if (family) config.options.font = { ...config.options.font, family };
     return config;
   }, [plan, event, strings, locale, reducedMotion]);
   return (

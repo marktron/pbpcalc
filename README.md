@@ -30,6 +30,24 @@ The red "Provisional" banner and the ≈ marks disappear on their own once all s
 
 For a new edition, copy the file, point `currentEvent` in `data/events/index.ts` at it, and saved settings start fresh (the localStorage key includes the year). Then run `npm run og` and commit the images: the social preview cards carry the year and each language's page title.
 
+## Adding a language
+
+A language is one file: `lib/i18n/locales/<tag>.ts`, named after its BCP 47 tag in lower case (`nl.ts`, `zh-hant.ts`). Copy `en.ts`, translate the strings, and fill in the fields at the top: `code`, `name` (the language's own name), `ogLocale`, `flag` (SVG for the menu icon) and, for a script other than Latin, `script`. `lib/i18n/types.ts` documents each field.
+
+Everything else follows from the file: the route (`/<tag>/`) with its own `<html lang>`, the page title and description, the entry in the language menu, the hreflang links on every other page, the sitemap entry and the 404 page's link home. Nothing else is edited. (`scripts/locales.mjs` writes the list of imports, `lib/i18n/locales.generated.ts`, before every dev, build, type-check and test run; it is not committed.)
+
+Then:
+
+```sh
+npm run check      # every key present, placeholders intact, tags valid
+npm run og         # draws public/og-image-<tag>.png, the social preview card
+npm run test:e2e   # every language: served correctly, nothing clips or overflows at 320 to 412 px
+```
+
+Commit the file and its image. Use the words that country's randonneurs use (their national club's pages are the reference), keep `{year}`, `{0}`, `{1}` as they are, and keep the short labels short: most visitors are on a phone.
+
+To remove a language, delete its file and its image.
+
 ## Layout
 
 | Path | What |
@@ -38,9 +56,9 @@ For a new edition, copy the file, point `currentEvent` in `data/events/index.ts`
 | `lib/plan.ts` | The calculation. Pure functions, no React. All times are Europe/Paris. |
 | `lib/view.ts` | Turns a plan into table rows, chart config and tooltip text. Also pure. |
 | `lib/state.ts` | Reducer and localStorage validation. |
-| `lib/i18n/` | Strings for English, French, German, Italian, Spanish and Japanese. |
+| `lib/i18n/locales/` | One file per language: its strings, name, menu icon and tags. See “Adding a language”. |
 | `components/` | React components and their CSS Modules. |
-| `app/` | One root layout per language (`/`, `/fr`, `/de`, `/it`, `/es`, `/ja`), so each page has the right `<html lang>`. |
+| `app/` | Two root layouts, `(en)` for `/` and `[locale]` for every other language (`/fr/`, `/ja/`, `/zh-hant/`…), so each page is served with the right `<html lang>`. |
 | `tests/` | `unit` and `components` run under Vitest, `e2e` under Playwright. |
 
 `tests/fixtures/legacy-2023.json` is the output of the original 2023 calculation. The engine is tested against it.

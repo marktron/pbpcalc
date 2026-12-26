@@ -1,0 +1,115 @@
+import type { LocaleFile } from "../types";
+
+// Brazilian Portuguese (most Portuguese-speaking PBP riders are Brazilian), in
+// the vocabulary of Randonneurs Brasil: "PC" for a control, "largada", "folga".
+// Where the choice was free, wording that also reads naturally in Portugal
+// ("PC" instead of controle/controlo, "cursor" instead of mouse/rato).
+const pt: LocaleFile = {
+  code: "pt",
+  name: "Português",
+  ogLocale: "pt_BR",
+  intl: "pt-BR",
+  // A neutral badge: the language spans Brazil and Portugal.
+  flag: `<rect width="60" height="40" fill="#2f3957"/><text x="30" y="28" font-size="22" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif">PT</text>`,
+  strings: {
+    meta: {
+      title: "Calculadora de percurso Paris–Brest–Paris {year}",
+      description:
+        "Planeje sua aventura randonneur no Paris-Brest-Paris {year} com esta calculadora de percurso do PBP (nada oficial). Otimize seus horários, monte sua estratégia e fique à frente dos tempos limite.",
+      keywords:
+        "Paris-Brest-Paris, PBP, PBP {year}, evento de ciclismo, calculadora de percurso, planejamento de brevet, acompanhamento do progresso, ciclismo de longa distância, randonneur, audax, BRM, PC",
+    },
+    header: {
+      unofficial: "(nada oficial)",
+      title: "Calculadora de percurso Paris–Brest–Paris {year}",
+    },
+    footer: {
+      madeBy: "Feito no Canadá por",
+    },
+    nav: {
+      language: "Idioma",
+      about: "Sobre",
+      close: "Fechar",
+    },
+    provisional:
+      "Provisório: o ACP ainda não publicou o percurso completo de {year}. As distâncias marcadas com ≈ são provisórias, os horários de fechamento dos PCs marcados com ≈ são estimados a partir dos horários de 2023, e os grupos de largada aparecem pelo horário de largada até que as letras dos grupos sejam atribuídas.",
+    summary: {
+      label: "Seu plano",
+      finish: "Chegada",
+      elapsed: "Decorrido",
+      inHand: "Folga",
+    },
+    chart: {
+      xAxisLabel: "Quilômetros",
+      yAxisLabel: "Horas",
+      night: "Noite",
+      arrivalTime: "Hora de chegada",
+      departureTime: "Hora de saída",
+      controlCloses: "PC fecha:",
+      timeInHand: "Folga",
+      distanceTo: "Distância até",
+      projectedTime: "Tempo previsto",
+      projectedFinishTime: "Hora de chegada prevista",
+      limitAverage: "Média de {0} horas",
+      closingLine: "Fechamento dos PCs",
+      label: "Gráfico do tempo decorrido previsto em função da distância",
+    },
+    instructions:
+      "Instruções: comece escolhendo seu grupo de largada, sua velocidade média e o tempo gasto nos PCs. Depois, ajuste as configurações de cada trecho do seu pedal. Passe o cursor sobre os pontos do gráfico acima para ver mais informações sobre cada PC.",
+    settings: {
+      generalSettings: "Configurações gerais",
+      startingWave: "Grupo de largada",
+      speed: "Velocidade (km/h)",
+      timeAtCtrl: "Tempo nos PCs (horas)",
+      hoursGroup: "{0} horas",
+      waveSpecial: "bicicletas especiais",
+      waveWomen: "grupo feminino",
+      waveAll: "todas as bicicletas",
+    },
+    timeTable: {
+      distance: "Distância",
+      speed: "Velocidade",
+      speedUnit: "Velocidade (km/h)",
+      elapsedTime: "Tempo decorrido",
+      control: "PC",
+      controlClosed: "PC fechado às {0}",
+      overLimit: "Acima do limite de {0} horas",
+      arrival: "Chegada",
+      arrivalTime: "Hora de chegada",
+      timeInHand: "Folga",
+      hoursAtCtrl: "Horas no PC",
+      departure: "Saída",
+      departureTime: "Hora de saída",
+      controlPoint: "Posto de controle",
+      foodOnly: "Só alimentação e serviços, não é um PC",
+      startFinish: "Largada e chegada",
+      estimated: "Distância provisória, ainda não publicada pelo ACP",
+      speedTo: "Velocidade até {0} (km/h)",
+      hoursAt: "Horas em {0}",
+    },
+    about: {
+      title: "Sobre este site",
+      aboutCopy:
+        "Esta calculadora foi feita para ajudar você a planejar sua estratégia de tempo para o {0} {year}. Em que ritmo você deve pedalar? Onde parar para dormir? Quanto tempo dá para gastar comendo doces de padaria nos PCs? Brinque com as opções para testar vários cenários.{1}Além de definir médias gerais de velocidade e de tempo nos PCs, você também pode ajustá-las para cada trecho.{1}Dica de mestre: passe o cursor sobre os PCs no gráfico para ver o detalhe da sua folga e a distância até o próximo PC.",
+      factorsTitle: "Alguns fatores importantes a considerar",
+      factorsStart:
+        "Você provavelmente vai largar mais rápido do que pretende.",
+      factorsNight: "Você vai pedalar mais devagar à noite.",
+      factorsWeather:
+        "O tempo vai afetar sua velocidade e quanto você fica parado nos PCs.",
+      factorsPrepared:
+        "Muita coisa acontece em 1200 km. Esta calculadora pode ajudar a planejar seu pedal, mas esteja pronto para se adaptar na hora, conforme as circunstâncias mudarem.",
+      questionsTitle: "Dúvidas e sugestões",
+      questionsCopy:
+        "Pode haver suposições aqui que estão completamente erradas! Por favor, relate qualquer bug no {0}. Fique à vontade para mandar qualquer outro comentário pelas plataformas abaixo.",
+      signOff: "A gente se vê na estrada!{0}Mark Allen",
+    },
+    notFound: {
+      title: "Página não encontrada",
+      body: "Desculpe, não encontramos o que você procurava.",
+      home: "Voltar ao início",
+    },
+  },
+};
+
+export default pt;

@@ -1,9 +1,17 @@
+import { readdirSync } from "node:fs";
 import { expect, test } from "@playwright/test";
+
+// One language per file in lib/i18n/locales.
+const LANGUAGES = readdirSync("lib/i18n/locales").filter((f) => f.endsWith(".ts")).length;
 
 const row = (page: import("@playwright/test").Page, id: string) =>
   page.getByTestId(`row-${id}`);
 
 test.beforeEach(async ({ page }) => {
+  // The tests are about the site, not about reaching Google Analytics.
+  await page.route(/googletagmanager\.com/, (route) =>
+    route.fulfill({ contentType: "text/javascript", body: "" }),
+  );
   const errors: string[] = [];
   page.on("pageerror", (e) => errors.push(e.message));
   page.on("console", (m) => {
@@ -108,9 +116,9 @@ for (const [path, lang, title, day, stopLabel] of [
     );
     // The menu lists every language and marks the current one.
     await page.locator("summary").click();
-    await expect(page.locator("nav details a")).toHaveCount(6);
+    await expect(page.locator("nav details a")).toHaveCount(LANGUAGES);
     // Flags are SVG, not emoji, so they also show on Windows.
-    await expect(page.locator("nav details a svg[data-flag]")).toHaveCount(6);
+    await expect(page.locator("nav details a svg[data-flag]")).toHaveCount(LANGUAGES);
     await expect(page.locator(`summary svg[data-flag="${lang}"]`)).toBeVisible();
     await expect(page.locator('nav details a[aria-current="page"]')).toHaveAttribute("lang", lang);
   });
@@ -164,7 +172,8 @@ test("closes the language menu on Escape and on a click outside", async ({ page 
   await expect(button).toBeFocused();
 
   await button.click();
-  await page.locator("h1").click();
+  // Outside the list, which on a phone is long enough to cover the heading.
+  await page.locator("footer").click({ position: { x: 5, y: 5 } });
   await expect(menu).not.toHaveAttribute("open", "");
 });
 
@@ -236,7 +245,7 @@ test("serves a 404 page for unknown URLs", async ({ page }) => {
   const errors = (page as unknown as { errors: string[] }).errors;
   errors.splice(0, errors.length, ...errors.filter((e) => !e.includes("status of 404")));
   await expect(page.getByRole("heading", { name: "Page not found" })).toBeVisible();
-  await expect(page.getByRole("link")).toHaveCount(6);
+  await expect(page.getByRole("link")).toHaveCount(LANGUAGES);
   await page.getByRole("link", { name: "Go home" }).click();
   await expect(page).toHaveURL(/\/$/);
 });

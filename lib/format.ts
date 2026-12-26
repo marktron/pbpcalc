@@ -1,6 +1,7 @@
 import type { DateTime } from "luxon";
 
-export type Locale = "en" | "fr" | "de" | "it" | "es" | "ja";
+/** A BCP 47 language tag, for formatting. The site's languages are `Locale` in lib/i18n. */
+export type Locale = string;
 
 /** Hours as hh:mm, truncated to the minute. Negative values get a minus sign. */
 export function formatDuration(hours: number): string {

@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
 import { currentEvent } from "@/data/events";
-import { fill, type Locale } from "./format";
-import { localePath, ogLocale, strings } from "./i18n";
+import { fill } from "./format";
+import {
+  DEFAULT_LOCALE,
+  hreflangPaths,
+  localePath,
+  ogLocale,
+  strings,
+  type Locale,
+} from "./i18n";
 
 export const SITE_URL = "https://pbpcalc.com";
 
@@ -10,7 +17,7 @@ export const SITE_URL = "https://pbpcalc.com";
  * English keeps the original file name.
  */
 export const ogImagePath = (locale: Locale) =>
-  locale === "en" ? "/og-image.png" : `/og-image-${locale}.png`;
+  locale === DEFAULT_LOCALE ? "/og-image.png" : `/og-image-${locale}.png`;
 
 export function pageMetadata(locale: Locale): Metadata {
   const s = strings[locale];
@@ -25,7 +32,7 @@ export function pageMetadata(locale: Locale): Metadata {
     alternates: {
       canonical: localePath[locale],
       // x-default: where to send a visitor whose language is none of these.
-      languages: { ...localePath, "x-default": localePath.en },
+      languages: { ...hreflangPaths, "x-default": localePath[DEFAULT_LOCALE] },
     },
     openGraph: {
       title,
