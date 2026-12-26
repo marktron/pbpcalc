@@ -48,13 +48,32 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }
-/* Japanese: break the title between words, not inside one, and give the
-   taller glyphs a little more line height. */
-.headline h1:lang(ja) {
-  word-break: keep-all;
-  overflow-wrap: anywhere;
+/* Scripts with taller glyphs than Latin (a locale file's `script`) get a
+   little more line height and no negative tracking. */
+:global(html[data-script="cjk"]) .headline h1 {
   line-height: 1.2;
   letter-spacing: 0;
+}
+:global(html[data-script="thai"]) .headline h1 {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+/* Japanese and Korean: break the title between words, not inside one. */
+.headline h1:lang(ja),
+.headline h1:lang(ko) {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+/* The marker font is Latin only and other scripts have no true italic. */
+:global(html[data-script]) .headline em {
+  font-style: normal;
+}
+/* A tagline or title that wraps stays centred, in lines of even length. */
+.headline em {
+  text-align: center;
+}
+:global(html[data-script]) .headline h1 {
+  text-wrap: balance;
 }
 .headline em {
   font-weight: 400;

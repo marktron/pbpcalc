@@ -8,3 +8,4 @@ playwright-report/
 *.code-workspace
 .env
 .DS_Store
+lib/i18n/locales.generated.ts

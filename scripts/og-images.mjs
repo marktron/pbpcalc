@@ -8,16 +8,16 @@ import { spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { chromium } from "@playwright/test";
 
+import { localeSlugs } from "./locales.mjs";
+
 const PORT = 4188;
-// English keeps the original file name, which is already shared around.
-const pages = [
-  ["/", "og-image.png"],
-  ["/fr/", "og-image-fr.png"],
-  ["/de/", "og-image-de.png"],
-  ["/it/", "og-image-it.png"],
-  ["/es/", "og-image-es.png"],
-  ["/ja/", "og-image-ja.png"],
-];
+// One card per file in lib/i18n/locales/. English keeps the original file
+// name, which is already shared around. To redraw only some languages:
+//   node scripts/og-images.mjs nl pl      (after a build)
+const only = process.argv.slice(2);
+const pages = localeSlugs()
+  .filter((slug) => only.length === 0 || only.includes(slug))
+  .map((slug) => (slug === "en" ? ["/", "og-image.png"] : [`/${slug}/`, `og-image-${slug}.png`]));
 const publicDir = fileURLToPath(new URL("../public/", import.meta.url));
 const server = spawn(
   "node",
@@ -27,8 +27,11 @@ const server = spawn(
 
 try {
   await new Promise((resolve) => setTimeout(resolve, 1000));
-  const browser = await chromium.launch();
+  // CHROMIUM_PATH: use an already-installed Chromium instead of Playwright's own.
+  const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
   const page = await browser.newPage({ viewport: { width: 1200, height: 630 } });
+  // The cards need nothing from outside the built site (analytics, for one).
+  await page.route(/^https?:\/\/(?!localhost)/, (route) => route.abort());
   for (const [path, file] of pages) {
     await page.goto(`http://localhost:${PORT}${path}`, { waitUntil: "networkidle" });
     // Let the page hydrate and draw the chart before rearranging it.

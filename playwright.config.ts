@@ -15,6 +15,8 @@ export default defineConfig({
     baseURL: remote ?? `http://localhost:${PORT}`,
     timezoneId: "America/Toronto",
     locale: "en-CA",
+    // CHROMIUM_PATH: use an already-installed Chromium instead of Playwright's own.
+    launchOptions: { executablePath: process.env.CHROMIUM_PATH || undefined },
   },
   projects: [
     { name: "desktop", use: { ...devices["Desktop Chrome"] } },

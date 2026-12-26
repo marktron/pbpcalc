@@ -3,6 +3,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { pbp2027 } from "@/data/events";
 import { formatDuration } from "@/lib/format";
+import { strings } from "@/lib/i18n";
 import { computePlan } from "@/lib/plan";
 import { defaultState, serializeState, storageKey } from "@/lib/state";
 
@@ -30,7 +31,7 @@ describe("Planner", () => {
   });
 
   it("renders one row per stop with the default plan", () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect(screen.getAllByTestId(/^row-/)).toHaveLength(pbp2027.stops.length);
     expect(finish()).toBeCloseTo(expected({}).finishHours, 10);
     expect(rowOf("brest").getByText("590 km")).toBeInTheDocument();
@@ -38,7 +39,7 @@ describe("Planner", () => {
   });
 
   it("offers every wave from the event data, with the default selected", () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     const picker = screen.getByLabelText("Starting Wave") as HTMLSelectElement;
     expect(within(picker).getAllByRole("option")).toHaveLength(pbp2027.waves.length);
     expect(picker.value).toBe(pbp2027.defaultWaveId);
@@ -46,7 +47,7 @@ describe("Planner", () => {
   });
 
   it("recalculates when the general speed changes", async () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     const speed = screen.getByLabelText("Speed (km/h)");
     await user.clear(speed);
     await user.type(speed, "25");
@@ -55,14 +56,14 @@ describe("Planner", () => {
   });
 
   it("changes the start time with the wave", async () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect(rowOf("start").getByText("Sun 17:45")).toBeInTheDocument();
     await user.selectOptions(screen.getByLabelText("Starting Wave"), "mon-0500");
     expect(rowOf("start").getByText("Mon 05:00")).toBeInTheDocument();
   });
 
   it("applies a per-stop override, including zero hours, and can clear it", async () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     const hours = screen.getByLabelText("Hours at Brest") as HTMLInputElement;
     expect(hours.value).toBe("");
     expect(hours.placeholder).toBe("0.5");
@@ -81,7 +82,7 @@ describe("Planner", () => {
   });
 
   it("applies a per-leg speed", async () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     await user.type(screen.getByLabelText("Speed to Pontivy (km/h)"), "15");
     expect(finish()).toBeCloseTo(
       expected({ overrides: { pontivy: { speedKmh: 15 } } }).finishHours,
@@ -90,14 +91,14 @@ describe("Planner", () => {
   });
 
   it("has no speed field at the start and no stop field at the start or finish", () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect(rowOf("start").queryAllByRole("textbox")).toHaveLength(0);
     expect(rowOf("finish").getAllByRole("textbox")).toHaveLength(1);
     expect(rowOf("brest").getAllByRole("textbox")).toHaveLength(2);
   });
 
   it("saves every setting and restores it on the next visit", async () => {
-    const first = render(<Planner locale="en" />);
+    const first = render(<Planner locale="en" strings={strings.en} />);
     await user.selectOptions(screen.getByLabelText("Starting Wave"), "sun-1600");
     const speed = screen.getByLabelText("Speed (km/h)");
     await user.clear(speed);
@@ -106,7 +107,7 @@ describe("Planner", () => {
     const before = finish();
     first.unmount();
 
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect((screen.getByLabelText("Starting Wave") as HTMLSelectElement).value).toBe("sun-1600");
     expect((screen.getByLabelText("Speed (km/h)") as HTMLInputElement).value).toBe("24");
     expect((screen.getByLabelText("Hours at Loudéac") as HTMLInputElement).value).toBe("5");
@@ -118,7 +119,7 @@ describe("Planner", () => {
       KEY,
       serializeState({ ...defaultState(pbp2027), waveId: "G" }),
     );
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect((screen.getByLabelText("Starting Wave") as HTMLSelectElement).value).toBe(
       pbp2027.defaultWaveId,
     );
@@ -129,19 +130,19 @@ describe("Planner", () => {
     window.localStorage.setItem("startWave", "K");
     window.localStorage.setItem("avgSpeed", "23");
     window.localStorage.setItem("avgCtrlTime", "0.75");
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect((screen.getByLabelText("Speed (km/h)") as HTMLInputElement).value).toBe("23");
     expect((screen.getByLabelText("Time at Controls (hours)") as HTMLInputElement).value).toBe("0.75");
   });
 
   it("always shows the instructions, with no button to dismiss them", () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect(screen.getByText(/^Instructions:/)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Close" })).not.toBeInTheDocument();
   });
 
   it("renders in French, including input labels and day names", () => {
-    render(<Planner locale="fr" />);
+    render(<Planner locale="fr" strings={strings.fr} />);
     expect(screen.getByLabelText("Vague")).toBeInTheDocument();
     expect(screen.getByLabelText("Heures à Brest")).toBeInTheDocument();
     expect(screen.getByLabelText("Vitesse jusqu'à Pontivy (km/h)")).toBeInTheDocument();
@@ -149,7 +150,7 @@ describe("Planner", () => {
   });
 
   it("marks food-only stops differently from controls", () => {
-    render(<Planner locale="en" />);
+    render(<Planner locale="en" strings={strings.en} />);
     expect(
       rowOf("mortagne-out").getByRole("img", { name: /Food and services only/ }),
     ).toBeInTheDocument();

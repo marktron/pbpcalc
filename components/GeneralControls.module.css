@@ -34,6 +34,22 @@
 .panel input {
   width: 60px;
 }
+/* On a phone a long label and its field wrap onto two lines instead of
+   pushing the field off the screen. */
+@media (max-width: 767px) {
+  .panel label {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 8px 10px;
+    max-width: 100%;
+  }
+  .panel input,
+  .panel select {
+    margin-left: 0;
+    max-width: 100%;
+  }
+}
 @media (min-width: 768px) {
   .panel {
     flex-direction: row;

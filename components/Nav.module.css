@@ -69,6 +69,12 @@
   z-index: 10;
   /* Size to the longest name, not to the narrow button it hangs from. */
   width: max-content;
+  max-width: calc(100vw - 20px);
+  /* Twenty-odd languages: the list scrolls inside the screen, not off it. */
+  max-height: calc(100vh - 80px);
+  max-height: calc(100dvh - 80px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   margin: 0;
   padding: 4px;
   list-style: none;
