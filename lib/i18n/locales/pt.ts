@@ -9,8 +9,8 @@ const pt: LocaleFile = {
   name: "Português",
   ogLocale: "pt_BR",
   intl: "pt-BR",
-  // A neutral badge: the language spans Brazil and Portugal.
-  flag: `<rect width="60" height="40" fill="#2f3957"/><text x="30" y="28" font-size="22" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif">PT</text>`,
+  // Brazil's flag, simplified: most Portuguese-speaking PBP riders are Brazilian.
+  flag: `<rect width="60" height="40" fill="#009c3b"/><path d="M30 4 55 20 30 36 5 20Z" fill="#ffdf00"/><circle cx="30" cy="20" r="8.5" fill="#002776"/><path d="M21.8 18.2A14 14 0 0 1 38.3 22" fill="none" stroke="#fff" stroke-width="1.6"/>`,
   strings: {
     meta: {
       title: "Calculadora de percurso Paris–Brest–Paris {year}",
