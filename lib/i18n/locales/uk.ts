@@ -56,7 +56,7 @@ const uk: LocaleFile = {
     settings: {
       generalSettings: "Загальні налаштування",
       startingWave: "Стартова група",
-      speed: "Швидкість (км/год)",
+      speed: "Швидкість (km/h)",
       timeAtCtrl: "Час на КП (год)",
       hoursGroup: "{0} год",
       waveSpecial: "спецвелосипеди",
@@ -66,7 +66,7 @@ const uk: LocaleFile = {
     timeTable: {
       distance: "Відстань",
       speed: "Швидкість",
-      speedUnit: "Швидкість (км/год)",
+      speedUnit: "Швидкість (km/h)",
       elapsedTime: "Час від старту",
       control: "КП",
       controlClosed: "КП закрито: {0}",
@@ -81,7 +81,7 @@ const uk: LocaleFile = {
       foodOnly: "Лише харчування та послуги, це не КП",
       startFinish: "Старт і фініш",
       estimated: "Умовна відстань, ACP її ще не опублікував",
-      speedTo: "Швидкість до {0} (км/год)",
+      speedTo: "Швидкість до {0} (km/h)",
       hoursAt: "Годин у {0}",
     },
     about: {

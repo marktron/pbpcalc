@@ -56,7 +56,7 @@ const da: LocaleFile = {
     settings: {
       generalSettings: "Generelle indstillinger",
       startingWave: "Startgruppe",
-      speed: "Fart (km/t)",
+      speed: "Fart (km/h)",
       timeAtCtrl: "Tid på kontroller (timer)",
       hoursGroup: "{0} timer",
       waveSpecial: "specialcykler",
@@ -66,7 +66,7 @@ const da: LocaleFile = {
     timeTable: {
       distance: "Distance",
       speed: "Fart",
-      speedUnit: "Fart (km/t)",
+      speedUnit: "Fart (km/h)",
       elapsedTime: "Forløbet tid",
       control: "Kontrol",
       controlClosed: "Kontrollen lukkede kl. {0}",
@@ -81,7 +81,7 @@ const da: LocaleFile = {
       foodOnly: "Kun mad og service, ikke et kontrolsted",
       startFinish: "Start og mål",
       estimated: "Pladsholder-distance, endnu ikke offentliggjort af ACP",
-      speedTo: "Fart til {0} (km/t)",
+      speedTo: "Fart til {0} (km/h)",
       hoursAt: "Timer i {0}",
     },
     about: {

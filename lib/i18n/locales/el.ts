@@ -59,7 +59,7 @@ const el: LocaleFile = {
     settings: {
       generalSettings: "Γενικές ρυθμίσεις",
       startingWave: "Γκρουπ εκκίνησης",
-      speed: "Ταχύτητα (χλμ/ώρα)",
+      speed: "Ταχύτητα (km/h)",
       timeAtCtrl: "Χρόνος στα κοντρόλ (ώρες)",
       hoursGroup: "{0} ώρες",
       waveSpecial: "ειδικά ποδήλατα",
@@ -69,7 +69,7 @@ const el: LocaleFile = {
     timeTable: {
       distance: "Απόσταση",
       speed: "Ταχύτητα",
-      speedUnit: "Ταχύτητα (χλμ/ώρα)",
+      speedUnit: "Ταχύτητα (km/h)",
       elapsedTime: "Συνολικός χρόνος",
       control: "Κοντρόλ",
       controlClosed: "Το κοντρόλ έκλεισε στις {0}",
@@ -84,7 +84,7 @@ const el: LocaleFile = {
       foodOnly: "Μόνο φαγητό και εξυπηρέτηση, όχι σημείο ελέγχου",
       startFinish: "Εκκίνηση και τερματισμός",
       estimated: "Ενδεικτική απόσταση, δεν έχει δημοσιευτεί ακόμη από την ACP",
-      speedTo: "Ταχύτητα έως {0} (χλμ/ώρα)",
+      speedTo: "Ταχύτητα έως {0} (km/h)",
       hoursAt: "Ώρες στο {0}",
     },
     about: {

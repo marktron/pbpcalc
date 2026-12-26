@@ -56,7 +56,7 @@ const nl: LocaleFile = {
     settings: {
       generalSettings: "Algemene instellingen",
       startingWave: "Startgroep",
-      speed: "Snelheid (km/u)",
+      speed: "Snelheid (km/h)",
       timeAtCtrl: "Tijd bij controles (uren)",
       hoursGroup: "{0} uur",
       waveSpecial: "velomobielen etc.",
@@ -66,7 +66,7 @@ const nl: LocaleFile = {
     timeTable: {
       distance: "Afstand",
       speed: "Snelheid",
-      speedUnit: "Snelheid (km/u)",
+      speedUnit: "Snelheid (km/h)",
       elapsedTime: "Reistijd",
       control: "Controle",
       controlClosed: "Controle gesloten om {0}",
@@ -81,7 +81,7 @@ const nl: LocaleFile = {
       foodOnly: "Alleen eten en voorzieningen, geen controle",
       startFinish: "Start en finish",
       estimated: "Voorlopige afstand, nog niet gepubliceerd door de ACP",
-      speedTo: "Snelheid naar {0} (km/u)",
+      speedTo: "Snelheid naar {0} (km/h)",
       hoursAt: "Uren in {0}",
     },
     about: {

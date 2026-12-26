@@ -1,7 +1,7 @@
 import type { LocaleFile } from "../types";
 
 // Plain, friendly Thai with no gendered particles (ครับ/ค่ะ). Controls are "CP",
-// as Thai audax riders say and write; units are กม./ชม. and ชม.; Western digits.
+// as Thai audax riders say and write; units are km/h and ชม.; Western digits.
 const th: LocaleFile = {
   code: "th",
   name: "ไทย",
@@ -57,7 +57,7 @@ const th: LocaleFile = {
     settings: {
       generalSettings: "ตั้งค่าทั่วไป",
       startingWave: "กลุ่มปล่อยตัว",
-      speed: "ความเร็ว (กม./ชม.)",
+      speed: "ความเร็ว (km/h)",
       timeAtCtrl: "เวลาหยุดที่ CP (ชม.)",
       hoursGroup: "{0} ชั่วโมง",
       waveSpecial: "จักรยานพิเศษ",
@@ -67,7 +67,7 @@ const th: LocaleFile = {
     timeTable: {
       distance: "ระยะทาง",
       speed: "ความเร็ว",
-      speedUnit: "ความเร็ว (กม./ชม.)",
+      speedUnit: "ความเร็ว (km/h)",
       elapsedTime: "เวลาที่ใช้",
       control: "CP",
       controlClosed: "CP ปิดไปแล้วเมื่อ {0}",
@@ -82,7 +82,7 @@ const th: LocaleFile = {
       foodOnly: "มีแค่อาหารและบริการ ไม่ใช่จุด CP",
       startFinish: "จุดปล่อยตัวและเส้นชัย",
       estimated: "ระยะทางสมมติ ACP ยังไม่ประกาศ",
-      speedTo: "ความเร็วไป {0} (กม./ชม.)",
+      speedTo: "ความเร็วไป {0} (km/h)",
       hoursAt: "ชม. ที่ {0}",
     },
     about: {
