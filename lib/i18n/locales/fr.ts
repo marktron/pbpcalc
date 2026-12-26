@@ -75,7 +75,7 @@ const fr: LocaleFile = {
       departure: "Départ",
       departureTime: "Heure de départ",
       controlPoint: "Contrôle",
-      foodOnly: "Nourriture et services uniquement, pas de contrôle",
+      foodOnly: "Restauration et services uniquement, pas de contrôle",
       startFinish: "Départ et arrivée",
       estimated: "Distance indicative, pas encore publiée par l'ACP",
       speedTo: "Vitesse jusqu'à {0} (km/h)",
@@ -84,7 +84,7 @@ const fr: LocaleFile = {
     about: {
       title: "À propos de ce site Web",
       aboutCopy:
-        "Ce calculateur est conçu pour vous aider à planifier votre stratégie horaire pour le {0} {year}. À quelle vitesse devriez-vous rouler ? Où devriez-vous vous arrêter pour dormir ? Combien de temps pouvez-vous vous permettre de passer à manger des pâtisseries aux contrôles ? Jouez avec les options pour tester différents scénarios.{1}En plus de définir des moyennes générales pour la vitesse et le temps aux contrôles, vous pouvez également personnaliser ces paramètres pour chaque segment.{1}Astuce de pro : Passez la souris sur les points de contrôle du graphique pour obtenir le détail de votre marge de temps et de la distance jusqu'au prochain contrôle.",
+        "Ce calculateur est conçu pour vous aider à planifier votre stratégie horaire pour le {0} {year}. À quelle vitesse devriez-vous rouler ? Où devriez-vous vous arrêter pour dormir ? Combien de temps pouvez-vous vous permettre de passer à manger des pâtisseries aux contrôles ? Jouez avec les options pour tester différents scénarios.{1}En plus de définir des moyennes générales pour la vitesse et le temps aux contrôles, vous pouvez également personnaliser ces paramètres pour chaque étape.{1}Astuce de pro : Passez la souris sur les points de contrôle du graphique pour obtenir le détail de votre marge de temps et de la distance jusqu'au prochain contrôle.",
       factorsTitle: "Quelques facteurs importants à considérer",
       factorsStart: "Vous commencerez probablement plus rapidement que prévu.",
       factorsNight: "Vous roulerez plus lentement la nuit.",

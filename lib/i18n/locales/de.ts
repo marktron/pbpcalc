@@ -56,7 +56,7 @@ const de: LocaleFile = {
       speed: "Geschwindigkeit (km/h)",
       timeAtCtrl: "Zeit an Kontrollen (Stunden)",
       hoursGroup: "{0} Stunden",
-      waveSpecial: "Spezialräder",
+      waveSpecial: "Spezial-Maschinen",
       waveWomen: "Frauengruppe",
       waveAll: "alle Räder",
     },

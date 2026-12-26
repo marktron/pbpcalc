@@ -26,7 +26,7 @@ const it: LocaleFile = {
       close: "Chiudi",
     },
     provisional:
-      "Provvisorio: l'ACP non ha ancora pubblicato il percorso completo del {year}. Le distanze con ≈ sono indicative, gli orari di chiusura dei controlli con ≈ sono stimati dagli orari del 2023, e i gruppi di partenza sono indicati per orario finché non vengono assegnate le lettere.",
+      "Provvisorio: l'ACP non ha ancora pubblicato il percorso completo del {year}. Le distanze con ≈ sono indicative, gli orari di chiusura dei controlli con ≈ sono stimati dagli orari del 2023, e le batterie di partenza sono indicate per orario finché non vengono assegnate le lettere.",
     summary: {
       label: "Il tuo piano",
       finish: "Arrivo",
@@ -49,22 +49,22 @@ const it: LocaleFile = {
       label: "Grafico del tempo previsto in funzione della distanza",
     },
     instructions:
-      "Istruzioni: scegli il gruppo di partenza, la velocità media e il tempo di sosta ai controlli. Poi personalizza i valori per ogni tratto. Passa il mouse sui punti del grafico qui sopra per vedere più dettagli su ogni controllo.",
+      "Istruzioni: scegli la batteria di partenza, la velocità media e il tempo di sosta ai controlli. Poi personalizza i valori per ogni tappa. Passa il mouse sui punti del grafico qui sopra per vedere più dettagli su ogni controllo.",
     settings: {
       generalSettings: "Impostazioni generali",
-      startingWave: "Gruppo di partenza",
+      startingWave: "Batteria di partenza",
       speed: "Velocità (km/h)",
       timeAtCtrl: "Sosta ai controlli (ore)",
       hoursGroup: "{0} ore",
       waveSpecial: "bici speciali",
-      waveWomen: "gruppo femminile",
+      waveWomen: "solo donne",
       waveAll: "tutte le bici",
     },
     timeTable: {
       distance: "Distanza",
       speed: "Velocità",
       speedUnit: "Velocità (km/h)",
-      elapsedTime: "Tempo trascorso",
+      elapsedTime: "Tempo impiegato",
       control: "Controllo",
       controlClosed: "Controllo chiuso alle {0}",
       overLimit: "Oltre il tempo limite di {0} ore",
@@ -84,7 +84,7 @@ const it: LocaleFile = {
     about: {
       title: "Informazioni sul sito",
       aboutCopy:
-        "Questo calcolatore ti aiuta a pianificare la tabella di marcia per la {0} {year}. A che velocità andare? Dove fermarti a dormire? Quanto tempo puoi permetterti di passare a mangiare dolci ai controlli? Gioca con le opzioni per provare scenari diversi.{1}Oltre alle medie generali di velocità e di sosta ai controlli, puoi personalizzarle per ogni tratto.{1}Consiglio: passa il mouse sui controlli nel grafico per vedere il tuo margine e la distanza fino al controllo successivo.",
+        "Questo calcolatore ti aiuta a pianificare la tabella di marcia per la {0} {year}. A che velocità andare? Dove fermarti a dormire? Quanto tempo puoi permetterti di passare a mangiare dolci ai controlli? Gioca con le opzioni per provare scenari diversi.{1}Oltre alle medie generali di velocità e di sosta ai controlli, puoi personalizzarle per ogni tappa.{1}Consiglio: passa il mouse sui controlli nel grafico per vedere il tuo margine e la distanza fino al controllo successivo.",
       factorsTitle: "Alcune cose importanti da considerare",
       factorsStart: "Probabilmente partirai più veloce di quanto vorresti.",
       factorsNight: "Di notte andrai più piano.",

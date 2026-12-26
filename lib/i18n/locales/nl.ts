@@ -59,7 +59,7 @@ const nl: LocaleFile = {
       speed: "Snelheid (km/u)",
       timeAtCtrl: "Tijd bij controles (uren)",
       hoursGroup: "{0} uur",
-      waveSpecial: "speciale fietsen",
+      waveSpecial: "velomobielen etc.",
       waveWomen: "vrouwengroep",
       waveAll: "alle fietsen",
     },

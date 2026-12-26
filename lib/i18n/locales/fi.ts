@@ -30,11 +30,11 @@ const fi: LocaleFile = {
       close: "Sulje",
     },
     provisional:
-      "Alustava: ACP ei ole vielä julkaissut vuoden {year} koko reittiä. Merkillä ≈ merkityt matkat ovat alustavia arvioita, merkillä ≈ merkityt kontrollien sulkeutumisajat on arvioitu vuoden 2023 aikojen perusteella, ja lähtöryhmät näytetään lähtöajan mukaan, kunnes ryhmien kirjaimet on jaettu.",
+      "Alustava: ACP ei ole vielä julkaissut vuoden {year} koko reittiä. ≈-merkityt matkat ovat alustavia arvioita, ≈-merkityt kontrollien sulkeutumisajat on arvioitu vuoden 2023 aikojen perusteella, ja lähtöryhmät näytetään lähtöajan mukaan, kunnes ryhmien kirjaimet on jaettu.",
     summary: {
       label: "Suunnitelmasi",
       finish: "Maali",
-      elapsed: "Kulunut",
+      elapsed: "Matka-aika",
       inHand: "Pelivara",
     },
     chart: {
@@ -50,7 +50,7 @@ const fi: LocaleFile = {
       projectedFinishTime: "Arvioitu maaliaika",
       limitAverage: "{0} tunnin keskiarvo",
       closingLine: "Kontrollien sulkeutumisajat",
-      label: "Kaavio arvioidusta kuluneesta ajasta suhteessa matkaan",
+      label: "Kaavio arvioidusta matka-ajasta suhteessa matkaan",
     },
     instructions:
       "Ohjeet: Valitse ensin lähtöryhmäsi, keskinopeutesi ja kontrolleilla kuluva aika. Muokkaa sitten asetuksia ajosi jokaiselle osuudelle. Vie hiiri yllä olevan kaavion pisteiden päälle, niin näet lisätietoja kustakin kontrollista.",
@@ -68,7 +68,7 @@ const fi: LocaleFile = {
       distance: "Matka",
       speed: "Nopeus",
       speedUnit: "Nopeus (km/h)",
-      elapsedTime: "Kulunut aika",
+      elapsedTime: "Matka-aika",
       control: "Kontrolli",
       controlClosed: "Kontrolli sulkeutui: {0}",
       overLimit: "Yli {0} tunnin aikarajan",
