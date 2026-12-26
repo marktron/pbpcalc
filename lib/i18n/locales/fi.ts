@@ -13,7 +13,7 @@ const fi: LocaleFile = {
     meta: {
       title: "Paris–Brest–Paris {year} -ajolaskuri",
       description:
-        "Suunnittele vuoden {year} Paris-Brest-Paris-randonneurseikkailusi tällä (täysin epävirallisella) PBP-ajolaskurilla. Hio aikataulusi, suunnittele strategiasi ja pysy aikarajojen edellä.",
+        "Suunnittele vuoden {year} Paris-Brest-Parisin randonneur-seikkailusi tällä (täysin epävirallisella) PBP-ajolaskurilla. Hio aikataulusi, suunnittele strategiasi ja pysy aikarajoissa.",
       keywords:
         "Paris-Brest-Paris, PBP, PBP {year}, pyöräilytapahtuma, ajolaskuri, brevetin suunnittelu, etenemisen seuranta, pitkän matkan pyöräily, randonneur-pyöräily, brevetti, randonneur",
     },
@@ -30,7 +30,7 @@ const fi: LocaleFile = {
       close: "Sulje",
     },
     provisional:
-      "Alustava: ACP ei ole vielä julkaissut vuoden {year} koko reittiä. Merkillä ≈ merkityt matkat ovat paikkamerkkejä, merkillä ≈ merkityt kontrollien sulkeutumisajat on arvioitu vuoden 2023 ajoista, ja lähtöryhmät näytetään lähtöajan mukaan, kunnes ryhmien kirjaimet on jaettu.",
+      "Alustava: ACP ei ole vielä julkaissut vuoden {year} koko reittiä. Merkillä ≈ merkityt matkat ovat alustavia arvioita, merkillä ≈ merkityt kontrollien sulkeutumisajat on arvioitu vuoden 2023 aikojen perusteella, ja lähtöryhmät näytetään lähtöajan mukaan, kunnes ryhmien kirjaimet on jaettu.",
     summary: {
       label: "Suunnitelmasi",
       finish: "Maali",
@@ -81,14 +81,14 @@ const fi: LocaleFile = {
       controlPoint: "Kontrolli",
       foodOnly: "Vain ruokaa ja palveluita, ei kontrolli",
       startFinish: "Lähtö ja maali",
-      estimated: "Paikkamerkkinä oleva matka, ACP ei ole vielä julkaissut sitä",
-      speedTo: "Nopeus kohteeseen: {0} (km/h)",
+      estimated: "Alustava matka, ACP ei ole vielä julkaissut sitä",
+      speedTo: "Nopeus matkalla kohteeseen {0} (km/h)",
       hoursAt: "Tunnit kohteessa: {0}",
     },
     about: {
       title: "Tietoja sivustosta",
       aboutCopy:
-        "Tämä laskuri on tehty avuksi, kun suunnittelet vuoden {year} {0} -ajosi aikataulustrategiaa. Kuinka kovaa kannattaa ajaa? Missä kannattaa pysähtyä nukkumaan? Kuinka paljon aikaa sinulla on varaa käyttää leivonnaisten syömiseen kontrolleilla? Leiki vaihtoehdoilla ja kokeile erilaisia skenaarioita.{1}Yleisten nopeuden ja kontrolliajan keskiarvojen lisäksi voit muokata niitä myös jokaiselle osuudelle erikseen.{1}Vinkki konkarilta: Vie hiiri kaavion kontrollipisteiden päälle, niin näet erittelyn pelivarastasi ja matkasta seuraavalle kontrollille.",
+        "Tämä laskuri on tehty avuksi, kun suunnittelet vuoden {year} {0}-ajosi aikataulustrategiaa. Kuinka kovaa kannattaa ajaa? Missä kannattaa pysähtyä nukkumaan? Kuinka paljon aikaa sinulla on varaa käyttää leivonnaisten syömiseen kontrolleilla? Leiki vaihtoehdoilla ja kokeile erilaisia skenaarioita.{1}Yleisten nopeuden ja kontrolliajan keskiarvojen lisäksi voit muokata niitä myös jokaiselle osuudelle erikseen.{1}Vinkki konkarilta: Vie hiiri kaavion kontrollipisteiden päälle, niin näet erittelyn pelivarastasi ja matkasta seuraavalle kontrollille.",
       factorsTitle: "Muutama tärkeä huomioitava asia",
       factorsStart: "Lähdet luultavasti liikkeelle kovempaa kuin aiot.",
       factorsNight: "Yöllä ajat hitaammin.",

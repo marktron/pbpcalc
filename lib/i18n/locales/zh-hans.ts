@@ -13,16 +13,16 @@ const zhHans: LocaleFile = {
     meta: {
       title: "{year}巴黎-布雷斯特-巴黎（PBP）骑行计算器",
       description:
-        "用这个（纯属非官方的）PBP骑行计算器，规划你{year}年的巴黎-布雷斯特-巴黎不间断骑行之旅。优化时间表，定好策略，始终跑在时限前面。",
+        "用这个（纯属非官方的）PBP骑行计算器，规划你{year}年的巴黎-布雷斯特-巴黎不间断骑行之旅。优化时间表，定好策略，始终赶在关门时间之前。",
       keywords:
-        "巴黎-布雷斯特-巴黎, Paris-Brest-Paris, PBP, PBP {year}, 自行车活动, 骑行计算器, BRM计划, 进度追踪, 长途骑行, 不间断骑行, Brevet, Randonneur",
+        "巴黎-布雷斯特-巴黎, Paris-Brest-Paris, PBP, PBP {year}, 自行车活动, 骑行计算器, BRM, 不间断骑行挑战赛, 骑行计划, 进度追踪, 长途骑行, 不间断骑行, Brevet, Randonneur",
     },
     header: {
       unofficial: "（纯属非官方）",
       title: "{year}巴黎-布雷斯特-巴黎骑行计算器",
     },
     footer: {
-      madeBy: "加拿大制作，作者",
+      madeBy: "加拿大制作，作者：",
     },
     nav: {
       language: "语言",
@@ -45,7 +45,7 @@ const zhHans: LocaleFile = {
       departureTime: "出发时间",
       controlCloses: "检查点关门：",
       timeInHand: "富余时间",
-      distanceTo: "距离",
+      distanceTo: "距",
       projectedTime: "预计用时",
       projectedFinishTime: "预计完赛时间",
       limitAverage: "{0}小时均速",

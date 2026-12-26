@@ -11,7 +11,7 @@ const it: LocaleFile = {
       description:
         "Pianifica la tua Paris-Brest-Paris {year} con questo calcolatore (del tutto non ufficiale). Organizza la tabella di marcia, prepara la strategia e resta entro i tempi limite.",
       keywords:
-        "Paris-Brest-Paris, PBP, PBP {year}, ciclismo, tabella di marcia, brevetto, randonnée, randonneur, lunga distanza",
+        "Paris-Brest-Paris, Parigi-Brest-Parigi, PBP, PBP {year}, ciclismo, tabella di marcia, brevetto, randonnée, randonneur, lunga distanza",
     },
     header: {
       unofficial: "(del tutto non ufficiale)",
@@ -30,7 +30,7 @@ const it: LocaleFile = {
     summary: {
       label: "Il tuo piano",
       finish: "Arrivo",
-      elapsed: "Tempo totale",
+      elapsed: "Tempo impiegato",
       inHand: "Margine",
     },
     chart: {
@@ -84,9 +84,9 @@ const it: LocaleFile = {
     about: {
       title: "Informazioni sul sito",
       aboutCopy:
-        "Questo calcolatore ti aiuta a pianificare la tabella di marcia per la {0} {year}. A che velocità andare? Dove fermarti a dormire? Quanto tempo puoi permetterti di passare a mangiare dolci ai controlli? Prova le varie opzioni per mettere alla prova scenari diversi.{1}Oltre alle medie generali di velocità e di sosta ai controlli, puoi personalizzarle per ogni tratto.{1}Consiglio: passa il mouse sui controlli nel grafico per vedere il tuo margine e la distanza fino al controllo successivo.",
+        "Questo calcolatore ti aiuta a pianificare la tabella di marcia per la {0} {year}. A che velocità andare? Dove fermarti a dormire? Quanto tempo puoi permetterti di passare a mangiare dolci ai controlli? Gioca con le opzioni per provare scenari diversi.{1}Oltre alle medie generali di velocità e di sosta ai controlli, puoi personalizzarle per ogni tratto.{1}Consiglio: passa il mouse sui controlli nel grafico per vedere il tuo margine e la distanza fino al controllo successivo.",
       factorsTitle: "Alcune cose importanti da considerare",
-      factorsStart: "Probabilmente partirai più veloce di quanto pensi.",
+      factorsStart: "Probabilmente partirai più veloce di quanto vorresti.",
       factorsNight: "Di notte andrai più piano.",
       factorsWeather:
         "Il meteo influirà sulla tua velocità e sul tempo che passerai ai controlli.",

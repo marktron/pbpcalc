@@ -12,15 +12,15 @@ const zhHant: LocaleFile = {
   flag: `<rect width="60" height="40" fill="#2f3957"/><text x="30" y="29" font-size="26" font-weight="700" text-anchor="middle" fill="#fff" font-family="system-ui, sans-serif">繁</text>`,
   strings: {
     meta: {
-      title: "{year} 巴黎-布雷斯特-巴黎（PBP）騎乘計算機",
+      title: "{year} Paris-Brest-Paris 騎乘計算機",
       description:
-        "用這個（完全非官方的）PBP 騎乘計算機，規劃你的 {year} 巴黎-布雷斯特-巴黎長途騎乘冒險。安排好時程、擬定策略，把時限甩在後頭。",
+        "用這個（完全非官方的）PBP 騎乘計算機，規劃你的 {year} Paris-Brest-Paris 長途騎乘冒險。安排好時程、擬定策略，把時限甩在後頭。",
       keywords:
         "巴黎-布雷斯特-巴黎, Paris-Brest-Paris, PBP, PBP {year}, 自行車活動, 單車, 騎乘計算機, BRM, Brevet 規劃, 進度追蹤, 長途騎乘, 長距離自行車, Randonneur, Audax",
     },
     header: {
       unofficial: "（完全非官方）",
-      title: "{year} 巴黎-布雷斯特-巴黎騎乘計算機",
+      title: "{year} Paris-Brest-Paris 騎乘計算機",
     },
     footer: {
       madeBy: "加拿大製作：",
@@ -31,10 +31,10 @@ const zhHant: LocaleFile = {
       close: "關閉",
     },
     provisional:
-      "暫定版：ACP 尚未公布 {year} 年的完整路線。標有 ≈ 的距離是暫代數值，標有 ≈ 的檢查點關門時間是依 2023 年的時間推估的；在梯次代號編定之前，出發梯次先以出發時間顯示。",
+      "暫定版：ACP 尚未公布 {year} 年的完整路線。標有 ≈ 的距離是暫代數值，標有 ≈ 的檢查點關閉時間是依 2023 年的時間推估的；在梯次代號編定之前，出發梯次先以出發時間顯示。",
     summary: {
       label: "你的計畫",
-      finish: "完成",
+      finish: "終點",
       elapsed: "經過時間",
       inHand: "餘裕時間",
     },
@@ -44,13 +44,13 @@ const zhHant: LocaleFile = {
       night: "夜間",
       arrivalTime: "抵達時間",
       departureTime: "出發時間",
-      controlCloses: "檢查點關門：",
+      controlCloses: "檢查點關閉：",
       timeInHand: "餘裕時間",
       distanceTo: "距離",
       projectedTime: "預計時間",
       projectedFinishTime: "預計完成時間",
       limitAverage: "{0} 小時均速",
-      closingLine: "檢查點關門時間",
+      closingLine: "檢查點關閉時間",
       label: "預計經過時間與距離的對照圖",
     },
     instructions:
@@ -71,7 +71,7 @@ const zhHant: LocaleFile = {
       speedUnit: "速度 (km/h)",
       elapsedTime: "經過時間",
       control: "檢查點",
-      controlClosed: "檢查點已於 {0} 關門",
+      controlClosed: "檢查點已於 {0} 關閉",
       overLimit: "超過 {0} 小時時限",
       arrival: "抵達",
       arrivalTime: "抵達時間",
@@ -89,7 +89,7 @@ const zhHant: LocaleFile = {
     about: {
       title: "關於本站",
       aboutCopy:
-        "這個計算機是用來幫你規劃 {year} 年{0}的時間策略。該騎多快？該在哪裡停下來睡覺？你有多少時間可以花在檢查點吃糕點？試試各種選項，測試不同的情境。{1}除了設定整體的平均速度和檢查點停留時間，你也可以針對每個路段個別調整。{1}小訣竅：把滑鼠移到圖表上的檢查點，就能看到你的餘裕時間和到下一個檢查點的距離。",
+        "這個計算機是用來幫你規劃 {year} 年 {0} 的時間策略。該騎多快？該在哪裡停下來睡覺？你有多少時間可以花在檢查點吃糕點？試試各種選項，測試不同的情境。{1}除了設定整體的平均速度和檢查點停留時間，你也可以針對每個路段個別調整。{1}小訣竅：把滑鼠移到圖表上的檢查點，就能看到你的餘裕時間和到下一個檢查點的距離。",
       factorsTitle: "幾個需要考慮的重要因素",
       factorsStart: "你出發時很可能會騎得比預期快。",
       factorsNight: "夜裡你會騎得比較慢。",

@@ -81,7 +81,7 @@ const ko: LocaleFile = {
       departureTime: "출발 시간",
       controlPoint: "컨트롤",
       foodOnly: "식사와 편의 시설만 있으며, 컨트롤이 아닙니다",
-      startFinish: "출발 및 도착",
+      startFinish: "출발 및 완주",
       estimated: "임시 거리, ACP가 아직 발표하지 않음",
       speedTo: "{0}까지 속도 (km/h)",
       hoursAt: "{0} 체류 (시간)",

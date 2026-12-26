@@ -34,7 +34,7 @@ const sh: LocaleFile = {
       close: "Zatvori",
     },
     provisional:
-      "Privremeno: ACP još nije objavio kompletnu rutu za {year}. Udaljenosti označene znakom ≈ su privremene, vremena zatvaranja kontrola označena znakom ≈ približno su izračunata prema vremenima iz 2023, a startne grupe prikazane su po vremenu starta dok ne dobiju slova.",
+      "Privremeno: ACP još nije objavio kompletnu rutu za {year}. Udaljenosti označene znakom ≈ su privremene, vremena zatvaranja kontrola označena znakom ≈ približno su izračunata prema vremenima iz 2023. godine, a startne grupe prikazane su po vremenu starta dok ne dobiju slova.",
     summary: {
       label: "Tvoj plan",
       finish: "Cilj",

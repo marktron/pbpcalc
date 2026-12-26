@@ -214,7 +214,8 @@ describe("chart", () => {
 
     const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
     const pontivy = tooltipText(p27, { rowIndex: 5, kind: "arrival" }, fr, "fr")!;
-    expect(pontivy.closes).toMatch(/^Contrôle fermé à ≈ lun\. \d\d:\d\d$/);
+    expect(pontivy.closes).toMatch(/ ≈ lun\. \d\d:\d\d$/);
+    expect(pontivy.closes!.startsWith(fr.chart.controlCloses)).toBe(true);
     const bare = computePlan(
       { ...pbp2027, closingReference: undefined },
       settings({ waveId: "sun-1745" }),
@@ -305,7 +306,7 @@ describe("chart", () => {
     const bare = { ...pbp2027, closingReference: undefined };
     const p84 = computePlan(bare, settings({ waveId: "mon-0500" }));
     const line = chartConfig(p84, bare, fr, "fr").data.datasets[1]!;
-    expect(line.label).toBe("Moyenne de 84 heures");
+    expect(line.label).toBe(fr.chart.limitAverage.replace("{0}", "84"));
     expect(line.data).toEqual([
       { x: 0, y: 0, rowIndex: -1, kind: "departure" },
       { x: 1220, y: 84, rowIndex: -1, kind: "arrival" },

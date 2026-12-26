@@ -9,7 +9,7 @@ const de: LocaleFile = {
     meta: {
       title: "Paris–Brest–Paris {year} Fahrtplaner",
       description:
-        "Plane dein Paris-Brest-Paris {year} mit diesem (völlig inoffiziellen) PBP-Fahrtplaner. Lege deinen Zeitplan fest, plane deine Strategie und bleib innerhalb der Zeitlimits.",
+        "Plane dein Randonneur-Abenteuer Paris-Brest-Paris {year} mit diesem (völlig inoffiziellen) PBP-Fahrtplaner. Optimiere deinen Zeitplan, plane deine Strategie und bleib innerhalb der Zeitlimits.",
       keywords:
         "Paris-Brest-Paris, PBP, PBP {year}, Radsport, Fahrtplaner, Brevet, Randonneur, Langstrecke",
     },
@@ -18,7 +18,7 @@ const de: LocaleFile = {
       title: "Paris–Brest–Paris {year} Fahrtplaner",
     },
     footer: {
-      madeBy: "Gemacht in Kanada von",
+      madeBy: "Entwickelt in Kanada von",
     },
     nav: {
       language: "Sprache",
@@ -30,7 +30,7 @@ const de: LocaleFile = {
     summary: {
       label: "Dein Plan",
       finish: "Ziel",
-      elapsed: "Fahrzeit",
+      elapsed: "Gesamtzeit",
       inHand: "Zeitpuffer",
     },
     chart: {
@@ -46,7 +46,7 @@ const de: LocaleFile = {
       projectedFinishTime: "Geplante Zielzeit",
       limitAverage: "{0}-Stunden-Schnitt",
       closingLine: "Kontrollschluss",
-      label: "Diagramm der geplanten Fahrzeit über die Distanz",
+      label: "Diagramm der geplanten Gesamtzeit über die Distanz",
     },
     instructions:
       "Anleitung: Wähle zuerst deine Startgruppe, deine Durchschnittsgeschwindigkeit und die Zeit an den Kontrollen. Passe dann die Werte für jeden Abschnitt deiner Fahrt an. Fahre mit der Maus über die Punkte im Diagramm oben, um mehr über jede Kontrolle zu erfahren.",
@@ -64,9 +64,9 @@ const de: LocaleFile = {
       distance: "Distanz",
       speed: "Tempo",
       speedUnit: "Geschwindigkeit (km/h)",
-      elapsedTime: "Fahrzeit",
+      elapsedTime: "Gesamtzeit",
       control: "Kontrolle",
-      controlClosed: "Kontrolle geschlossen um {0}",
+      controlClosed: "Kontrolle schloss um {0}",
       overLimit: "Über dem Zeitlimit von {0} Stunden",
       arrival: "Ankunft",
       arrivalTime: "Ankunftszeit",

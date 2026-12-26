@@ -14,7 +14,7 @@ const nl: LocaleFile = {
       description:
         "Plan je randonneursavontuur Paris-Brest-Paris {year} met deze (totaal onofficiële) PBP-ritcalculator. Optimaliseer je schema, bepaal je strategie en blijf de tijdslimieten voor.",
       keywords:
-        "Paris-Brest-Paris, Parijs-Brest-Parijs, PBP, PBP {year}, fietsevenement, ritcalculator, brevet plannen, voortgang volgen, langeafstandsfietsen, randonneur, randonneuren",
+        "Paris-Brest-Paris, Parijs-Brest-Parijs, PBP, PBP {year}, fietsevenement, ritcalculator, brevet plannen, voortgang volgen, langeafstandsfietsen, randonneur, randonneurs, brevetten",
     },
     header: {
       unofficial: "(totaal onofficieel)",
@@ -33,8 +33,8 @@ const nl: LocaleFile = {
     summary: {
       label: "Jouw plan",
       finish: "Finish",
-      elapsed: "Verstreken",
-      inHand: "Tijdsmarge",
+      elapsed: "Reistijd",
+      inHand: "Reservetijd",
     },
     chart: {
       xAxisLabel: "Kilometers",
@@ -43,16 +43,16 @@ const nl: LocaleFile = {
       arrivalTime: "Aankomsttijd",
       departureTime: "Vertrektijd",
       controlCloses: "Controle sluit:",
-      timeInHand: "Tijdsmarge",
+      timeInHand: "Reservetijd",
       distanceTo: "Afstand tot",
       projectedTime: "Verwachte tijd",
       projectedFinishTime: "Verwachte finishtijd",
       limitAverage: "{0}-uursgemiddelde",
       closingLine: "Sluitingstijden controles",
-      label: "Grafiek van de verwachte verstreken tijd tegen de afstand",
+      label: "Grafiek van de verwachte reistijd tegen de afstand",
     },
     instructions:
-      "Instructies: kies eerst je startgroep, je gemiddelde snelheid en de tijd die je bij de controles doorbrengt. Pas daarna de instellingen voor elke etappe van je rit aan. Beweeg met de muis over de punten in de grafiek hierboven voor meer informatie over elke controle.",
+      "Instructies: kies eerst je startgroep, je gemiddelde snelheid en de tijd die je bij de controles doorbrengt. Pas daarna de instellingen voor elk traject van je rit aan. Beweeg met de muis over de punten in de grafiek hierboven voor meer informatie over elke controle.",
     settings: {
       generalSettings: "Algemene instellingen",
       startingWave: "Startgroep",
@@ -67,13 +67,13 @@ const nl: LocaleFile = {
       distance: "Afstand",
       speed: "Snelheid",
       speedUnit: "Snelheid (km/u)",
-      elapsedTime: "Verstreken tijd",
+      elapsedTime: "Reistijd",
       control: "Controle",
       controlClosed: "Controle gesloten om {0}",
       overLimit: "Over de limiet van {0} uur",
       arrival: "Aankomst",
       arrivalTime: "Aankomsttijd",
-      timeInHand: "Tijdsmarge",
+      timeInHand: "Reservetijd",
       hoursAtCtrl: "Uren bij controle",
       departure: "Vertrek",
       departureTime: "Vertrektijd",
@@ -87,7 +87,7 @@ const nl: LocaleFile = {
     about: {
       title: "Over deze site",
       aboutCopy:
-        "Deze calculator is bedoeld om je te helpen bij het plannen van je tijdstrategie voor {0} {year}. Hoe hard moet je rijden? Waar moet je stoppen om te slapen? Hoeveel tijd kun je je veroorloven om bij de controles gebakjes te eten? Speel met de opties om verschillende scenario's uit te proberen.{1}Naast algemene gemiddelden voor snelheid en tijd bij de controles kun je die ook per traject aanpassen.{1}Protip: beweeg met de muis over de controles in de grafiek voor een overzicht van je tijdsmarge en de afstand tot de volgende controle.",
+        "Deze calculator is bedoeld om je te helpen bij je tijdsplanning voor {0} {year}. Hoe hard moet je rijden? Waar moet je stoppen om te slapen? Hoeveel tijd kun je je veroorloven om bij de controles gebakjes te eten? Speel met de opties om verschillende scenario's uit te proberen.{1}Naast algemene gemiddelden voor snelheid en tijd bij de controles kun je die ook per traject aanpassen.{1}Tip: beweeg met de muis over de controles in de grafiek voor een overzicht van je reservetijd en de afstand tot de volgende controle.",
       factorsTitle: "Een paar belangrijke factoren om rekening mee te houden",
       factorsStart: "Je start waarschijnlijk sneller dan je van plan bent.",
       factorsNight: "'s Nachts rijd je langzamer.",

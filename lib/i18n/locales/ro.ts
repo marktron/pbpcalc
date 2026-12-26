@@ -12,7 +12,7 @@ const ro: LocaleFile = {
     meta: {
       title: "Calculator de tură Paris–Brest–Paris {year}",
       description:
-        "Planifică-ți aventura de randonneur la Paris-Brest-Paris {year} cu acest calculator de tură PBP (total neoficial). Optimizează-ți programul, pune-ți la punct strategia și rămâi înaintea timpilor limită.",
+        "Planifică-ți aventura de randonneur la Paris-Brest-Paris {year} cu acest calculator de tură PBP (total neoficial). Optimizează-ți programul, pune-ți la punct strategia și rămâi în avans față de timpii limită.",
       keywords:
         "Paris-Brest-Paris, PBP, PBP {year}, eveniment de ciclism, calculator de tură, planificare brevet, urmărirea progresului, ciclism pe distanțe lungi, ciclism de anduranță, randonneuring, randonneur, brevet",
     },
@@ -32,8 +32,8 @@ const ro: LocaleFile = {
       "Provizoriu: ACP nu a publicat încă traseul complet pentru {year}. Distanțele marcate cu ≈ sunt valori provizorii, orele de închidere a controalelor marcate cu ≈ sunt estimate pe baza orelor din 2023, iar valurile de start sunt afișate după ora de start până la atribuirea literelor.",
     summary: {
       label: "Planul tău",
-      finish: "Finiș",
-      elapsed: "Timp scurs",
+      finish: "Sosire",
+      elapsed: "Timp total",
       inHand: "Rezervă de timp",
     },
     chart: {
@@ -46,10 +46,10 @@ const ro: LocaleFile = {
       timeInHand: "Rezervă de timp",
       distanceTo: "Distanța până la",
       projectedTime: "Timp estimat",
-      projectedFinishTime: "Ora estimată la finiș",
+      projectedFinishTime: "Ora estimată la sosire",
       limitAverage: "Medie pentru {0} de ore",
       closingLine: "Închiderea controalelor",
-      label: "Grafic al timpului scurs estimat în funcție de distanță",
+      label: "Grafic al timpului total estimat în funcție de distanță",
     },
     instructions:
       "Instrucțiuni: Începe prin a-ți alege valul de start, viteza medie și timpul petrecut la controale. Apoi ajustează setările pentru fiecare etapă a turei tale. Treci cu mouse-ul peste punctele din graficul de mai sus ca să vezi mai multe informații despre fiecare punct de control.",
@@ -67,7 +67,7 @@ const ro: LocaleFile = {
       distance: "Distanță",
       speed: "Viteză",
       speedUnit: "Viteză (km/h)",
-      elapsedTime: "Timp scurs",
+      elapsedTime: "Timp total",
       control: "Control",
       controlClosed: "Control închis la {0}",
       overLimit: "Peste limita de {0} de ore",
@@ -79,7 +79,7 @@ const ro: LocaleFile = {
       departureTime: "Ora plecării",
       controlPoint: "Punct de control",
       foodOnly: "Doar mâncare și servicii, nu este punct de control",
-      startFinish: "Start și finiș",
+      startFinish: "Start și sosire",
       estimated: "Distanță provizorie, încă nepublicată de ACP",
       speedTo: "Viteză până la {0} (km/h)",
       hoursAt: "Ore la {0}",
@@ -87,14 +87,14 @@ const ro: LocaleFile = {
     about: {
       title: "Despre acest site",
       aboutCopy:
-        "Acest calculator e gândit să te ajute să-ți planifici strategia de timp pentru {0} {year}. Cât de repede ar trebui să mergi? Unde ar trebui să te oprești să dormi? Cât timp îți permiți să petreci mâncând produse de patiserie la punctele de control? Joacă-te cu opțiunile ca să testezi diverse scenarii.{1}Pe lângă stabilirea mediilor generale pentru viteză și timpul la controale, le poți personaliza și pentru fiecare segment.{1}Sfat de pro: Treci cu mouse-ul peste punctele de control din grafic pentru o defalcare a rezervei tale de timp și a distanței până la următorul control.",
+        "Acest calculator e gândit să te ajute să-ți planifici strategia de timp pentru {0} {year}. Cât de repede ar trebui să mergi? Unde ar trebui să te oprești să dormi? Cât timp îți permiți să petreci mâncând produse de patiserie la punctele de control? Joacă-te cu opțiunile ca să testezi diverse scenarii.{1}Pe lângă stabilirea mediilor generale pentru viteză și timpul la controale, le poți personaliza și pentru fiecare etapă.{1}Pont: Treci cu mouse-ul peste punctele de control din grafic pentru o defalcare a rezervei tale de timp și a distanței până la următorul control.",
       factorsTitle: "Câțiva factori importanți de luat în calcul",
       factorsStart: "Probabil vei porni mai repede decât ți-ai propus.",
       factorsNight: "Noaptea vei merge mai încet.",
       factorsWeather:
         "Vremea îți va influența viteza și timpul petrecut la controale.",
       factorsPrepared:
-        "Multe se vor întâmpla în 1200 km. Acest calculator te poate ajuta să-ți planifici tura, dar pregătește-te să te adaptezi pe loc, pe măsură ce se schimbă împrejurările.",
+        "Multe se vor întâmpla în 1200 de km. Acest calculator te poate ajuta să-ți planifici tura, dar pregătește-te să te adaptezi pe loc, pe măsură ce se schimbă împrejurările.",
       questionsTitle: "Întrebări și feedback",
       questionsCopy:
         "S-ar putea ca unele presupuneri făcute aici să fie complet greșite! Te rog să raportezi orice bug pe {0}. Orice alt feedback îl poți trimite liniștit pe platformele de mai jos.",

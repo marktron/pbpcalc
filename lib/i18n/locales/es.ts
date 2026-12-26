@@ -10,7 +10,7 @@ const es: LocaleFile = {
     meta: {
       title: "Calculadora de ruta París–Brest–París {year}",
       description:
-        "Planifica tu París-Brest-París {year} con esta calculadora de ruta (nada oficial). Organiza tu horario, prepara tu estrategia y mantente dentro de los tiempos límite.",
+        "Planifica tu aventura randonneur en la París-Brest-París {year} con esta calculadora de ruta PBP (nada oficial). Organiza tu horario, prepara tu estrategia y mantén margen sobre los tiempos límite.",
       keywords:
         "París-Brest-París, Paris-Brest-Paris, PBP, PBP {year}, ciclismo, calculadora de ruta, brevet, randonneur, larga distancia",
     },
@@ -57,7 +57,7 @@ const es: LocaleFile = {
       speed: "Velocidad (km/h)",
       timeAtCtrl: "Tiempo en controles (horas)",
       hoursGroup: "{0} horas",
-      waveSpecial: "bicicletas especiales",
+      waveSpecial: "máquinas especiales",
       waveWomen: "grupo femenino",
       waveAll: "todas las bicicletas",
     },
@@ -67,7 +67,7 @@ const es: LocaleFile = {
       speedUnit: "Velocidad (km/h)",
       elapsedTime: "Tiempo transcurrido",
       control: "Control",
-      controlClosed: "Control cerrado a las {0}",
+      controlClosed: "Control cerrado: {0}",
       overLimit: "Fuera del tiempo límite de {0} horas",
       arrival: "Llegada",
       arrivalTime: "Hora de llegada",

@@ -52,7 +52,7 @@ const sv: LocaleFile = {
       label: "Diagram över beräknad totaltid mot distans",
     },
     instructions:
-      "Så gör du: Börja med att välja startgrupp, snittfart och tid vid kontrollerna. Anpassa sedan inställningarna för varje sträcka. Håll muspekaren över punkterna i diagrammet ovan för att se mer om varje kontroll.",
+      "Så gör du: Börja med att välja startgrupp, snittfart och tid vid kontrollerna. Anpassa sedan inställningarna för varje etapp. Håll muspekaren över punkterna i diagrammet ovan för att se mer om varje kontroll.",
     settings: {
       generalSettings: "Allmänna inställningar",
       startingWave: "Startgrupp",
@@ -87,7 +87,7 @@ const sv: LocaleFile = {
     about: {
       title: "Om den här sajten",
       aboutCopy:
-        "Den här kalkylatorn är till för att hjälpa dig planera din tidsstrategi för {0} {year}. Hur fort ska du cykla? Var ska du stanna och sova? Hur mycket tid har du råd att lägga på att äta bakverk vid kontrollerna? Lek med inställningarna och testa olika scenarier.{1}Förutom att ange allmänna snittvärden för fart och tid vid kontrollerna kan du också anpassa dem för varje sträcka.{1}Proffstips: Håll muspekaren över kontrollerna i diagrammet för att se din marginal och avståndet till nästa kontroll.",
+        "Den här kalkylatorn är till för att hjälpa dig planera din tidsstrategi för {0} {year}. Hur fort ska du cykla? Var ska du stanna och sova? Hur mycket tid har du råd att lägga på att äta bakverk vid kontrollerna? Lek med inställningarna och testa olika scenarier.{1}Förutom att ange allmänna snittvärden för fart och tid vid kontrollerna kan du också anpassa dem för varje etapp.{1}Proffstips: Håll muspekaren över kontrollerna i diagrammet för att se din marginal och avståndet till nästa kontroll.",
       factorsTitle: "Några viktiga saker att tänka på",
       factorsStart: "Du kommer troligen att gå ut hårdare än du tänkt.",
       factorsNight: "Du cyklar långsammare på natten.",
@@ -97,7 +97,7 @@ const sv: LocaleFile = {
         "Mycket hinner hända på 1200 km. Kalkylatorn kan hjälpa dig att planera loppet, men var beredd att tänka om i stunden när förutsättningarna ändras.",
       questionsTitle: "Frågor och synpunkter",
       questionsCopy:
-        "Det kan finnas antaganden här som är helt fel! Rapportera gärna buggar på {0}. Skicka gärna övriga synpunkter via plattformarna nedan.",
+        "Det kan finnas antaganden här som är helt fel! Rapportera gärna buggar på {0}. Övriga synpunkter är du välkommen att skicka via plattformarna nedan.",
       signOff: "Vi ses på vägarna!{0}Mark Allen",
     },
     notFound: {

@@ -12,7 +12,7 @@ const da: LocaleFile = {
     meta: {
       title: "Turberegner til Paris–Brest–Paris {year}",
       description:
-        "Planlæg dit randonneur-eventyr på Paris-Brest-Paris {year} med denne (helt uofficielle) PBP-turberegner. Optimer din tidsplan, læg din strategi, og hold dig foran tidsgrænserne.",
+        "Planlæg dit randonneur-eventyr på Paris-Brest-Paris {year} med denne (helt uofficielle) PBP-turberegner. Optimer din tidsplan, læg din strategi, og hold dig inden for tidsgrænserne.",
       keywords:
         "Paris-Brest-Paris, PBP, PBP {year}, cykelløb, turberegner, brevet, brevetplanlægning, tidsplan, langdistancecykling, randonneur, audax",
     },
@@ -33,7 +33,7 @@ const da: LocaleFile = {
     summary: {
       label: "Din plan",
       finish: "Mål",
-      elapsed: "Forløbet",
+      elapsed: "Forløbet tid",
       inHand: "Tidsmargin",
     },
     chart: {

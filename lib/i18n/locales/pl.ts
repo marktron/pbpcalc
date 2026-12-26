@@ -14,7 +14,7 @@ const pl: LocaleFile = {
     meta: {
       title: "Kalkulator przejazdu Paris–Brest–Paris {year}",
       description:
-        "Zaplanuj swoją randonneurską przygodę na Paris-Brest-Paris {year} z tym (zupełnie nieoficjalnym) kalkulatorem przejazdu PBP. Zoptymalizuj harmonogram, zaplanuj strategię i trzymaj zapas względem limitów czasu.",
+        "Zaplanuj swoją randonneurską przygodę na Paris-Brest-Paris {year} z tym (zupełnie nieoficjalnym) kalkulatorem przejazdu PBP. Zoptymalizuj harmonogram, zaplanuj strategię i zmieść się w limitach czasu z zapasem.",
       keywords:
         "Paris-Brest-Paris, Paryż-Brest-Paryż, PBP, PBP {year}, impreza kolarska, kalkulator przejazdu, planowanie brevetu, brevet, brewet, śledzenie postępów, kolarstwo długodystansowe, ultrakolarstwo, randonneur, randonneuring",
     },
@@ -23,7 +23,7 @@ const pl: LocaleFile = {
       title: "Kalkulator przejazdu Paris–Brest–Paris {year}",
     },
     footer: {
-      madeBy: "Zrobione w Kanadzie przez",
+      madeBy: "Zrobione w Kanadzie. Autor:",
     },
     nav: {
       language: "Język",
@@ -35,7 +35,7 @@ const pl: LocaleFile = {
     summary: {
       label: "Twój plan",
       finish: "Meta",
-      elapsed: "Łączny czas",
+      elapsed: "Czas przejazdu",
       inHand: "Zapas czasu",
     },
     chart: {
@@ -89,7 +89,7 @@ const pl: LocaleFile = {
     about: {
       title: "O tej stronie",
       aboutCopy:
-        "Ten kalkulator powstał, żeby pomóc ci zaplanować strategię czasową na {0} {year}. Jak szybko jechać? Gdzie zatrzymać się na sen? Ile czasu możesz sobie pozwolić spędzić na punktach kontrolnych, zajadając ciastka? Pobaw się opcjami, żeby przetestować różne scenariusze.{1}Oprócz ogólnych średnich dla prędkości i czasu na punktach kontrolnych możesz też dostosować je osobno dla każdego odcinka.{1}Protip: najedź kursorem na punkty kontrolne na wykresie, aby zobaczyć szczegóły swojego zapasu czasu i dystans do następnego punktu kontrolnego.",
+        "Ten kalkulator powstał, żeby pomóc ci zaplanować strategię czasową na {0} {year}. Jak szybko jechać? Gdzie zatrzymać się na sen? Ile czasu możesz sobie pozwolić spędzić na punktach kontrolnych, zajadając ciastka? Pobaw się opcjami, żeby przetestować różne scenariusze.{1}Oprócz ogólnych średnich dla prędkości i czasu na punktach kontrolnych możesz też dostosować je osobno dla każdego odcinka.{1}Wskazówka: najedź kursorem na punkty kontrolne na wykresie, aby zobaczyć szczegóły swojego zapasu czasu i dystans do następnego punktu kontrolnego.",
       factorsTitle: "Kilka ważnych rzeczy do przemyślenia",
       factorsStart: "Pewnie wystartujesz szybciej, niż zamierzasz.",
       factorsNight: "Nocą będziesz jechać wolniej.",
@@ -99,7 +99,7 @@ const pl: LocaleFile = {
         "Na 1200 km sporo się wydarzy. Ten kalkulator może pomóc zaplanować przejazd, ale nastaw się na to, że trzeba będzie dostosowywać się na bieżąco, gdy okoliczności się zmienią.",
       questionsTitle: "Pytania i uwagi",
       questionsCopy:
-        "Niektóre przyjęte tu założenia mogą być kompletnie błędne! Błędy zgłaszaj, proszę, w serwisie {0}. Wszelkie inne uwagi śmiało wysyłaj na platformach poniżej.",
+        "Niektóre przyjęte tu założenia mogą być kompletnie błędne! Błędy zgłaszaj, proszę, w serwisie {0}. Wszelkie inne uwagi śmiało wysyłaj przez platformy poniżej.",
       signOff: "Do zobaczenia na trasie!{0}Mark Allen",
     },
     notFound: {
