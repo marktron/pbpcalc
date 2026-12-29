@@ -236,7 +236,11 @@ export function tooltipText(
       true,
     )}`,
     closes: closesText(row, s, locale),
-    timeInHand: `${s.chart.timeInHand}: ${formatDuration(row.timeInHandHours)}`,
+    timeInHand: `${s.chart.timeInHand}: ${formatDuration(
+      isArrival
+        ? row.timeInHandHours
+        : row.timeInHandHours - (row.departureHours - row.arrivalHours),
+    )}`,
     next: next
       ? `${s.chart.distanceTo} ${next.stop.name}: ${Math.round(
           next.stop.distanceKm - row.stop.distanceKm,

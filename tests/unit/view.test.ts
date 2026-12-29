@@ -198,6 +198,12 @@ describe("chart", () => {
     );
   });
 
+  it("takes the stop out of the time in hand on departure", () => {
+    expect(
+      tooltipText(plan, { rowIndex: 2, kind: "departure" }, en, "en")!.timeInHand,
+    ).toBe("Time in hand: 02:20");
+  });
+
   it("shows negative time in hand when behind", () => {
     const slow = computePlan(pbp2023, settings({ avgSpeedKmh: 12 }));
     expect(tooltipText(slow, { rowIndex: 2, kind: "arrival" }, en, "en")!.timeInHand).toMatch(
