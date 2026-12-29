@@ -198,6 +198,12 @@ describe("chart", () => {
     );
   });
 
+  it("takes the stop out of the time in hand on departure", () => {
+    expect(
+      tooltipText(plan, { rowIndex: 2, kind: "departure" }, en, "en")!.timeInHand,
+    ).toBe("Time in hand: 02:20");
+  });
+
   it("shows negative time in hand when behind", () => {
     const slow = computePlan(pbp2023, settings({ avgSpeedKmh: 12 }));
     expect(tooltipText(slow, { rowIndex: 2, kind: "arrival" }, en, "en")!.timeInHand).toMatch(
@@ -331,10 +337,14 @@ describe("chart", () => {
   });
 
   it("hides a tick label that would collide with its neighbour", () => {
+    // Spacing comes from the chart's width alone: the scale's own pixel
+    // positions are not reliable while it is still being laid out.
     const scale = {
-      chart: { width: 1100 },
+      chart: { width: 370 },
+      min: 0,
+      max: 300,
       ticks: [{ value: 0 }, { value: 100 }, { value: 110 }, { value: 300 }],
-      getPixelForValue: (value: number) => value,
+      getPixelForValue: () => 0,
     };
     const { x } = chartConfig(plan, pbp2023, en, "en").options.scales as Record<string, any>;
     expect(scale.ticks.map((t, i) => x.ticks.callback.call(scale, t.value, i))).toEqual([

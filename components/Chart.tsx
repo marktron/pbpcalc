@@ -73,7 +73,18 @@ export default function Chart({ plan, event, strings, locale }: Props) {
   }, [plan, event, strings, locale, reducedMotion]);
   return (
     <div className={styles.wrapper}>
-      <Scatter data={data} options={options} role="img" aria-label={strings.chart.label} />
+      {/*
+        The preference is only known after hydration. Keyed so the chart is
+        rebuilt when it changes: switching animation off on a chart that is
+        mid-animation leaves its line frozen at the baseline.
+      */}
+      <Scatter
+        key={reducedMotion ? "still" : "animated"}
+        data={data}
+        options={options}
+        role="img"
+        aria-label={strings.chart.label}
+      />
     </div>
   );
 }

@@ -213,6 +213,30 @@ test("turns off CSS transitions when the system asks for reduced motion", async 
   expect(transition).toBe("0s");
 });
 
+test("draws the projected line through its points under reduced motion", async ({ page }) => {
+  // Blue line pixels in the top half of the canvas, well above where a line
+  // stuck at the baseline would sit.
+  const linePixels = async () => {
+    await page.goto("/");
+    await page.waitForTimeout(1800);
+    return page.locator("canvas").evaluate((canvas: HTMLCanvasElement) => {
+      const ctx = canvas.getContext("2d")!;
+      const { data } = ctx.getImageData(0, 0, canvas.width, Math.floor(canvas.height * 0.5));
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        // --blue-med, the projected line: rgb(44, 127, 161) or close to it.
+        if (Math.abs(data[i]! - 44) < 12 && Math.abs(data[i + 1]! - 127) < 12 && Math.abs(data[i + 2]! - 161) < 12) count++;
+      }
+      return count;
+    });
+  };
+  const animated = await linePixels();
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  const still = await linePixels();
+  expect(animated).toBeGreaterThan(500);
+  expect(still).toBeGreaterThan(animated * 0.9);
+});
+
 test("has correct social metadata", async ({ page }) => {
   await page.goto("/fr/");
   await expect(page.locator('meta[property="og:image"]')).toHaveAttribute(
