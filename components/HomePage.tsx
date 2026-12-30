@@ -1,6 +1,6 @@
 import { currentEvent } from "@/data/events";
-import { fill, type Locale } from "@/lib/format";
-import { strings } from "@/lib/i18n";
+import { fill } from "@/lib/format";
+import { intlLocale, strings, type Locale } from "@/lib/i18n";
 import { provisionalStatus } from "@/lib/plan";
 import Nav from "./Nav";
 import Planner from "./Planner";
@@ -29,7 +29,7 @@ export default function HomePage({ locale }: { locale: Locale }) {
               {fill(s.provisional, { year })}
             </p>
           )}
-          <Planner locale={locale} />
+          <Planner locale={intlLocale[locale]} strings={s} />
         </section>
       </main>
       <footer className={styles.footer}>

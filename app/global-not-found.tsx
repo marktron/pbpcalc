@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Flag from "@/components/Flag";
-import { localePath, locales, strings } from "@/lib/i18n";
+import { htmlLang, localePath, locales, strings } from "@/lib/i18n";
 import { fontClasses } from "./fonts";
 import "./globals.css";
 
@@ -21,7 +21,7 @@ export default function GlobalNotFound() {
           <p style={{ marginBottom: 24 }}>{strings.en.notFound.body}</p>
           <ul style={{ listStyle: "none", padding: 0, margin: 0 }}>
             {locales.map((l) => (
-              <li key={l} lang={l} style={{ marginBottom: 12 }}>
+              <li key={l} lang={htmlLang[l]} style={{ marginBottom: 12 }}>
                 <Flag locale={l} />{" "}
                 <Link className="link" href={localePath[l]}>
                   {strings[l].notFound.home}

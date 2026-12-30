@@ -1,18 +1,25 @@
 "use client";
 
-import { Globe } from "lucide-react";
-import Link from "next/link";
-import { useEffect, useRef } from "react";
-import type { Locale } from "@/lib/format";
-import { localeName, localePath, locales } from "@/lib/i18n";
-import Flag from "./Flag";
+import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./Nav.module.css";
 
 /**
  * A <details> menu of plain links, so it opens and navigates without
  * JavaScript. The script only adds closing on Escape and on a click outside.
+ * The button and the list are rendered on the server (see Nav.tsx), so the
+ * browser never downloads the other languages' strings or flags as script.
  */
-export default function LanguageMenu({ locale, label }: { locale: Locale; label: string }) {
+export default function LanguageMenu({
+  title,
+  label,
+  button,
+  children,
+}: {
+  title: string;
+  label: string;
+  button: ReactNode;
+  children: ReactNode;
+}) {
   const menu = useRef<HTMLDetailsElement>(null);
 
   useEffect(() => {
@@ -36,30 +43,10 @@ export default function LanguageMenu({ locale, label }: { locale: Locale; label:
 
   return (
     <details className={styles.menu} ref={menu}>
-      <summary
-        className={styles.language}
-        title={label}
-        aria-label={`${label}: ${localeName[locale]}`}
-      >
-        <Globe className={`icon ${styles.globe}`} aria-hidden />
-        <Flag locale={locale} />
+      <summary className={styles.language} title={title} aria-label={label}>
+        {button}
       </summary>
-      <ul className={styles.list}>
-        {locales.map((l) => (
-          <li key={l}>
-            <Link
-              className={styles.item}
-              href={localePath[l]}
-              hrefLang={l}
-              lang={l}
-              aria-current={l === locale ? "page" : undefined}
-            >
-              <Flag locale={l} />
-              {localeName[l]}
-            </Link>
-          </li>
-        ))}
-      </ul>
+      {children}
     </details>
   );
 }

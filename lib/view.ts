@@ -236,7 +236,11 @@ export function tooltipText(
       true,
     )}`,
     closes: closesText(row, s, locale),
-    timeInHand: `${s.chart.timeInHand}: ${formatDuration(row.timeInHandHours)}`,
+    timeInHand: `${s.chart.timeInHand}: ${formatDuration(
+      isArrival
+        ? row.timeInHandHours
+        : row.timeInHandHours - (row.departureHours - row.arrivalHours),
+    )}`,
     next: next
       ? `${s.chart.distanceTo} ${next.stop.name}: ${Math.round(
           next.stop.distanceKm - row.stop.distanceKm,
@@ -269,14 +273,24 @@ export function visibleTicks(pixels: number[], minGap: number): boolean[] {
 
 interface TickScale {
   ticks: { value: number }[];
-  getPixelForValue(value: number): number;
+  min: number;
+  max: number;
+  chart: { width: number };
 }
 
-/** Whether a scale's tick label has room. True when called outside a chart. */
+/** Roughly what the y axis and the padding take from the chart's width. */
+const PLOT_MARGIN_PX = 70;
+
+/**
+ * Whether a scale's tick label has room. Works from the chart's width, not
+ * the scale's pixel positions, which are not settled while ticks are built.
+ * True when called outside a chart.
+ */
 function labelShown(scale: unknown, index: number, minGap: number): boolean {
   const s = scale as Partial<TickScale> | undefined;
-  if (!s?.ticks || !s.getPixelForValue) return true;
-  const pixels = s.ticks.map((t) => s.getPixelForValue!(t.value));
+  if (!s?.ticks || !s.chart?.width || s.min === undefined || !s.max) return true;
+  const perUnit = (s.chart.width - PLOT_MARGIN_PX) / (s.max - s.min);
+  const pixels = s.ticks.map((t) => (t.value - s.min!) * perUnit);
   return visibleTicks(pixels, minGap)[index] ?? true;
 }
 
