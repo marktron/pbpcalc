@@ -3,8 +3,9 @@
 import type { Dispatch } from "react";
 import type { EventData } from "@/data/events/types";
 import { track } from "@/lib/analytics";
-import type { Locale } from "@/lib/format";
+import { fill, type Locale } from "@/lib/format";
 import type { Strings } from "@/lib/i18n";
+import { NIGHT_SLOWDOWN } from "@/lib/plan";
 import {
   isValidSpeed,
   isValidStop,
@@ -30,6 +31,14 @@ export default function GeneralControls({
   strings: s,
   locale,
 }: Props) {
+  const nightSlowdown = state.nightSlowdown === true;
+  const percent = (night: number) =>
+    Math.round((NIGHT_SLOWDOWN[night - 1] ?? 0) * 100);
+  const nightHint = fill(s.settings.nightSlowdownHint, {
+    0: percent(2),
+    1: percent(3),
+    2: percent(4),
+  });
   return (
     <div className={styles.panel}>
       <strong>{s.settings.generalSettings}</strong>
@@ -80,6 +89,24 @@ export default function GeneralControls({
           }}
         />
       </label>
+      <label className={styles.toggle} title={nightHint}>
+        <input
+          id="nightSlowdownToggle"
+          type="checkbox"
+          checked={nightSlowdown}
+          aria-describedby={nightSlowdown ? "nightSlowdownHint" : undefined}
+          onChange={(e) => {
+            dispatch({ type: "setNightSlowdown", value: e.target.checked });
+            track("setNightSlowdown", { on: e.target.checked });
+          }}
+        />
+        {s.settings.nightSlowdown}
+      </label>
+      {nightSlowdown && (
+        <p id="nightSlowdownHint" className={styles.hint}>
+          {nightHint}
+        </p>
+      )}
     </div>
   );
 }

@@ -5,6 +5,16 @@ import type { EventData, Stop, TimeLimit, Wave } from "@/data/events/types";
 export const DEFAULT_SPEED_KMH = 20;
 export const DEFAULT_STOP_HOURS = 0.5;
 
+/**
+ * How much slower riders rode in the dark at PBP 2023, by night of the event
+ * (night 1 follows the first start day). Measured on 6,001 riders' arrival
+ * times, each rider compared with themselves and each leg with itself, using
+ * each rider's fastest legs so that sleep stops are left out. Riding speed
+ * was 11%, 12% and 10% down on nights 2, 3 and 4. The first night showed no
+ * slowdown. Later nights reuse the last value.
+ */
+export const NIGHT_SLOWDOWN = [0, 0.11, 0.12, 0.1];
+
 export interface Override {
   /** Speed on the leg arriving at this stop. */
   speedKmh?: number;
@@ -18,6 +28,11 @@ export interface PlanSettings {
   avgStopHours: number;
   /** Per-stop overrides, keyed by stop id. */
   overrides: Record<string, Override>;
+  /**
+   * Ride slower in the dark, by NIGHT_SLOWDOWN, on legs that use the general
+   * speed. A leg with its own speed is ridden at exactly that speed.
+   */
+  nightSlowdown?: boolean;
 }
 
 export interface PlanRow {
@@ -25,8 +40,13 @@ export interface PlanRow {
   index: number;
   /** Distance from the previous stop. Zero for the start. */
   legKm: number;
-  /** Speed used for the leg into this stop. Null for the start. */
+  /** Speed set for the leg into this stop. Null for the start. */
   speedKmh: number | null;
+  /**
+   * Average speed actually ridden on the leg. Lower than speedKmh when the
+   * night slowdown applies to part of it. Null for the start.
+   */
+  effectiveSpeedKmh: number | null;
   /** Time spent here. Null for the start and the finish. */
   stopHours: number | null;
   /** Hours since the rider's start. */
@@ -128,6 +148,81 @@ export function nightWindows(
   return windows;
 }
 
+const HOURS_PER_DAY = 24;
+
+/** Share of daytime speed kept on the event's nth night (1-based). */
+function nightFactor(night: number): number {
+  const index = Math.min(Math.max(night, 1), NIGHT_SLOWDOWN.length) - 1;
+  return 1 - (NIGHT_SLOWDOWN[index] ?? 0);
+}
+
+/**
+ * Hours needed to ride `km` from `fromHours` after the rider's start, at
+ * `speedKmh` by day and slower by NIGHT_SLOWDOWN between sunset and sunrise.
+ */
+export function nightAdjustedRideHours(
+  event: EventData,
+  start: DateTime,
+  fromHours: number,
+  km: number,
+  speedKmh: number,
+): number {
+  if (km <= 0) return 0;
+  const startDay = start.setZone(event.timeZone).startOf("day");
+  const firstStart = event.waves
+    .map((w) => waveStart(event, w))
+    .reduce((a, b) => (b < a ? b : a), start);
+  // Night 1 begins at sunset on the event's first start day.
+  const dayOfEvent = Math.round(
+    startDay.diff(firstStart.setZone(event.timeZone).startOf("day"), "days").days,
+  );
+  const dusk0 = startDay
+    .plus({ minutes: minutesOfDay(event.sunset) })
+    .diff(start, "hours").hours;
+  const dawn0 = startDay
+    .plus({ days: 1, minutes: minutesOfDay(event.sunrise) })
+    .diff(start, "hours").hours;
+  const lastFactor = nightFactor(NIGHT_SLOWDOWN.length);
+
+  let clock = fromHours;
+  let left = km;
+  // Day -1 is the night the start day began in, for a start before sunrise.
+  for (let d = Math.floor(fromHours / HOURS_PER_DAY) - 1; ; d++) {
+    let dusk = dusk0 + d * HOURS_PER_DAY;
+    let dawn = dawn0 + d * HOURS_PER_DAY;
+    if (dawn <= clock) continue;
+
+    // Once every remaining night slows by the same amount, whole days can be
+    // skipped in one step. Keeps very slow speeds from looping for long.
+    if (dayOfEvent + d + 1 >= NIGHT_SLOWDOWN.length && clock <= dusk) {
+      const nightHours = dawn - dusk;
+      const perDay =
+        speedKmh * (HOURS_PER_DAY - nightHours + nightHours * lastFactor);
+      const skip = Math.floor(left / perDay) - 1;
+      if (skip > 0) {
+        clock += skip * HOURS_PER_DAY;
+        left -= skip * perDay;
+        d += skip;
+        dusk += skip * HOURS_PER_DAY;
+        dawn += skip * HOURS_PER_DAY;
+      }
+    }
+    const night = dayOfEvent + d + 1;
+
+    if (clock < dusk) {
+      const reach = speedKmh * (dusk - clock);
+      if (reach >= left) return clock + left / speedKmh - fromHours;
+      left -= reach;
+      clock = dusk;
+    }
+    const nightSpeed = speedKmh * nightFactor(night);
+    const reach = nightSpeed * (dawn - clock);
+    if (reach >= left) return clock + left / nightSpeed - fromHours;
+    left -= reach;
+    clock = dawn;
+  }
+}
+
 export function computePlan(event: EventData, settings: PlanSettings): Plan {
   const wave = findWave(event, settings.waveId);
   const timeLimit = wave.timeLimit;
@@ -162,7 +257,24 @@ export function computePlan(event: EventData, settings: PlanSettings): Plan {
           ? override.stopHours
           : avgStop;
 
-    const arrivalHours = clock + (speedKmh === null ? 0 : legKm / speedKmh);
+    // A leg with its own speed is ridden at that speed, day or night.
+    const slowedAtNight =
+      settings.nightSlowdown === true &&
+      speedKmh !== null &&
+      !isPositive(override?.speedKmh);
+    const rideHours =
+      speedKmh === null
+        ? 0
+        : slowedAtNight
+          ? nightAdjustedRideHours(event, start, clock, legKm, speedKmh)
+          : legKm / speedKmh;
+    const effectiveSpeedKmh =
+      speedKmh === null
+        ? null
+        : slowedAtNight && rideHours > 0
+          ? legKm / rideHours
+          : speedKmh;
+    const arrivalHours = clock + rideHours;
     const departureHours = arrivalHours + (stopHours ?? 0);
     const arrival = start.plus({ seconds: Math.round(arrivalHours * 3600) });
     const departure = start.plus({
@@ -196,6 +308,7 @@ export function computePlan(event: EventData, settings: PlanSettings): Plan {
       index,
       legKm,
       speedKmh,
+      effectiveSpeedKmh,
       stopHours,
       arrivalHours,
       departureHours,

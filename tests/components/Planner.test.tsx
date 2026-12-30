@@ -89,6 +89,38 @@ describe("Planner", () => {
     );
   });
 
+  it("rides slower at night when the box is ticked, and remembers it", async () => {
+    const first = render(<Planner locale="en" />);
+    const box = screen.getByLabelText("Ride slower at night") as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    expect(screen.queryByText(/11% slower on the second night/)).not.toBeInTheDocument();
+    const flat = finish();
+
+    await user.click(box);
+    expect(finish()).toBeCloseTo(expected({ nightSlowdown: true }).finishHours, 10);
+    expect(finish()).toBeGreaterThan(flat);
+    expect(
+      screen.getByText(/11% slower on the second night, 12% on the third and 10% on the fourth/),
+    ).toBeInTheDocument();
+    expect(saved().nightSlowdown).toBe(true);
+
+    // A leg ridden in the dark shows its lowered speed; one with its own speed keeps it.
+    const slowed = expected({ nightSlowdown: true })
+      .rows.filter((r) => r.effectiveSpeedKmh !== null)
+      .reduce((a, b) => (b.effectiveSpeedKmh! < a.effectiveSpeedKmh! ? b : a));
+    const field = screen.getByLabelText(`Speed to ${slowed.stop.name} (km/h)`, {
+      selector: `#speed-${slowed.stop.id}`,
+    }) as HTMLInputElement;
+    expect(Number(field.placeholder)).toBeLessThan(20);
+    expect(Number(field.placeholder)).toBeGreaterThanOrEqual(17.6);
+    first.unmount();
+
+    render(<Planner locale="en" />);
+    expect((screen.getByLabelText("Ride slower at night") as HTMLInputElement).checked).toBe(true);
+    await user.click(screen.getByLabelText("Ride slower at night"));
+    expect(finish()).toBe(flat);
+  });
+
   it("has no speed field at the start and no stop field at the start or finish", () => {
     render(<Planner locale="en" />);
     expect(rowOf("start").queryAllByRole("textbox")).toHaveLength(0);

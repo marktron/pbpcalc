@@ -108,7 +108,13 @@ export default function TimingTable({
                     id={`speed-${stop.id}`}
                     aria-label={fill(t.speedTo, { 0: stop.name })}
                     value={override?.speedKmh ?? null}
-                    placeholder={formatNumberInput(state.avgSpeedKmh)}
+                    placeholder={
+                      // The general speed, lowered where the night slowdown applies.
+                      row.effectiveSpeedKmh !== null &&
+                      row.effectiveSpeedKmh < state.avgSpeedKmh
+                        ? (Math.round(row.effectiveSpeedKmh * 10) / 10).toString()
+                        : formatNumberInput(state.avgSpeedKmh)
+                    }
                     isValid={isValidSpeed}
                     clearable
                     onCommit={(value) => setOverride(stop.id, "speedKmh", value)}
