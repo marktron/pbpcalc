@@ -57,7 +57,7 @@ export const es: Strings = {
     nightSlowdown: "Más despacio de noche",
     nightSlowdownAbout: "Más sobre el ritmo de noche",
     nightSlowdownHint:
-      "Según los participantes de la PBP 2023: un {0} % más despacio la segunda noche, un {1} % la tercera y un {2} % la cuarta. La primera noche y los tramos con velocidad propia no cambian.",
+      "Según los datos de los participantes de la PBP 2023: un {0} % más despacio la segunda noche, un {1} % la tercera y un {2} % la cuarta. La primera noche y los tramos con velocidad propia no cambian.",
   },
   timeTable: {
     distance: "Distancia",

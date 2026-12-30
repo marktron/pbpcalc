@@ -57,7 +57,7 @@ export const en = {
     nightSlowdown: "Ride slower at night",
     nightSlowdownAbout: "About riding slower at night",
     nightSlowdownHint:
-      "From PBP 2023 riders: {0}% slower on the second night, {1}% on the third and {2}% on the fourth. The first night and legs with their own speed are not changed.",
+      "From PBP 2023 rider data: {0}% slower on the second night, {1}% on the third and {2}% on the fourth. The first night and legs with their own speed are not changed.",
   },
   timeTable: {
     distance: "Distance",

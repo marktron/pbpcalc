@@ -124,7 +124,7 @@ describe("Planner", () => {
     );
     expect(note).not.toBeVisible();
     const box = screen.getByLabelText("Ride slower at night");
-    expect(box).toHaveAccessibleDescription(/From PBP 2023 riders/);
+    expect(box).toHaveAccessibleDescription(/From PBP 2023 rider data/);
 
     const icon = screen.getByLabelText("About riding slower at night");
     await user.click(icon);
