@@ -35,10 +35,23 @@
 .panel input {
   width: 60px;
 }
-/* The night toggle: a checkbox before its label, and a note when it is on. */
-.panel .toggle {
+/* Speed and the night setting that changes it sit together. */
+.speedGroup {
   display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.night {
+  position: relative;
+  display: inline-flex;
   align-items: center;
+  gap: 6px;
+  margin-top: 12px;
+}
+.panel .toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 0;
   cursor: pointer;
 }
 .panel .toggle input {
@@ -50,12 +63,48 @@
   accent-color: var(--blue-med);
   cursor: pointer;
 }
-.hint {
-  flex-basis: 100%;
-  margin: 14px 0 0;
-  font-size: 0.85em;
-  line-height: 1.4;
+.info summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  /* A 24px target around a 16px icon. */
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
   color: var(--gray-med);
+  cursor: pointer;
+}
+.info summary::-webkit-details-marker {
+  display: none;
+}
+.info summary :global(.icon) {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+}
+.info summary:hover,
+.info[open] summary {
+  color: var(--blue-med);
+  background-color: var(--blue-light-translucent);
+}
+.popup {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 6px);
+  z-index: 10;
+  width: max-content;
+  max-width: min(320px, calc(100vw - 70px));
+  margin: 0;
+  padding: 10px 12px;
+  background-color: #fff;
+  border: solid 1px var(--gray-light);
+  border-radius: 8px;
+  box-shadow: 0 4px 12px var(--blue-dark-30);
+  font-size: 0.85em;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--black);
 }
 @media (min-width: 768px) {
   .panel {
@@ -81,9 +130,29 @@
   }
 }
 @media (min-width: 768px) {
+  .speedGroup {
+    flex-direction: row;
+    align-items: baseline;
+    gap: 16px;
+  }
+  .night {
+    margin-top: 0;
+    align-self: center;
+  }
   .panel .toggle input {
     display: inline;
     margin: 0 8px 0 0;
+  }
+}
+/* Wide screens: the night setting goes under the speed field, so the row stays on one line. */
+@media (min-width: 1024px) {
+  .speedGroup {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .night {
+    align-self: flex-start;
   }
 }
 @media print {

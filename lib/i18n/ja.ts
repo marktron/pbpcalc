@@ -57,6 +57,7 @@ export const ja: Strings = {
     waveWomen: "女性ウェーブ",
     waveAll: "すべての自転車",
     nightSlowdown: "夜間はペースを落とす",
+    nightSlowdownAbout: "夜間のペースについて",
     nightSlowdownHint:
       "PBP 2023の参加者の記録に基づき、2回目の夜は{0}%、3回目の夜は{1}%、4回目の夜は{2}%遅くします。最初の夜と、速度を個別に設定した区間は変わりません。",
   },

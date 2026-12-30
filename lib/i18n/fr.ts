@@ -55,6 +55,7 @@ export const fr: Strings = {
     waveWomen: "vague féminine",
     waveAll: "tous vélos",
     nightSlowdown: "Rouler moins vite la nuit",
+    nightSlowdownAbout: "À propos de la vitesse de nuit",
     nightSlowdownHint:
       "D'après les participants du PBP 2023 : {0} % moins vite la deuxième nuit, {1} % la troisième et {2} % la quatrième. La première nuit et les étapes ayant leur propre vitesse ne changent pas.",
   },
