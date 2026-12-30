@@ -52,6 +52,7 @@ const pt: LocaleFile = {
       projectedFinishTime: "Hora de chegada prevista",
       limitAverage: "Média para {0} horas",
       closingLine: "Fechamento dos PCs",
+      fieldBand: "Participantes de {0} (50% e 80% centrais)",
       label: "Gráfico do tempo decorrido previsto em função da distância",
     },
     instructions:

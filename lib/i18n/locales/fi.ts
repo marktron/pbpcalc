@@ -50,6 +50,7 @@ const fi: LocaleFile = {
       projectedFinishTime: "Arvioitu maaliaika",
       limitAverage: "{0} tunnin keskiarvo",
       closingLine: "Kontrollien sulkeutumisajat",
+      fieldBand: "Ajajat {0} (keskimmäiset 50 % ja 80 %)",
       label: "Kaavio arvioidusta matka-ajasta suhteessa matkaan",
     },
     instructions:

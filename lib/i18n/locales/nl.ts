@@ -49,6 +49,7 @@ const nl: LocaleFile = {
       projectedFinishTime: "Verwachte finishtijd",
       limitAverage: "{0}-uursgemiddelde",
       closingLine: "Sluitingstijden controles",
+      fieldBand: "Rijders {0} (middelste 50% en 80%)",
       label: "Grafiek van de verwachte reistijd tegen de afstand",
     },
     instructions:

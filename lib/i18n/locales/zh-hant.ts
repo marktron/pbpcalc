@@ -51,6 +51,7 @@ const zhHant: LocaleFile = {
       projectedFinishTime: "預計完成時間",
       limitAverage: "{0} 小時均速",
       closingLine: "檢查點關閉時間",
+      fieldBand: "{0} 年參加者（中間 50% 和 80%）",
       label: "預計經過時間與距離的對照圖",
     },
     instructions:

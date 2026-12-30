@@ -1,6 +1,6 @@
 // Turns a Plan into what the table and the chart show. Pure functions, so the
 // display rules can be tested without rendering anything.
-import type { ChartData, ChartOptions } from "chart.js";
+import type { ChartData, ChartDataset, ChartOptions } from "chart.js";
 import type { AnnotationOptions } from "chartjs-plugin-annotation";
 import type { EventData, Wave } from "@/data/events/types";
 import {
@@ -10,6 +10,7 @@ import {
   formatKm,
   type Locale,
 } from "./format";
+import { fieldBand, type FieldBandPoint } from "./field";
 import type { Strings } from "./i18n";
 import { waveStart, type Plan, type PlanRow } from "./plan";
 
@@ -24,6 +25,10 @@ export const colors = {
   grayLight: "rgba(175,181,188,1)",
   grayMed: "rgba(95,108,123,1)",
   redText: "rgb(201, 35, 74)",
+  // The earlier edition's riders: grey, so they sit behind both lines.
+  fieldOuter: "rgba(95,108,123,0.13)",
+  fieldInner: "rgba(95,108,123,0.2)",
+  fieldMedian: "rgba(95,108,123,0.55)",
 };
 
 /** "≈ 458" for a placeholder distance, "590" for a published one. */
@@ -334,11 +339,67 @@ function limitLine(
   };
 }
 
+/** The plan and the limit line come first; the field's datasets follow. */
+const FIELD_FROM = 2;
+
+/**
+ * An earlier edition's riders, drawn behind the plan: a light band holding 8
+ * riders in 10, a darker one holding the middle half, and the middle rider
+ * as a thin line. Each band is one edge filled up to the next dataset.
+ */
+function fieldDatasets(
+  points: FieldBandPoint[],
+  label: string,
+): ChartDataset<"scatter", ChartPoint[]>[] {
+  // Each dataset needs a label of its own: the chart tells datasets apart by
+  // label when the plan changes. Only the first is shown, in the legend.
+  const edge = (
+    name: string,
+    pick: (p: FieldBandPoint) => number,
+    style: Partial<ChartDataset<"line", ChartPoint[]>>,
+  ) =>
+    ({
+      label: name ? `${label} · ${name}` : label,
+      animation: false,
+      data: points.map(
+        (p): ChartPoint => ({ x: p.km, y: pick(p), rowIndex: -1, kind: "arrival" }),
+      ),
+      showLine: true,
+      borderWidth: 0,
+      borderColor: "transparent",
+      pointRadius: 0,
+      pointHoverRadius: 0,
+      pointHitRadius: 0,
+      ...style,
+    }) as ChartDataset<"scatter", ChartPoint[]>;
+  return [
+    edge("", (p) => p.p10, { fill: "+1", backgroundColor: colors.fieldOuter }),
+    edge("90", (p) => p.p90, {}),
+    edge("25", (p) => p.p25, { fill: "+1", backgroundColor: colors.fieldInner }),
+    edge("75", (p) => p.p75, {}),
+    edge("50", (p) => p.p50, { borderWidth: 1, borderColor: colors.fieldMedian }),
+  ];
+}
+
+/**
+ * A legend entry on two lines for a narrow chart, broken before its bracket:
+ * "2023 riders" over "(middle 50% and 80%)".
+ */
+export function legendLines(label: string): string[] {
+  const at = label.search(/[(（]/);
+  return at > 0 ? [label.slice(0, at).trimEnd(), label.slice(at)] : [label];
+}
+
+/**
+ * `compact` is for a chart about a phone's width: the legend stacks, so its
+ * rows sit closer and the longest entry takes two lines.
+ */
 export function chartConfig(
   plan: Plan,
   event: EventData,
   s: Strings,
   locale: Locale,
+  compact = false,
 ): { data: ChartData<"scatter", ChartPoint[]>; options: ChartOptions<"scatter"> } {
   const total = event.totalDistanceKm;
   // The axis ends at the time limit. A plan that goes over leaves the top of
@@ -369,6 +430,8 @@ export function chartConfig(
 
   const text = (raw: unknown) => tooltipText(plan, raw as ChartPoint, s, locale);
   const limit = limitLine(plan, event, s);
+  const field = fieldBand(event, plan.start);
+  const fieldLabel = field ? fill(s.chart.fieldBand, { 0: field.year }) : "";
   const stopAt = new Map(plan.rows.map((r) => [r.stop.distanceKm, r.stop.name]));
   const stopTicks = (axis: { ticks: { value: number }[] }) => {
     axis.ticks = plan.rows.map((r) => ({ value: r.stop.distanceKm }));
@@ -400,6 +463,7 @@ export function chartConfig(
           pointRadius: 0,
           pointHoverRadius: 0,
         },
+        ...(field ? fieldDatasets(field.points, fieldLabel) : []),
       ],
     },
     options: {
@@ -460,22 +524,48 @@ export function chartConfig(
         legend: {
           position: "bottom",
           labels: {
-            padding: 28,
-            // Both series are lines, so both get a line swatch.
+            padding: compact ? 12 : 28,
+            // Both lines get a line swatch, and the field one swatch for
+            // all of its datasets.
             usePointStyle: true,
             pointStyleWidth: 30,
             generateLabels: (chart) =>
-              chart.data.datasets.map((dataset, i) => ({
-                text: dataset.label ?? "",
-                datasetIndex: i,
-                hidden: !chart.isDatasetVisible(i),
-                fontColor: colors.grayMed,
-                strokeStyle: String(dataset.borderColor),
-                fillStyle: String(dataset.borderColor),
-                lineWidth: i === 0 ? 3 : 1.5,
-                lineDash: i === 0 ? [] : [6, 4],
-                pointStyle: "line" as const,
-              })),
+              chart.data.datasets.slice(0, FIELD_FROM + 1).map((dataset, i) =>
+                i === FIELD_FROM
+                  ? {
+                      // Chart.js draws an array as lines; its type only names strings.
+                      text: (compact
+                        ? legendLines(dataset.label ?? "")
+                        : (dataset.label ?? "")) as string,
+                      datasetIndex: i,
+                      hidden: !chart.isDatasetVisible(i),
+                      fontColor: colors.grayMed,
+                      strokeStyle: colors.fieldMedian,
+                      fillStyle: colors.fieldInner,
+                      lineWidth: 1,
+                      pointStyle: "rect" as const,
+                    }
+                  : {
+                      text: dataset.label ?? "",
+                      datasetIndex: i,
+                      hidden: !chart.isDatasetVisible(i),
+                      fontColor: colors.grayMed,
+                      strokeStyle: String(dataset.borderColor),
+                      fillStyle: String(dataset.borderColor),
+                      lineWidth: i === 0 ? 3 : 1.5,
+                      lineDash: i === 0 ? [] : [6, 4],
+                      pointStyle: "line" as const,
+                    },
+              ),
+          },
+          // The field's entry shows and hides all of its datasets together.
+          onClick: (_event, item, legend) => {
+            const chart = legend.chart;
+            const index = item.datasetIndex ?? 0;
+            const show = !chart.isDatasetVisible(index);
+            const last = index === FIELD_FROM ? chart.data.datasets.length - 1 : index;
+            for (let i = index; i <= last; i++) chart.setDatasetVisibility(i, show);
+            chart.update();
           },
         },
         annotation: { annotations },

@@ -109,4 +109,8 @@ export const pbp2027: EventData = {
   // Until ACP publishes closing times, they are estimated from the 2023
   // schedule at the same distance. Published closingMinutes on a stop win.
   closingReference: pbp2023,
+  // The chart shows where the 2023 riders were, at the same fraction of the
+  // route and the same day and time of start. The route differs, so it is a
+  // guide to where the crowd will be, not a forecast.
+  fieldReference: pbp2023,
 };

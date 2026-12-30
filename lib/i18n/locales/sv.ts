@@ -49,6 +49,7 @@ const sv: LocaleFile = {
       projectedFinishTime: "Beräknad tid i mål",
       limitAverage: "{0}-timmarssnitt",
       closingLine: "Kontrollernas stängningstider",
+      fieldBand: "Cyklister {0} (mittersta 50 % och 80 %)",
       label: "Diagram över beräknad totaltid mot distans",
     },
     instructions:

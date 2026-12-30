@@ -51,6 +51,7 @@ const pl: LocaleFile = {
       projectedFinishTime: "Planowany czas ukończenia",
       limitAverage: "Średnia na {0} godz.",
       closingLine: "Godziny zamknięcia PK",
+      fieldBand: "Uczestnicy {0} (środkowe 50% i 80%)",
       label: "Wykres planowanego czasu od startu względem dystansu",
     },
     instructions:

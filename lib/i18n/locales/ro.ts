@@ -49,6 +49,7 @@ const ro: LocaleFile = {
       projectedFinishTime: "Ora estimată la sosire",
       limitAverage: "Medie pentru {0} de ore",
       closingLine: "Închiderea controalelor",
+      fieldBand: "Participanții din {0} (50% și 80% din mijloc)",
       label: "Grafic al timpului total estimat în funcție de distanță",
     },
     instructions:

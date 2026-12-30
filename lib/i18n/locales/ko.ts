@@ -51,6 +51,7 @@ const ko: LocaleFile = {
       projectedFinishTime: "예상 완주 시간",
       limitAverage: "{0}시간 평균",
       closingLine: "컨트롤 마감 시간",
+      fieldBand: "{0}년 참가자 (가운데 50%와 80%)",
       label: "거리에 따른 예상 경과 시간 그래프",
     },
     instructions:

@@ -50,6 +50,7 @@ const zhHans: LocaleFile = {
       projectedFinishTime: "预计完赛时间",
       limitAverage: "{0}小时均速",
       closingLine: "检查点关门时间",
+      fieldBand: "{0} 年参加者（中间 50% 和 80%）",
       label: "预计用时与距离的关系图",
     },
     instructions:

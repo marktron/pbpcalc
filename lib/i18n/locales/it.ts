@@ -46,6 +46,7 @@ const it: LocaleFile = {
       projectedFinishTime: "Tempo finale previsto",
       limitAverage: "Media delle {0} ore",
       closingLine: "Chiusura dei controlli",
+      fieldBand: "Partecipanti {0} (50% e 80% centrali)",
       label: "Grafico del tempo previsto in funzione della distanza",
     },
     instructions:

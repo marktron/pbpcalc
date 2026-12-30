@@ -50,6 +50,7 @@ const th: LocaleFile = {
       projectedFinishTime: "เวลาเข้าเส้นชัยที่คาดไว้",
       limitAverage: "ค่าเฉลี่ย {0} ชั่วโมง",
       closingLine: "เวลาปิด CP",
+      fieldBand: "ผู้เข้าร่วมปี {0} (กลุ่มกลาง 50% และ 80%)",
       label: "กราฟเวลาที่คาดว่าจะใช้เทียบกับระยะทาง",
     },
     instructions:

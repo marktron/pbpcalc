@@ -2,6 +2,7 @@
 
 import {
   Chart as ChartJS,
+  Filler,
   Legend,
   LinearScale,
   LineElement,
@@ -22,6 +23,8 @@ import styles from "./Chart.module.css";
 
 ChartJS.register(
   annotationPlugin,
+  // Fills the bands that show where an earlier edition's riders were.
+  Filler,
   LinearScale,
   PointElement,
   LineElement,
@@ -40,16 +43,18 @@ const pageFont = () =>
 defaults.color = colors.grayMed;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
+/** Below the width at which Chart.module.css gives the chart its full height. */
+const PHONE = "(max-width: 767px)";
 
-/** True when the system asks for less motion. */
-function usePrefersReducedMotion(): boolean {
+/** Whether a media query matches. False on the server and until hydration. */
+function useMediaQuery(media: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const query = window.matchMedia?.(REDUCED_MOTION);
+      const query = window.matchMedia?.(media);
       query?.addEventListener("change", onChange);
       return () => query?.removeEventListener("change", onChange);
     },
-    () => window.matchMedia?.(REDUCED_MOTION).matches ?? false,
+    () => window.matchMedia?.(media).matches ?? false,
     () => false,
   );
 }
@@ -62,15 +67,17 @@ interface Props {
 }
 
 export default function Chart({ plan, event, strings, locale }: Props) {
-  const reducedMotion = usePrefersReducedMotion();
+  // True when the system asks for less motion.
+  const reducedMotion = useMediaQuery(REDUCED_MOTION);
+  const phone = useMediaQuery(PHONE);
   const { data, options } = useMemo(() => {
-    const config = chartConfig(plan, event, strings, locale);
+    const config = chartConfig(plan, event, strings, locale, phone);
     // The line redraws in place, without easing, when motion is reduced.
     if (reducedMotion) config.options.animation = false;
     const family = pageFont();
     if (family) config.options.font = { ...config.options.font, family };
     return config;
-  }, [plan, event, strings, locale, reducedMotion]);
+  }, [plan, event, strings, locale, reducedMotion, phone]);
   return (
     <div className={styles.wrapper}>
       {/*

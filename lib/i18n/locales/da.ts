@@ -49,6 +49,7 @@ const da: LocaleFile = {
       projectedFinishTime: "Forventet sluttid",
       limitAverage: "{0}-timers snit",
       closingLine: "Kontrollernes lukketider",
+      fieldBand: "Ryttere {0} (midterste 50 % og 80 %)",
       label: "Diagram over forventet forløbet tid i forhold til distance",
     },
     instructions:

@@ -49,6 +49,7 @@ const ja: LocaleFile = {
       projectedFinishTime: "ゴール予定時刻",
       limitAverage: "{0}時間ペース",
       closingLine: "コントロールのクローズ時刻",
+      fieldBand: "{0}年の参加者（中央の50%と80%）",
       label: "距離に対する予定経過時間のグラフ",
     },
     instructions:

@@ -46,6 +46,7 @@ const de: LocaleFile = {
       projectedFinishTime: "Geplante Zielzeit",
       limitAverage: "{0}-Stunden-Schnitt",
       closingLine: "Kontrollschluss",
+      fieldBand: "Teilnehmer {0} (mittlere 50 % und 80 %)",
       label: "Diagramm der geplanten Gesamtzeit über die Distanz",
     },
     instructions:

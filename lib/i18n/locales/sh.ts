@@ -54,6 +54,7 @@ const sh: LocaleFile = {
       projectedFinishTime: "Predviđeni dolazak na cilj",
       limitAverage: "Srednja brzina za {0} h",
       closingLine: "Zatvaranje kontrola",
+      fieldBand: "Učesnici {0} (srednjih 50% i 80%)",
       label: "Grafikon predviđenog trajanja vožnje u odnosu na udaljenost",
     },
     instructions:

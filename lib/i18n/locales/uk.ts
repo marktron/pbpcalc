@@ -49,6 +49,7 @@ const uk: LocaleFile = {
       projectedFinishTime: "Розрахунковий час фінішу",
       limitAverage: "Середня на {0} год",
       closingLine: "Час закриття КП",
+      fieldBand: "Учасники {0} (середні 50% і 80%)",
       label: "Графік розрахункового часу від старту залежно від відстані",
     },
     instructions:

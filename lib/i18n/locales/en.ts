@@ -48,6 +48,7 @@ const en = {
       projectedFinishTime: "Projected Finish Time",
       limitAverage: "{0} Hour Average",
       closingLine: "Control closing times",
+      fieldBand: "{0} riders (middle 50% and 80%)",
       label: "Chart of projected elapsed time against distance",
     },
     instructions:
