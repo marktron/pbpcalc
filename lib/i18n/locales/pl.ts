@@ -64,6 +64,10 @@ const pl: LocaleFile = {
       waveSpecial: "rowery specjalne",
       waveWomen: "grupa kobiet",
       waveAll: "wszystkie rowery",
+      nightSlowdown: "Wolniejsza jazda nocą",
+      nightSlowdownAbout: "O wolniejszej jeździe nocą",
+      nightSlowdownHint:
+        "Na podstawie danych uczestników PBP 2023: {0}% wolniej drugiej nocy, {1}% trzeciej i {2}% czwartej. Pierwsza noc i odcinki z własną prędkością pozostają bez zmian.",
     },
     timeTable: {
       distance: "Dystans",

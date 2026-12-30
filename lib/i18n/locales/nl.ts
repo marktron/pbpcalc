@@ -62,6 +62,10 @@ const nl: LocaleFile = {
       waveSpecial: "velomobielen etc.",
       waveWomen: "vrouwengroep",
       waveAll: "alle fietsen",
+      nightSlowdown: "'s Nachts langzamer rijden",
+      nightSlowdownAbout: "Over langzamer rijden in de nacht",
+      nightSlowdownHint:
+        "Op basis van gegevens van de rijders van PBP 2023: {0}% langzamer in de tweede nacht, {1}% in de derde en {2}% in de vierde. De eerste nacht en trajecten met een eigen snelheid blijven ongewijzigd.",
     },
     timeTable: {
       distance: "Afstand",

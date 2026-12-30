@@ -63,6 +63,10 @@ const fi: LocaleFile = {
       waveSpecial: "erikoispyörät",
       waveWomen: "naisten ryhmä",
       waveAll: "kaikki pyörät",
+      nightSlowdown: "Aja hitaammin yöllä",
+      nightSlowdownAbout: "Tietoa hitaammasta yöajosta",
+      nightSlowdownHint:
+        "PBP 2023 -ajajien tietojen perusteella: toisena yönä {0} % hitaammin, kolmantena {1} % ja neljäntenä {2} %. Ensimmäinen yö ja osuudet, joilla on oma nopeus, eivät muutu.",
     },
     timeTable: {
       distance: "Matka",

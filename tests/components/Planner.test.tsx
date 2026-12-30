@@ -90,6 +90,66 @@ describe("Planner", () => {
     );
   });
 
+  it("rides slower at night when the box is ticked, and remembers it", async () => {
+    const first = render(<Planner locale="en" strings={strings.en} />);
+    const box = screen.getByLabelText("Ride slower at night") as HTMLInputElement;
+    expect(box.checked).toBe(false);
+    const flat = finish();
+
+    await user.click(box);
+    expect(finish()).toBeCloseTo(expected({ nightSlowdown: true }).finishHours, 10);
+    expect(finish()).toBeGreaterThan(flat);
+    expect(saved().nightSlowdown).toBe(true);
+
+    // A leg ridden in the dark shows its lowered speed; one with its own speed keeps it.
+    const slowed = expected({ nightSlowdown: true })
+      .rows.filter((r) => r.effectiveSpeedKmh !== null)
+      .reduce((a, b) => (b.effectiveSpeedKmh! < a.effectiveSpeedKmh! ? b : a));
+    const field = screen.getByLabelText(`Speed to ${slowed.stop.name} (km/h)`, {
+      selector: `#speed-${slowed.stop.id}`,
+    }) as HTMLInputElement;
+    expect(Number(field.placeholder)).toBeLessThan(20);
+    expect(Number(field.placeholder)).toBeGreaterThanOrEqual(17.6);
+    first.unmount();
+
+    render(<Planner locale="en" strings={strings.en} />);
+    expect((screen.getByLabelText("Ride slower at night") as HTMLInputElement).checked).toBe(true);
+    await user.click(screen.getByLabelText("Ride slower at night"));
+    expect(finish()).toBe(flat);
+  });
+
+  it("explains the night setting in a note behind an info icon", async () => {
+    render(<Planner locale="en" strings={strings.en} />);
+    const note = screen.getByText(
+      /11% slower on the second night, 12% on the third and 10% on the fourth/,
+    );
+    expect(note).not.toBeVisible();
+    const box = screen.getByLabelText("Ride slower at night");
+    expect(box).toHaveAccessibleDescription(/From PBP 2023 rider data/);
+
+    const icon = screen.getByLabelText("About riding slower at night");
+    await user.click(icon);
+    expect(note).toBeVisible();
+    expect((box as HTMLInputElement).checked).toBe(false); // opening the note does not tick the box
+
+    await user.keyboard("{Escape}");
+    expect(note).not.toBeVisible();
+    expect(icon).toHaveFocus();
+
+    await user.click(icon);
+    await user.click(screen.getByLabelText("Speed (km/h)"));
+    expect(note).not.toBeVisible();
+  });
+
+  it("puts the night setting right after the speed field", () => {
+    render(<Planner locale="en" strings={strings.en} />);
+    const speed = screen.getByLabelText("Speed (km/h)");
+    const box = screen.getByLabelText("Ride slower at night");
+    const stops = screen.getByLabelText("Time at Controls (hours)");
+    expect(speed.compareDocumentPosition(box) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(box.compareDocumentPosition(stops) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it("has no speed field at the start and no stop field at the start or finish", () => {
     render(<Planner locale="en" strings={strings.en} />);
     expect(rowOf("start").queryAllByRole("textbox")).toHaveLength(0);

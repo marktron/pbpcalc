@@ -1,6 +1,6 @@
 # pbpcalc
 
-Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night.
+Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night. Tick "Ride slower at night" to slow the legs at your general speed in the dark by what PBP 2023 riders lost: 11%, 12% and 10% on the second, third and fourth nights.
 
 Next.js (App Router, static export), TypeScript, Chart.js. Hosted on Netlify.
 

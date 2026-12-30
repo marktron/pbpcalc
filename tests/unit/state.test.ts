@@ -50,6 +50,13 @@ describe("reducer", () => {
     ).toBe(base);
   });
 
+  it("turns the night slowdown on and off", () => {
+    expect(base.nightSlowdown).toBe(false);
+    const on = reducer(base, { type: "setNightSlowdown", value: true });
+    expect(on.nightSlowdown).toBe(true);
+    expect(reducer(on, { type: "setNightSlowdown", value: false }).nightSlowdown).toBe(false);
+  });
+
   it("accepts zero average stop time", () => {
     expect(reducer(base, { type: "setAvgStop", value: 0 }).avgStopHours).toBe(0);
   });
@@ -75,6 +82,7 @@ describe("persistence", () => {
       avgSpeedKmh: 22,
       avgStopHours: 0,
       overrides: { brest: { stopHours: 4, speedKmh: 17 }, pontivy: { stopHours: 0 } },
+      nightSlowdown: true,
     };
     expect(restoreState(serializeState(state), pbp2027)).toEqual(state);
   });
@@ -103,7 +111,18 @@ describe("persistence", () => {
       avgSpeedKmh: 20,
       avgStopHours: 1.25,
       overrides: { brest: { stopHours: 4 } },
+      nightSlowdown: false,
     });
+  });
+
+  it("restores the night slowdown only from a real true", () => {
+    const on = serializeState({ ...base, nightSlowdown: true });
+    expect(restoreState(on, pbp2027).nightSlowdown).toBe(true);
+    const odd = JSON.stringify({ ...base, nightSlowdown: "yes" });
+    expect(restoreState(odd, pbp2027).nightSlowdown).toBe(false);
+    // Saved before the setting existed.
+    const { nightSlowdown: _, ...older } = base;
+    expect(restoreState(JSON.stringify(older), pbp2027).nightSlowdown).toBe(false);
   });
 
   it("carries the general pace over from the 2023 site on a first visit", () => {

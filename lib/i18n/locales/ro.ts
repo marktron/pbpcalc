@@ -62,6 +62,10 @@ const ro: LocaleFile = {
       waveSpecial: "biciclete speciale",
       waveWomen: "valul feminin",
       waveAll: "toate bicicletele",
+      nightSlowdown: "Mergi mai încet noaptea",
+      nightSlowdownAbout: "Despre mersul mai încet noaptea",
+      nightSlowdownHint:
+        "Din datele participanților la PBP 2023: cu {0}% mai încet în a doua noapte, {1}% în a treia și {2}% în a patra. Prima noapte și etapele cu viteză proprie nu se schimbă.",
     },
     timeTable: {
       distance: "Distanță",

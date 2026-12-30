@@ -22,6 +22,7 @@ export function defaultState(event: EventData): PlannerState {
     avgSpeedKmh: DEFAULT_SPEED_KMH,
     avgStopHours: DEFAULT_STOP_HOURS,
     overrides: {},
+    nightSlowdown: false,
   };
 }
 
@@ -30,6 +31,7 @@ export type Action =
   | { type: "setWave"; waveId: string }
   | { type: "setAvgSpeed"; value: number }
   | { type: "setAvgStop"; value: number }
+  | { type: "setNightSlowdown"; value: boolean }
   | {
       type: "setOverride";
       stopId: string;
@@ -52,6 +54,8 @@ export function reducer(state: PlannerState, action: Action): PlannerState {
       return isValidStop(action.value)
         ? { ...state, avgStopHours: action.value }
         : state;
+    case "setNightSlowdown":
+      return { ...state, nightSlowdown: action.value === true };
     case "setOverride": {
       const { stopId, field, value } = action;
       const valid = field === "speedKmh" ? isValidSpeed : isValidStop;
@@ -141,5 +145,6 @@ export function restoreState(
       ? stored.avgStopHours
       : base.avgStopHours,
     overrides,
+    nightSlowdown: stored.nightSlowdown === true,
   };
 }

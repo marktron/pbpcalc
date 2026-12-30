@@ -5,6 +5,8 @@ import {
   computePlan,
   findWave,
   isNight,
+  nightAdjustedRideHours,
+  NIGHT_SLOWDOWN,
   provisionalStatus,
   waveStart,
   type Override,
@@ -333,5 +335,106 @@ describe("provisional status", () => {
     expect(provisionalStatus(pbp2027).any).toBe(true);
     // Estimated closing times do not count as published.
     expect(provisionalStatus(pbp2027).closingTimes).toBe(true);
+  });
+});
+
+describe("night slowdown", () => {
+  // Wave G starts Sunday 17:30: nights run 3.5-13.5 h, 27.5-37.5 h, 51.5-61.5 h, 75.5-85.5 h.
+  const start = waveStart(pbp2023, findWave(pbp2023, "G"));
+  const ride = (fromHours: number, km: number, speed = 20) =>
+    nightAdjustedRideHours(pbp2023, start, fromHours, km, speed);
+
+  it("holds the measured slowdown for each night, none on the first", () => {
+    expect(NIGHT_SLOWDOWN).toEqual([0, 0.11, 0.12, 0.1]);
+  });
+
+  it("is off unless asked for", () => {
+    const flat = computePlan(pbp2023, settings());
+    expect(computePlan(pbp2023, settings({ nightSlowdown: false })).finishHours).toBe(
+      flat.finishHours,
+    );
+    expect(flat.rows.every((r) => r.effectiveSpeedKmh === r.speedKmh)).toBe(true);
+  });
+
+  it("rides by day and through the first night at the set speed", () => {
+    expect(ride(0, 60)).toBeCloseTo(3, 10); // 17:30 to 20:30
+    expect(ride(4, 100)).toBeCloseTo(5, 10); // wholly inside night 1
+    expect(ride(14, 200)).toBeCloseTo(10, 10); // Monday daytime
+  });
+
+  it("slows a leg inside the second, third and fourth nights", () => {
+    expect(ride(28, 50)).toBeCloseTo(50 / (20 * 0.89), 10);
+    expect(ride(52, 50)).toBeCloseTo(50 / (20 * 0.88), 10);
+    expect(ride(76, 50)).toBeCloseTo(50 / (20 * 0.9), 10);
+  });
+
+  it("slows only the dark part of a leg that crosses sunset or sunrise", () => {
+    // One hour of daylight covers 20 km, the other 20 km are ridden at 17.8.
+    expect(ride(26.5, 40)).toBeCloseTo(1 + 20 / 17.8, 10);
+    // Half an hour of night covers 8.9 km, the rest is daylight.
+    expect(ride(37, 30)).toBeCloseTo(0.5 + (30 - 8.9) / 20, 10);
+    // Right through the second night: 10 h at 17.8, with daylight either side.
+    expect(ride(27, 10 + 178 + 10)).toBeCloseTo(0.5 + 10 + 0.5, 10);
+  });
+
+  it("counts nights from the event's first day for a Monday start", () => {
+    const monday = waveStart(pbp2023, findWave(pbp2023, "W")); // 05:00
+    const from = (hours: number, km: number) =>
+      nightAdjustedRideHours(pbp2023, monday, hours, km, 20);
+    expect(from(0, 40)).toBeCloseTo(2, 10); // before sunrise is still night 1
+    expect(from(17, 17.8)).toBeCloseTo(1, 10); // Monday evening is night 2
+    expect(from(41, 17.6)).toBeCloseTo(1, 10); // Tuesday evening is night 3
+  });
+
+  it("agrees with a step-by-step ride, even at a crawl", () => {
+    const stepByStep = (fromHours: number, km: number, speed: number) => {
+      const dt = 0.001;
+      let t = fromHours;
+      let left = km;
+      while (left > 0) {
+        const night = Math.floor((t - 3.5) / 24);
+        const dark = t - 3.5 - night * 24 < 10;
+        const slow = dark ? (NIGHT_SLOWDOWN[Math.min(night, 3)] ?? 0) : 0;
+        left -= speed * (1 - slow) * dt;
+        t += dt;
+      }
+      return t - fromHours;
+    };
+    expect(ride(5, 1220, 14)).toBeCloseTo(stepByStep(5, 1220, 14), 1);
+    expect(ride(30, 700, 3)).toBeCloseTo(stepByStep(30, 700, 3), 1);
+    expect(ride(0, 1220, 1)).toBeCloseTo(stepByStep(0, 1220, 1), 1);
+    expect(Number.isFinite(ride(0, 1220, 0.001))).toBe(true);
+  });
+
+  it("changes nothing before the second night and finishes later", () => {
+    const flat = computePlan(pbp2023, settings());
+    const slowed = computePlan(pbp2023, settings({ nightSlowdown: true }));
+    slowed.rows.forEach((r, i) => {
+      if (r.arrivalHours <= 27.5) expect(r.arrivalHours).toBeCloseTo(flat.rows[i]!.arrivalHours, 10);
+    });
+    expect(slowed.finishHours).toBeGreaterThan(flat.finishHours);
+    expect(slowed.finishHours - flat.finishHours).toBeLessThan(4);
+    const lowered = slowed.rows.filter(
+      (r) => r.effectiveSpeedKmh !== null && r.effectiveSpeedKmh < 20,
+    );
+    expect(lowered.length).toBeGreaterThan(0);
+    for (const r of lowered) expect(r.effectiveSpeedKmh!).toBeGreaterThan(20 * 0.88 - 1e-9);
+    expect(slowed.rows.every((r) => r.speedKmh === null || r.speedKmh === 20)).toBe(true);
+  });
+
+  it("leaves a leg with its own speed alone", () => {
+    const base = settings({ nightSlowdown: true, avgStopHours: 0 });
+    const plan = computePlan(pbp2023, base);
+    const night = plan.rows.find((r) => r.effectiveSpeedKmh !== null && r.effectiveSpeedKmh < 20)!;
+    const own = computePlan(pbp2023, {
+      ...base,
+      overrides: { [night.stop.id]: { speedKmh: 20 } },
+    });
+    const leg = row(own, night.stop.id);
+    expect(leg.effectiveSpeedKmh).toBe(20);
+    expect(leg.arrivalHours - own.rows[leg.index - 1]!.departureHours).toBeCloseTo(
+      leg.legKm / 20,
+      10,
+    );
   });
 });

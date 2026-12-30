@@ -67,6 +67,10 @@ const sh: LocaleFile = {
       waveSpecial: "specijalni bicikli",
       waveWomen: "ženska grupa",
       waveAll: "svi bicikli",
+      nightSlowdown: "Vozi sporije noću",
+      nightSlowdownAbout: "O sporijoj vožnji noću",
+      nightSlowdownHint:
+        "Prema podacima učesnika PBP 2023: {0}% sporije druge noći, {1}% treće i {2}% četvrte. Prva noć i etape sa sopstvenom brzinom se ne menjaju.",
     },
     timeTable: {
       distance: "Udaljenost",

@@ -59,6 +59,10 @@ const it: LocaleFile = {
       waveSpecial: "bici speciali",
       waveWomen: "solo donne",
       waveAll: "tutte le bici",
+      nightSlowdown: "Più piano di notte",
+      nightSlowdownAbout: "Informazioni sull'andatura di notte",
+      nightSlowdownHint:
+        "Dai tempi dei partecipanti alla PBP 2023: {0}% più piano la seconda notte, {1}% la terza e {2}% la quarta. La prima notte e i tratti con una velocità propria non cambiano.",
     },
     timeTable: {
       distance: "Distanza",

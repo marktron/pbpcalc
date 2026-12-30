@@ -64,6 +64,10 @@ const ko: LocaleFile = {
       waveSpecial: "특수 자전거",
       waveWomen: "여성 그룹",
       waveAll: "모든 자전거",
+      nightSlowdown: "밤에는 더 느리게 달리기",
+      nightSlowdownAbout: "야간 감속 안내",
+      nightSlowdownHint:
+        "PBP 2023 참가자 데이터 기준: 둘째 밤 {0}%, 셋째 밤 {1}%, 넷째 밤 {2}% 느려집니다. 첫째 밤과 속도를 따로 정한 구간은 바뀌지 않습니다.",
     },
     timeTable: {
       distance: "거리",

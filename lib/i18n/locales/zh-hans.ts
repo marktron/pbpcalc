@@ -63,6 +63,10 @@ const zhHans: LocaleFile = {
       waveSpecial: "特殊车辆",
       waveWomen: "女子组",
       waveAll: "所有车型",
+      nightSlowdown: "夜间放慢速度",
+      nightSlowdownAbout: "关于夜间放慢速度",
+      nightSlowdownHint:
+        "根据 PBP 2023 参加者的数据：第二夜慢 {0}%，第三夜慢 {1}%，第四夜慢 {2}%。第一夜和单独设置了速度的路段不变。",
     },
     timeTable: {
       distance: "距离",

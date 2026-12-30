@@ -62,6 +62,10 @@ const sv: LocaleFile = {
       waveSpecial: "specialcyklar",
       waveWomen: "damgrupp",
       waveAll: "alla cyklar",
+      nightSlowdown: "Cykla långsammare på natten",
+      nightSlowdownAbout: "Om långsammare fart på natten",
+      nightSlowdownHint:
+        "Enligt data från cyklisterna i PBP 2023: {0} % långsammare den andra natten, {1} % den tredje och {2} % den fjärde. Den första natten och etapper med egen fart ändras inte.",
     },
     timeTable: {
       distance: "Distans",
