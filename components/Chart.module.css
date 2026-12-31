@@ -8,8 +8,33 @@
   position: relative;
   height: 270px;
 }
-@media print, (min-width: 768px) {
+/* Chart.js never draws wider than the canvas's max-width, and for paper the
+   chart is drawn wider than a phone's screen. */
+.plot canvas {
+  max-width: none;
+}
+@media (min-width: 768px) {
   .plot {
     height: 440px;
+  }
+}
+@media print {
+  .wrapper {
+    background: none;
+    border-radius: 0;
+    break-inside: avoid;
+  }
+  /* As tall as its width allows, so the chart scales with the sheet. The
+     shape is the one Chart.tsx redraws the chart at for printing. */
+  .plot {
+    height: auto;
+    aspect-ratio: var(--print-shape);
+  }
+  /* Chart.js writes the canvas's size on the element. If it has not redrawn
+     for the paper, the picture is fitted whole, never stretched. */
+  .plot canvas {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: contain;
   }
 }

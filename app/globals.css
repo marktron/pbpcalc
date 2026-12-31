@@ -92,9 +92,37 @@ html[data-script="greek"] body,
 html[data-script="thai"] body {
   font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Noto Sans Thai", sans-serif;
 }
+/*
+ * Print: one portrait sheet with the summary, the chart and the table.
+ * Everything on it is sized in em, and the em follows the paper's width
+ * (cqw), so the sheet scales as one piece to whatever paper it is printed on.
+ */
 @media print {
+  @page {
+    size: portrait;
+    margin: 10mm;
+  }
+  html,
   body {
-    font-size: 10pt;
+    height: auto;
+    background: none;
+  }
+  main {
+    container-type: inline-size;
+  }
+  main > * {
+    /* For a browser without container units, then the size that scales. */
+    font-size: 7.5pt;
+    font-size: 1.4cqw;
+    line-height: 1.35;
+  }
+}
+/* A browser that ignores the portrait rule and prints sideways: the same
+   sheet, narrower, so that it still ends on the first page. */
+@media print and (orientation: landscape) {
+  main {
+    width: 50%;
+    margin: 0 auto;
   }
 }
 

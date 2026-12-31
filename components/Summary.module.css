@@ -33,3 +33,17 @@
     font-size: 1.75rem;
   }
 }
+@media print {
+  .summary {
+    gap: 4em;
+    margin: 0 0 0.6em;
+    padding: 0;
+  }
+  .summary dt {
+    font-size: 0.85em;
+  }
+  .summary dd {
+    font-size: 1.7em;
+    line-height: 1.2;
+  }
+}
