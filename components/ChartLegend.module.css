@@ -77,7 +77,28 @@
   }
 }
 @media print {
+  /* One row, also when the paper is narrower than the phone layout's limit. */
+  .legend {
+    flex-direction: row;
+    gap: 0 2.5em;
+    padding: 0 0 1em;
+    font-size: 1em;
+  }
+  .toggle {
+    min-height: 0;
+    padding: 0;
+    gap: 0.7em;
+  }
   .toggle[aria-pressed="false"] {
     display: none;
+  }
+  .swatch {
+    width: 2.2em;
+    /* The swatches are backgrounds, which printers otherwise leave out. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .field {
+    height: 1em;
   }
 }

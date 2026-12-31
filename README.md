@@ -1,6 +1,6 @@
 # pbpcalc
 
-Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night. Turn on "Estimated bulge" under the chart to see where most riders are likely to be, from PBP 2023 arrival times, so you can tell whether your plan keeps you with the crowd, ahead of it or behind it. Tick "Ride slower at night" to slow the legs at your general speed in the dark by what PBP 2023 riders lost: 11%, 12% and 10% on the second, third and fourth nights.
+Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night. Turn on "Estimated bulge" under the chart to see where most riders are likely to be, from PBP 2023 arrival times, so you can tell whether your plan keeps you with the crowd, ahead of it or behind it. Tick "Ride slower at night" to slow the legs at your general speed in the dark by what PBP 2023 riders lost: 11%, 12% and 10% on the second, third and fourth nights. Print the page for a one-sheet version of the plan: the summary, the chart and the table.
 
 Next.js (App Router, static export), TypeScript, Chart.js. Hosted on Netlify.
 
@@ -63,5 +63,7 @@ To remove a language, delete its file and its image.
 | `components/` | React components and their CSS Modules. |
 | `app/` | Two root layouts, `(en)` for `/` and `[locale]` for every other language (`/fr/`, `/ja/`, `/zh-hant/`…), so each page is served with the right `<html lang>`. |
 | `tests/` | `unit` and `components` run under Vitest, `e2e` under Playwright. |
+
+**Printing.** The page prints as one portrait sheet, on Letter or A4. The rules are in each component's `@media print` block, and they size everything in `em`. `app/globals.css` ties the `em` to the width of the paper, so the sheet scales as one piece. That holds only while the sheet stays less than about 1.2 times as tall as it is wide: an event with more stops needs smaller rows or a shorter chart, and `tests/e2e/print.spec.ts` says so when it does. `components/Chart.tsx` redraws the chart for paper when a print starts and for the screen when it ends.
 
 `tests/fixtures/legacy-2023.json` is the output of the original 2023 calculation. The engine is tested against it.

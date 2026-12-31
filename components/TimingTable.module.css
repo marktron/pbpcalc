@@ -231,11 +231,37 @@
   }
 }
 @media print {
+  .header,
+  .row {
+    grid-template-columns: 11% minmax(0, 1fr) 8% 10% 13% 11% 9% 13%;
+  }
+  .header {
+    font-size: 0.85em;
+    line-height: 1.2;
+  }
+  .headerCell {
+    padding: 0.3em 0.5em;
+  }
   .row {
     border-bottom: solid 1px var(--gray-light);
+    break-inside: avoid;
+    /* Keep the night tint, which matches the chart's bands. */
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
-  .table input {
+  .cell {
+    padding: 0.36em 0.5em;
+  }
+  .table :global(.icon) {
+    margin-right: 0.4em;
+  }
+  /* The fields print as plain numbers. */
+  .table input,
+  .table input:not(:placeholder-shown) {
+    max-width: none;
+    padding: 0;
     border: none;
+    border-radius: 0;
     box-shadow: none;
     background-color: transparent;
   }

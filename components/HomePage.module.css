@@ -109,8 +109,40 @@
 }
 @media print {
   .flag,
-  .headline,
-  .footer {
+  .footer,
+  .headline em {
     display: none;
+  }
+  /* The title on one line, with the site's address at its end. */
+  .headline {
+    flex-direction: row;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 2em;
+    margin: 0 0 1em;
+  }
+  .headline h1 {
+    font-size: 1.9em;
+    text-align: left;
+    /* The gradient is a background, which printers leave out. */
+    background: none;
+    -webkit-text-fill-color: currentColor;
+  }
+  .headline::after {
+    content: "pbpcalc.com";
+    white-space: nowrap;
+  }
+  .content {
+    max-width: none;
+    margin: 0;
+    padding: 0;
+  }
+  /* The note on what ≈ means goes under the table, as a footnote. */
+  .provisional {
+    order: 1;
+    margin: 1.2em 0 0;
+    padding: 0 0 0 0.8em;
+    border-left-width: 0.15em;
+    font-size: 0.9em;
   }
 }
