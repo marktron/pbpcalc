@@ -49,7 +49,7 @@ const fr: LocaleFile = {
       bulge: "Gros du peloton (estimation)",
       bulgeAbout: "À propos du gros du peloton",
       bulgeInfo:
-        "Là où se trouvera sans doute le gros des participants, d'après les heures de passage du PBP {0}. La bande foncée contient la moitié centrale des participants, la bande claire 8 sur 10, et la ligne suit le participant médian. Le parcours change d'une édition à l'autre : c'est un repère, pas une prévision.",
+        "Le moment où chaque contrôle sera sans doute le plus fréquenté, d'après les heures de passage du PBP {0}. La bande claire est le plus court intervalle pendant lequel la moitié des participants est passée, et la bande foncée le plus court pendant lequel 1 sur 5 est passé. Le parcours change d'une édition à l'autre : c'est un repère, pas une prévision.",
       label: "Graphique du temps écoulé prévu en fonction de la distance",
     },
     instructions:

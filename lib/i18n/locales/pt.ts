@@ -55,7 +55,7 @@ const pt: LocaleFile = {
       bulge: "Pelotão principal (estimativa)",
       bulgeAbout: "Sobre o pelotão principal",
       bulgeInfo:
-        "Onde a maioria dos participantes provavelmente estará, com base nos horários de chegada do PBP {0}. A faixa escura é a metade central dos participantes, a clara 8 em cada 10, e a linha é o participante mediano. O percurso muda de uma edição para outra, então use como referência.",
+        "Quando cada posto de controle provavelmente estará mais movimentado, com base nos horários de chegada do PBP {0}. A faixa clara é o menor intervalo em que chegou metade dos participantes, e a escura o menor em que chegou 1 em cada 5. O percurso muda de uma edição para outra, então use como referência.",
       label: "Gráfico do tempo decorrido previsto em função da distância",
     },
     instructions:

@@ -56,12 +56,8 @@
 .field {
   height: 14px;
   border-radius: 2px;
-  background-color: rgba(95, 108, 123, 0.2);
-  /* The middle rider's line, through the band. */
-  background-image: linear-gradient(rgba(95, 108, 123, 0.55), rgba(95, 108, 123, 0.55));
-  background-size: 100% 1px;
-  background-position: center;
-  background-repeat: no-repeat;
+  /* The darker band inside the lighter one, as on the chart. */
+  background-color: rgba(95, 108, 123, 0.3);
   box-shadow: 0 0 0 3px rgba(95, 108, 123, 0.13);
 }
 @media (max-width: 767px) {

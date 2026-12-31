@@ -1,16 +1,14 @@
 import { DateTime } from "luxon";
 import type { EventData } from "@/data/events/types";
 
-/** Where the field was at one point of the route, in hours since the rider's start. */
+/** When one point of the route was busiest, in hours since the rider's start. */
 export interface FieldBandPoint {
   /** Distance on this event's route. */
   km: number;
-  /** 8 riders in 10 arrived between `p10` and `p90`, half between `p25` and `p75`. */
-  p10: number;
-  p25: number;
-  p50: number;
-  p75: number;
-  p90: number;
+  /** The shortest stretch in which half of the riders arrived: its start and end. */
+  half: [from: number, to: number];
+  /** The shortest stretch in which a fifth of them did. */
+  fifth: [from: number, to: number];
 }
 
 export interface FieldBand {
@@ -26,10 +24,10 @@ function firstStartDay(event: EventData): DateTime {
 }
 
 /**
- * Where an edition's riders were along the route, seen from a rider who
- * starts at `start`: at each timed point, how many hours after that start
- * the middle of the field came through. Negative while they are ahead of a
- * rider who has not started yet.
+ * Where an edition's riders were thickest along the route, seen from a rider
+ * who starts at `start`: at each timed point, how many hours after that
+ * start its busiest stretches began and ended. Negative while the crowd is
+ * ahead of a rider who has not started yet.
  *
  * The event's own riders are used when it has been ridden, otherwise those
  * of its `fieldReference`. A reference is matched like estimated closing
@@ -43,13 +41,10 @@ export function fieldBand(event: EventData, start: DateTime): FieldBand | null {
   const scale = event.totalDistanceKm / source.totalDistanceKm;
   return {
     year: source.year,
-    points: source.field.map(({ distanceKm, hours: [p10, p25, p50, p75, p90] }) => ({
+    points: source.field.map(({ distanceKm, half, fifth }) => ({
       km: distanceKm * scale,
-      p10: p10 - startHours,
-      p25: p25 - startHours,
-      p50: p50 - startHours,
-      p75: p75 - startHours,
-      p90: p90 - startHours,
+      half: [half[0] - startHours, half[1] - startHours],
+      fifth: [fifth[0] - startHours, fifth[1] - startHours],
     })),
   };
 }

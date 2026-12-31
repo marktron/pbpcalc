@@ -25,7 +25,7 @@ const drawn = () => screen.getByTestId("hidden").textContent;
 describe("Chart", () => {
   it("loads with both lines drawn and the estimated bulge off", () => {
     show();
-    expect(drawn()).toBe("1100000");
+    expect(drawn()).toBe("110000");
     expect(screen.getByRole("button", { name: "Projected Time" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "≈ Control closing times" })).toHaveAttribute(
       "aria-pressed",
@@ -37,26 +37,26 @@ describe("Chart", () => {
     );
   });
 
-  it("turns the bulge on and off from its legend entry, all five datasets together", async () => {
+  it("turns the bulge on and off from its legend entry, all four datasets together", async () => {
     const user = userEvent.setup();
     show();
     const bulge = screen.getByRole("button", { name: "Estimated bulge" });
     await user.click(bulge);
-    expect(drawn()).toBe("1111111");
+    expect(drawn()).toBe("111111");
     expect(bulge).toHaveAttribute("aria-pressed", "true");
     await user.click(bulge);
-    expect(drawn()).toBe("1100000");
+    expect(drawn()).toBe("110000");
   });
 
   it("hides and shows each line on its own", async () => {
     const user = userEvent.setup();
     show();
     await user.click(screen.getByRole("button", { name: "≈ Control closing times" }));
-    expect(drawn()).toBe("1000000");
+    expect(drawn()).toBe("100000");
     await user.click(screen.getByRole("button", { name: "Projected Time" }));
-    expect(drawn()).toBe("0000000");
+    expect(drawn()).toBe("000000");
     await user.click(screen.getByRole("button", { name: "Projected Time" }));
-    expect(drawn()).toBe("1000000");
+    expect(drawn()).toBe("100000");
   });
 
   it("works from the keyboard", async () => {
@@ -64,24 +64,24 @@ describe("Chart", () => {
     show();
     screen.getByRole("button", { name: "Estimated bulge" }).focus();
     await user.keyboard("{Enter}");
-    expect(drawn()).toBe("1111111");
+    expect(drawn()).toBe("111111");
     await user.keyboard(" ");
-    expect(drawn()).toBe("1100000");
+    expect(drawn()).toBe("110000");
   });
 
   it("explains the bulge in a note behind an info icon, without switching it on", async () => {
     const user = userEvent.setup();
     show();
-    const note = screen.getByText(/^Where most riders are likely to be, from PBP 2023 arrival times\./);
+    const note = screen.getByText(/^When each control is likely to be busiest, from PBP 2023 arrival times\./);
     expect(note).not.toBeVisible();
     expect(screen.getByRole("button", { name: "Estimated bulge" })).toHaveAccessibleDescription(
-      /middle half of the riders/,
+      /shortest stretch of time in which half of the riders arrived/,
     );
 
     const icon = screen.getByLabelText("About the estimated bulge");
     await user.click(icon);
     expect(note).toBeVisible();
-    expect(drawn()).toBe("1100000");
+    expect(drawn()).toBe("110000");
 
     await user.keyboard("{Escape}");
     expect(note).not.toBeVisible();

@@ -62,26 +62,28 @@ export const pbp2023: EventData = {
     { id: "Y", letter: "Y", start: "2023-08-21T05:30", timeLimit: 84 },
     { id: "Z", letter: "Z", start: "2023-08-21T05:45", timeLimit: 84 },
     { id: "+", letter: "+", start: "2023-08-21T06:00", timeLimit: 84 },
-  ],  // Where the 2023 riders were, from the arrival time of every starter at
-  // each timed control (about 6,400 riders at the start, 5,100 at the
-  // finish; pbpresults.com). Percentiles only: no rider's own times are here.
+  ],  // When each timed control was busiest in 2023, from the arrival time of
+  // every starter there (about 6,400 riders at the start, 5,100 at the
+  // finish; pbpresults.com): the shortest stretch that holds half of the
+  // arrivals, and the shortest that holds a fifth. No rider's own times are
+  // here.
   // The untimed stops (Quédillac, St Nicolas-du-Pélem, Gouarec) are left out.
   field: [
-    { distanceKm: 0, hours: [16.55, 17.57, 18.81, 20.29, 29.07] },
-    { distanceKm: 119, hours: [20.75, 22.71, 24.22, 25.73, 33.63] },
-    { distanceKm: 203, hours: [23.7, 25.97, 27.8, 29.69, 36.44] },
-    { distanceKm: 292.5, hours: [27.55, 30.59, 32.96, 35.32, 40.56] },
-    { distanceKm: 353.5, hours: [30.52, 33.98, 36.55, 39.42, 43.62] },
-    { distanceKm: 435.3, hours: [34.66, 38.55, 42.12, 45.44, 49.3] },
-    { distanceKm: 514.9, hours: [39.01, 43.82, 49.33, 53.79, 57.7] },
-    { distanceKm: 604.3, hours: [43.54, 49.83, 56.84, 59.57, 62.9] },
-    { distanceKm: 697.1, hours: [52.29, 59.26, 63.79, 66.68, 69.79] },
-    { distanceKm: 782.2, hours: [58.43, 64.24, 69.39, 73.08, 78.43] },
-    { distanceKm: 867.3, hours: [63.32, 69.28, 78.2, 81.6, 84.84] },
-    { distanceKm: 928.2, hours: [66.69, 73.39, 82.48, 85.64, 89.16] },
-    { distanceKm: 1017.7, hours: [71.93, 81.51, 88.46, 91.81, 95.08] },
-    { distanceKm: 1099, hours: [78.15, 86.0, 93.6, 97.76, 101.69] },
-    { distanceKm: 1176.9, hours: [82.72, 90.44, 99.69, 104.01, 106.53] },
-    { distanceKm: 1220, hours: [85.01, 92.96, 103.77, 107.04, 109.29] },
+    { distanceKm: 0, half: [17.55, 20.07], fifth: [18.03, 18.84] },
+    { distanceKm: 119, half: [22.83, 25.83], fifth: [23.62, 24.66] },
+    { distanceKm: 203, half: [25.86, 29.52], fifth: [27.13, 28.31] },
+    { distanceKm: 292.5, half: [31.0, 35.66], fifth: [31.89, 33.42] },
+    { distanceKm: 353.5, half: [33.8, 39.17], fifth: [35.56, 37.26] },
+    { distanceKm: 435.3, half: [38.69, 45.57], fifth: [40.86, 43.15] },
+    { distanceKm: 514.9, half: [44.84, 54.73], fifth: [49.85, 53.24] },
+    { distanceKm: 604.3, half: [54.4, 61.34], fifth: [56.21, 58.21] },
+    { distanceKm: 697.1, half: [61.29, 68.03], fifth: [63.84, 66.02] },
+    { distanceKm: 782.2, half: [66.03, 74.18], fifth: [68.28, 70.88] },
+    { distanceKm: 867.3, half: [77.06, 86.18], fifth: [78.3, 80.87] },
+    { distanceKm: 928.2, half: [80.46, 88.34], fifth: [82.34, 84.7] },
+    { distanceKm: 1017.7, half: [86.15, 94.3], fifth: [89.94, 92.44] },
+    { distanceKm: 1099, half: [90.37, 100.18], fifth: [94.31, 97.44] },
+    { distanceKm: 1176.9, half: [96.88, 106.97], fifth: [102.13, 104.6] },
+    { distanceKm: 1220, half: [100.99, 110.37], fifth: [105.66, 107.65] },
   ],
 };

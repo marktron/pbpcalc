@@ -49,7 +49,7 @@ const it: LocaleFile = {
       bulge: "Grosso del gruppo (stima)",
       bulgeAbout: "Informazioni sul grosso del gruppo",
       bulgeInfo:
-        "Dove si troverà probabilmente il grosso dei partecipanti, in base agli orari di arrivo della PBP {0}. La fascia scura è la metà centrale dei partecipanti, quella chiara 8 su 10, e la linea è il partecipante mediano. Il percorso cambia da un'edizione all'altra: prendila come un'indicazione.",
+        "Quando ogni controllo sarà probabilmente più affollato, in base agli orari di arrivo della PBP {0}. La fascia chiara è l'intervallo più breve in cui è arrivata metà dei partecipanti, quella scura il più breve in cui ne è arrivato 1 su 5. Il percorso cambia da un'edizione all'altra: prendila come un'indicazione.",
       label: "Grafico del tempo previsto in funzione della distanza",
     },
     instructions:

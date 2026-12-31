@@ -52,7 +52,7 @@ const nl: LocaleFile = {
       bulge: "Grote groep (schatting)",
       bulgeAbout: "Over de grote groep",
       bulgeInfo:
-        "Waar de meeste rijders waarschijnlijk zijn, op basis van de aankomsttijden van PBP {0}. De donkere band is de middelste helft van de rijders, de lichte band 8 op de 10, en de lijn de middelste rijder. De route verschilt per editie, dus zie het als een richtlijn.",
+        "Wanneer elke controle waarschijnlijk het drukst is, op basis van de aankomsttijden van PBP {0}. De lichte band is de kortste periode waarin de helft van de rijders aankwam, en de donkere band de kortste waarin 1 op de 5 aankwam. De route verschilt per editie, dus zie het als een richtlijn.",
       label: "Grafiek van de verwachte reistijd tegen de afstand",
     },
     instructions:
