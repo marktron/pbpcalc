@@ -28,6 +28,16 @@ export interface Wave {
   note?: WaveNote;
 }
 
+/**
+ * When the riders of an edition reached one timed point: the 10th, 25th,
+ * 50th, 75th and 90th percentile of their arrival, in hours after 00:00 on
+ * the first start day (local time). Counts every rider stamped there.
+ */
+export interface FieldPoint {
+  distanceKm: number;
+  hours: [p10: number, p25: number, p50: number, p75: number, p90: number];
+}
+
 export interface EventData {
   year: number;
   /** IANA timezone every displayed time is in. */
@@ -46,4 +56,11 @@ export interface EventData {
    * for any stop without closingMinutes.
    */
   closingReference?: EventData;
+  /** Where this edition's riders were along the route, once it has been ridden. */
+  field?: FieldPoint[];
+  /**
+   * An earlier edition whose riders are drawn on the chart for comparison,
+   * matched by fraction of the route and by day and time of start.
+   */
+  fieldReference?: EventData;
 }

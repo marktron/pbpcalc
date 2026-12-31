@@ -51,6 +51,10 @@ const ko: LocaleFile = {
       projectedFinishTime: "예상 완주 시간",
       limitAverage: "{0}시간 평균",
       closingLine: "컨트롤 마감 시간",
+      bulge: "메인 그룹 (추정)",
+      bulgeAbout: "메인 그룹 안내",
+      bulgeInfo:
+        "PBP {0} 도착 시간을 바탕으로 참가자 대부분이 있을 것으로 보이는 위치입니다. 진한 띠는 가운데 절반, 연한 띠는 10명 중 8명, 선은 가운데 참가자입니다. 코스는 대회마다 달라지므로 참고용으로만 보세요.",
       label: "거리에 따른 예상 경과 시간 그래프",
     },
     instructions:

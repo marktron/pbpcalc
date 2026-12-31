@@ -64,49 +64,6 @@
   accent-color: var(--blue-med);
   cursor: pointer;
 }
-.info summary {
-  list-style: none;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  /* A 24px target around a 16px icon. */
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  color: var(--gray-med);
-  cursor: pointer;
-}
-.info summary::-webkit-details-marker {
-  display: none;
-}
-.info summary :global(.icon) {
-  width: 16px;
-  height: 16px;
-  margin: 0;
-}
-.info summary:hover,
-.info[open] summary {
-  color: var(--blue-med);
-  background-color: var(--blue-light-translucent);
-}
-.popup {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 6px);
-  z-index: 10;
-  width: max-content;
-  max-width: min(320px, calc(100vw - 70px));
-  margin: 0;
-  padding: 10px 12px;
-  background-color: #fff;
-  border: solid 1px var(--gray-light);
-  border-radius: 8px;
-  box-shadow: 0 4px 12px var(--blue-dark-30);
-  font-size: 0.85em;
-  font-weight: 400;
-  line-height: 1.45;
-  color: var(--black);
-}
 /* On a phone a long label and its field wrap onto two lines instead of
    pushing the field off the screen. */
 @media (max-width: 767px) {

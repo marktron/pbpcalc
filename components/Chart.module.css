@@ -2,16 +2,14 @@
   background-color: var(--white);
   border-radius: 30px;
   padding: 0;
-  min-height: 200px;
-  max-height: 350px;
-  /* Chart.js sizes the canvas to its parent, which needs a definite height. */
-  height: 350px;
+}
+/* Chart.js sizes the canvas to its parent, which needs a definite height. */
+.plot {
   position: relative;
+  height: 270px;
 }
 @media print, (min-width: 768px) {
-  .wrapper {
-    min-height: 500px;
-    max-height: 700px;
-    height: 500px;
+  .plot {
+    height: 440px;
   }
 }

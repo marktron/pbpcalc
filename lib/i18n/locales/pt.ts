@@ -52,6 +52,10 @@ const pt: LocaleFile = {
       projectedFinishTime: "Hora de chegada prevista",
       limitAverage: "Média para {0} horas",
       closingLine: "Fechamento dos PCs",
+      bulge: "Pelotão principal (estimativa)",
+      bulgeAbout: "Sobre o pelotão principal",
+      bulgeInfo:
+        "Onde a maioria dos participantes provavelmente estará, com base nos horários de chegada do PBP {0}. A faixa escura é a metade central dos participantes, a clara 8 em cada 10, e a linha é o participante mediano. O percurso muda de uma edição para outra, então use como referência.",
       label: "Gráfico do tempo decorrido previsto em função da distância",
     },
     instructions:

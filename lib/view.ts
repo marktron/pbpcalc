@@ -1,6 +1,6 @@
 // Turns a Plan into what the table and the chart show. Pure functions, so the
 // display rules can be tested without rendering anything.
-import type { ChartData, ChartOptions } from "chart.js";
+import type { ChartData, ChartDataset, ChartOptions } from "chart.js";
 import type { AnnotationOptions } from "chartjs-plugin-annotation";
 import type { EventData, Wave } from "@/data/events/types";
 import {
@@ -10,6 +10,7 @@ import {
   formatKm,
   type Locale,
 } from "./format";
+import { fieldBand, type FieldBandPoint } from "./field";
 import type { Strings } from "./i18n";
 import { waveStart, type Plan, type PlanRow } from "./plan";
 
@@ -24,6 +25,10 @@ export const colors = {
   grayLight: "rgba(175,181,188,1)",
   grayMed: "rgba(95,108,123,1)",
   redText: "rgb(201, 35, 74)",
+  // The earlier edition's riders: grey, so they sit behind both lines.
+  fieldOuter: "rgba(95,108,123,0.13)",
+  fieldInner: "rgba(95,108,123,0.2)",
+  fieldMedian: "rgba(95,108,123,0.55)",
 };
 
 /** "≈ 458" for a placeholder distance, "590" for a published one. */
@@ -334,11 +339,91 @@ function limitLine(
   };
 }
 
+/**
+ * An earlier edition's riders, drawn behind the plan: a light band holding 8
+ * riders in 10, a darker one holding the middle half, and the middle rider
+ * as a thin line. Each band is one edge filled up to the next dataset.
+ */
+function fieldDatasets(
+  points: FieldBandPoint[],
+  label: string,
+  hidden: boolean,
+): ChartDataset<"scatter", ChartPoint[]>[] {
+  // Each dataset needs a label of its own: the chart tells datasets apart by
+  // label when the plan changes.
+  const edge = (
+    name: string,
+    pick: (p: FieldBandPoint) => number,
+    style: Partial<ChartDataset<"line", ChartPoint[]>>,
+  ) =>
+    ({
+      label: name ? `${label} · ${name}` : label,
+      hidden,
+      animation: false,
+      data: points.map(
+        (p): ChartPoint => ({ x: p.km, y: pick(p), rowIndex: -1, kind: "arrival" }),
+      ),
+      showLine: true,
+      borderWidth: 0,
+      borderColor: "transparent",
+      pointRadius: 0,
+      pointHoverRadius: 0,
+      pointHitRadius: 0,
+      ...style,
+    }) as ChartDataset<"scatter", ChartPoint[]>;
+  return [
+    edge("", (p) => p.p10, { fill: "+1", backgroundColor: colors.fieldOuter }),
+    edge("90", (p) => p.p90, {}),
+    edge("25", (p) => p.p25, { fill: "+1", backgroundColor: colors.fieldInner }),
+    edge("75", (p) => p.p75, {}),
+    edge("50", (p) => p.p50, { borderWidth: 1, borderColor: colors.fieldMedian }),
+  ];
+}
+
+/** What the chart draws, each of which the legend can show or hide. */
+export type SeriesId = "plan" | "limit" | "field";
+export type SeriesShown = Record<SeriesId, boolean>;
+
+/** On load: both lines, and the earlier riders only once asked for. */
+export const DEFAULT_SHOWN: SeriesShown = { plan: true, limit: true, field: false };
+
+export interface LegendEntry {
+  id: SeriesId;
+  label: string;
+  /** A longer explanation, shown on request, and the name of the icon that opens it. */
+  info?: string;
+  infoLabel?: string;
+}
+
+/** The chart's legend, which the page draws itself (components/ChartLegend.tsx). */
+export function chartLegend(plan: Plan, event: EventData, s: Strings): LegendEntry[] {
+  const field = fieldBand(event, plan.start);
+  return [
+    { id: "plan", label: s.chart.projectedTime },
+    { id: "limit", label: limitLine(plan, event, s).label },
+    ...(field
+      ? [
+          {
+            id: "field" as const,
+            label: s.chart.bulge,
+            info: fill(s.chart.bulgeInfo, { 0: field.year }),
+            infoLabel: s.chart.bulgeAbout,
+          },
+        ]
+      : []),
+  ];
+}
+
+/**
+ * `shown` says which series are drawn. A hidden one stays in the config, so
+ * showing it again only flips a flag.
+ */
 export function chartConfig(
   plan: Plan,
   event: EventData,
   s: Strings,
   locale: Locale,
+  shown: SeriesShown = DEFAULT_SHOWN,
 ): { data: ChartData<"scatter", ChartPoint[]>; options: ChartOptions<"scatter"> } {
   const total = event.totalDistanceKm;
   // The axis ends at the time limit. A plan that goes over leaves the top of
@@ -369,6 +454,7 @@ export function chartConfig(
 
   const text = (raw: unknown) => tooltipText(plan, raw as ChartPoint, s, locale);
   const limit = limitLine(plan, event, s);
+  const field = fieldBand(event, plan.start);
   const stopAt = new Map(plan.rows.map((r) => [r.stop.distanceKm, r.stop.name]));
   const stopTicks = (axis: { ticks: { value: number }[] }) => {
     axis.ticks = plan.rows.map((r) => ({ value: r.stop.distanceKm }));
@@ -379,6 +465,7 @@ export function chartConfig(
       datasets: [
         {
           label: s.chart.projectedTime,
+          hidden: !shown.plan,
           data: chartPoints(plan),
           showLine: true,
           borderColor: colors.blueMed,
@@ -388,6 +475,7 @@ export function chartConfig(
         },
         {
           label: limit.label,
+          hidden: !shown.limit,
           animation: false,
           data: limit.points,
           showLine: true,
@@ -395,11 +483,11 @@ export function chartConfig(
           borderDash: [6, 4],
           borderColor: colors.redText,
           backgroundColor: colors.redText,
-          // No points on the line; "line" is only for its legend swatch.
-          pointStyle: "line",
+          // No points on the line.
           pointRadius: 0,
           pointHoverRadius: 0,
         },
+        ...(field ? fieldDatasets(field.points, s.chart.bulge, !shown.field) : []),
       ],
     },
     options: {
@@ -457,27 +545,9 @@ export function chartConfig(
         },
       },
       plugins: {
-        legend: {
-          position: "bottom",
-          labels: {
-            padding: 28,
-            // Both series are lines, so both get a line swatch.
-            usePointStyle: true,
-            pointStyleWidth: 30,
-            generateLabels: (chart) =>
-              chart.data.datasets.map((dataset, i) => ({
-                text: dataset.label ?? "",
-                datasetIndex: i,
-                hidden: !chart.isDatasetVisible(i),
-                fontColor: colors.grayMed,
-                strokeStyle: String(dataset.borderColor),
-                fillStyle: String(dataset.borderColor),
-                lineWidth: i === 0 ? 3 : 1.5,
-                lineDash: i === 0 ? [] : [6, 4],
-                pointStyle: "line" as const,
-              })),
-          },
-        },
+        // The page draws the legend (components/ChartLegend.tsx): it needs
+        // real buttons and a note that opens.
+        legend: { display: false },
         annotation: { annotations },
         tooltip: {
           padding: 10,

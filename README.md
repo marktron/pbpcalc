@@ -1,6 +1,6 @@
 # pbpcalc
 
-Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night. Tick "Ride slower at night" to slow the legs at your general speed in the dark by what PBP 2023 riders lost: 11%, 12% and 10% on the second, third and fourth nights.
+Unofficial ride calculator for Paris-Brest-Paris, at [pbpcalc.com](https://pbpcalc.com). Pick a start wave, an average speed and a time at controls, then adjust each leg, and it shows when you reach every control, how much time you have in hand, and which parts fall at night. Turn on "Estimated bulge" under the chart to see where most riders are likely to be, from PBP 2023 arrival times, so you can tell whether your plan keeps you with the crowd, ahead of it or behind it. Tick "Ride slower at night" to slow the legs at your general speed in the dark by what PBP 2023 riders lost: 11%, 12% and 10% on the second, third and fourth nights.
 
 Next.js (App Router, static export), TypeScript, Chart.js. Hosted on Netlify.
 
@@ -28,6 +28,8 @@ Everything about an edition lives in one file, `data/events/2027.ts`. When ACP p
 
 The red "Provisional" banner and the ≈ marks disappear on their own once all stops are confirmed, every control has closing times and `wavesConfirmed` is true.
 
+**The estimated bulge on the chart.** Off until its legend entry is pressed. The grey bands are the 2023 field: `field` in `data/events/2023.ts` holds, for each timed control, when the 10th, 25th, 50th, 75th and 90th percentile rider arrived. They are percentiles of every starter's arrival times, with no rider's own times in the repository. 2027 borrows them through `fieldReference`, matched by fraction of the route and by day and time of start (`lib/field.ts`). Once an edition has been ridden, give it its own `field` and it is used in place of the reference.
+
 For a new edition, copy the file, point `currentEvent` in `data/events/index.ts` at it, and saved settings start fresh (the localStorage key includes the year). Then run `npm run og` and commit the images: the social preview cards carry the year and each language's page title.
 
 ## Adding a language
@@ -54,6 +56,7 @@ To remove a language, delete its file and its image.
 |---|---|
 | `data/events/` | Typed event data: stops, waves, sunrise and sunset. 2023 is kept as a test fixture. |
 | `lib/plan.ts` | The calculation. Pure functions, no React. All times are Europe/Paris. |
+| `lib/field.ts` | Where an earlier edition's riders were, seen from the rider's own start. |
 | `lib/view.ts` | Turns a plan into table rows, chart config and tooltip text. Also pure. |
 | `lib/state.ts` | Reducer and localStorage validation. |
 | `lib/i18n/locales/` | One file per language: its strings, name, menu icon and tags. See “Adding a language”. |

@@ -2,7 +2,7 @@
 
 import {
   Chart as ChartJS,
-  Legend,
+  Filler,
   LinearScale,
   LineElement,
   PointElement,
@@ -10,23 +10,26 @@ import {
   defaults,
 } from "chart.js";
 import annotationPlugin from "chartjs-plugin-annotation";
-import { useMemo, useSyncExternalStore } from "react";
+import { useMemo, useState, useSyncExternalStore } from "react";
 import { Scatter } from "react-chartjs-2";
 import { workSans } from "@/app/fonts";
 import type { EventData } from "@/data/events/types";
 import type { Locale } from "@/lib/format";
 import type { Strings } from "@/lib/i18n";
 import type { Plan } from "@/lib/plan";
-import { chartConfig, colors } from "@/lib/view";
+import { track } from "@/lib/analytics";
+import { chartConfig, chartLegend, colors, DEFAULT_SHOWN, type SeriesId } from "@/lib/view";
+import ChartLegend from "./ChartLegend";
 import styles from "./Chart.module.css";
 
 ChartJS.register(
   annotationPlugin,
+  // Fills the bands that show where an earlier edition's riders were.
+  Filler,
   LinearScale,
   PointElement,
   LineElement,
   Tooltip,
-  Legend,
 );
 defaults.font.size = 14;
 defaults.font.family = workSans.style.fontFamily;
@@ -40,16 +43,15 @@ const pageFont = () =>
 defaults.color = colors.grayMed;
 
 const REDUCED_MOTION = "(prefers-reduced-motion: reduce)";
-
-/** True when the system asks for less motion. */
-function usePrefersReducedMotion(): boolean {
+/** Whether a media query matches. False on the server and until hydration. */
+function useMediaQuery(media: string): boolean {
   return useSyncExternalStore(
     (onChange) => {
-      const query = window.matchMedia?.(REDUCED_MOTION);
+      const query = window.matchMedia?.(media);
       query?.addEventListener("change", onChange);
       return () => query?.removeEventListener("change", onChange);
     },
-    () => window.matchMedia?.(REDUCED_MOTION).matches ?? false,
+    () => window.matchMedia?.(media).matches ?? false,
     () => false,
   );
 }
@@ -62,29 +64,39 @@ interface Props {
 }
 
 export default function Chart({ plan, event, strings, locale }: Props) {
-  const reducedMotion = usePrefersReducedMotion();
+  // True when the system asks for less motion.
+  const reducedMotion = useMediaQuery(REDUCED_MOTION);
+  const [shown, setShown] = useState(DEFAULT_SHOWN);
+  const toggle = (id: SeriesId) => {
+    track("toggleChartSeries", { series: id, on: !shown[id] });
+    setShown({ ...shown, [id]: !shown[id] });
+  };
+  const legend = useMemo(() => chartLegend(plan, event, strings), [plan, event, strings]);
   const { data, options } = useMemo(() => {
-    const config = chartConfig(plan, event, strings, locale);
+    const config = chartConfig(plan, event, strings, locale, shown);
     // The line redraws in place, without easing, when motion is reduced.
     if (reducedMotion) config.options.animation = false;
     const family = pageFont();
     if (family) config.options.font = { ...config.options.font, family };
     return config;
-  }, [plan, event, strings, locale, reducedMotion]);
+  }, [plan, event, strings, locale, reducedMotion, shown]);
   return (
     <div className={styles.wrapper}>
-      {/*
-        The preference is only known after hydration. Keyed so the chart is
-        rebuilt when it changes: switching animation off on a chart that is
-        mid-animation leaves its line frozen at the baseline.
-      */}
-      <Scatter
-        key={reducedMotion ? "still" : "animated"}
-        data={data}
-        options={options}
-        role="img"
-        aria-label={strings.chart.label}
-      />
+      <div className={styles.plot}>
+        {/*
+          The preference is only known after hydration. Keyed so the chart is
+          rebuilt when it changes: switching animation off on a chart that is
+          mid-animation leaves its line frozen at the baseline.
+        */}
+        <Scatter
+          key={reducedMotion ? "still" : "animated"}
+          data={data}
+          options={options}
+          role="img"
+          aria-label={strings.chart.label}
+        />
+      </div>
+      <ChartLegend entries={legend} shown={shown} onToggle={toggle} closeLabel={strings.nav.close} />
     </div>
   );
 }

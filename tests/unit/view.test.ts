@@ -4,7 +4,9 @@ import { strings } from "@/lib/i18n";
 import { computePlan, type PlanSettings } from "@/lib/plan";
 import {
   chartConfig,
+  chartLegend,
   chartPoints,
+  DEFAULT_SHOWN,
   distanceLabel,
   tableRows,
   tooltipText,
@@ -355,14 +357,82 @@ describe("chart", () => {
     ]);
   });
 
-  it("gives both legend entries a line swatch", () => {
-    const { options, data } = chartConfig(plan, pbp2023, en, "en");
-    const chart = { data, isDatasetVisible: () => true };
-    const labels = (options.plugins!.legend!.labels as any).generateLabels(chart);
-    expect(labels.map((l: any) => [l.text, l.pointStyle, l.lineDash])).toEqual([
-      ["Projected Time", "line", []],
-      ["Control closing times", "line", [6, 4]],
+  it("lists the legend: both lines, then the estimated bulge with its note", () => {
+    expect(chartLegend(plan, pbp2023, en)).toEqual([
+      { id: "plan", label: "Projected Time" },
+      { id: "limit", label: "Control closing times" },
+      {
+        id: "field",
+        label: "Estimated bulge",
+        info: expect.stringMatching(/^Where most riders are likely to be, from PBP 2023 arrival times\./),
+        infoLabel: "About the estimated bulge",
+      },
     ]);
+    // An estimated limit line keeps its mark in the legend.
+    const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    expect(chartLegend(p27, pbp2027, en)[1]!.label).toBe("≈ Control closing times");
+    expect(chartLegend(p27, pbp2027, fr)[2]!.info).toContain("PBP 2023");
+  });
+
+  it("leaves the legend to the page", () => {
+    const { options } = chartConfig(plan, pbp2023, en, "en");
+    expect(options.plugins!.legend).toEqual({ display: false });
+  });
+
+  it("starts with both lines drawn and the bulge hidden", () => {
+    expect(DEFAULT_SHOWN).toEqual({ plan: true, limit: true, field: false });
+    const hidden = (shown?: typeof DEFAULT_SHOWN) =>
+      chartConfig(plan, pbp2023, en, "en", shown).data.datasets.map((d) => d.hidden);
+    expect(hidden()).toEqual([false, false, true, true, true, true, true]);
+    expect(hidden({ plan: true, limit: true, field: true })).toEqual(Array(7).fill(false));
+    expect(hidden({ plan: false, limit: true, field: false })[0]).toBe(true);
+    expect(hidden({ plan: true, limit: false, field: false })[1]).toBe(true);
+  });
+
+  it("draws the earlier riders behind the plan as two bands and a middle line", () => {
+    const { data } = chartConfig(plan, pbp2023, en, "en");
+    expect(data.datasets).toHaveLength(7);
+    // The plan and the limit line keep their places.
+    expect(data.datasets[0]!.label).toBe("Projected Time");
+    expect(data.datasets[1]!.label).toBe("Control closing times");
+    const field = data.datasets.slice(2) as any[];
+    expect(field.map((d) => d.fill)).toEqual(["+1", undefined, "+1", undefined, undefined]);
+    // Wave G left at 17:30; half the 2023 field was at Brest by Tuesday 08:50.
+    const brest = (d: any) => d.data.find((p: any) => p.x === 604.3).y;
+    expect(field.map(brest)).toEqual(
+      [43.54, 62.9, 49.83, 59.57, 56.84].map((h) => expect.closeTo(h - 17.5, 2)),
+    );
+    for (const d of field) {
+      expect(d.data).toHaveLength(pbp2023.field!.length);
+      expect(d.pointRadius).toBe(0);
+      expect(d.pointHitRadius).toBe(0);
+    }
+    // The chart tells datasets apart by label when the plan changes.
+    expect(new Set(data.datasets.map((d) => d.label)).size).toBe(7);
+    // Only the middle rider has a stroke.
+    expect(field.map((d) => d.borderWidth)).toEqual([0, 0, 0, 0, 1]);
+  });
+
+  it("uses the 2023 riders on the 2027 chart", () => {
+    const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    const { data } = chartConfig(p27, pbp2027, fr, "fr");
+    expect(data.datasets).toHaveLength(7);
+    expect(data.datasets[2]!.label).toBe("Gros du peloton (estimation)");
+    expect((data.datasets[6]!.data as any[]).at(-1)).toMatchObject({ x: 1220 });
+  });
+
+  it("draws no field, and lists none, when there is none to draw", () => {
+    const bare = { ...pbp2027, fieldReference: undefined };
+    const p27 = computePlan(bare, settings({ waveId: "sun-1745" }));
+    expect(chartConfig(p27, bare, en, "en").data.datasets).toHaveLength(2);
+    expect(chartLegend(p27, bare, en).map((e) => e.id)).toEqual(["plan", "limit"]);
+  });
+
+  it("keeps tooltips to the rider's own line", () => {
+    const { options } = chartConfig(plan, pbp2023, en, "en");
+    const filter = options.plugins!.tooltip!.filter as any;
+    expect(filter({ datasetIndex: 0 })).toBe(true);
+    for (let i = 1; i < 7; i++) expect(filter({ datasetIndex: i })).toBe(false);
   });
 });
 

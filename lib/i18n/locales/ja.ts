@@ -49,6 +49,10 @@ const ja: LocaleFile = {
       projectedFinishTime: "ゴール予定時刻",
       limitAverage: "{0}時間ペース",
       closingLine: "コントロールのクローズ時刻",
+      bulge: "集団の位置（推定）",
+      bulgeAbout: "集団の位置について",
+      bulgeInfo:
+        "PBP {0}の到着時刻をもとに、参加者の大半がいると見込まれる位置です。濃い帯は中央の半数、薄い帯は10人中8人、線は中央の参加者を示します。コースは大会ごとに変わるため、目安としてご覧ください。",
       label: "距離に対する予定経過時間のグラフ",
     },
     instructions:

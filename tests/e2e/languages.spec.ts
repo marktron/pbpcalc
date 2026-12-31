@@ -85,6 +85,24 @@ for (const slug of slugs) {
       await expect(page.getByTestId(/^row-/)).toHaveCount(17);
       expect(await overflowing(page), `${width}px`).toEqual([]);
 
+      // The notes behind the info icons: each opens inside the page, and
+      // closes from its own close button and from a press somewhere else.
+      const icons = page.locator("button[aria-expanded]");
+      expect(await icons.count()).toBe(2);
+      for (const icon of await icons.all()) {
+        const note = icon.locator("xpath=following-sibling::*[1]");
+        await icon.click();
+        await expect(note).toBeVisible();
+        expect(await overflowing(page), `${width}px, ${await icon.getAttribute("aria-label")}`).toEqual([]);
+        await note.getByRole("button").click();
+        await expect(note).toBeHidden();
+
+        await icon.click();
+        await expect(note).toBeVisible();
+        await page.locator("h1").click();
+        await expect(note).toBeHidden();
+      }
+
       // A plan that is late everywhere shows the longest warning text.
       const speed = page.locator("input").first();
       await speed.fill("12");

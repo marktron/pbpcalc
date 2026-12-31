@@ -51,6 +51,10 @@ const zhHant: LocaleFile = {
       projectedFinishTime: "預計完成時間",
       limitAverage: "{0} 小時均速",
       closingLine: "檢查點關閉時間",
+      bulge: "大部隊（估計）",
+      bulgeAbout: "關於大部隊",
+      bulgeInfo:
+        "根據 PBP {0} 的抵達時間，估計大多數參加者所在的位置。深色帶是中間一半的參加者，淺色帶是十人中的八人，線是居中的參加者。每屆路線都有變化，僅供參考。",
       label: "預計經過時間與距離的對照圖",
     },
     instructions:

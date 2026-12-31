@@ -54,6 +54,10 @@ const sh: LocaleFile = {
       projectedFinishTime: "Predviđeni dolazak na cilj",
       limitAverage: "Srednja brzina za {0} h",
       closingLine: "Zatvaranje kontrola",
+      bulge: "Glavnina (procena)",
+      bulgeAbout: "O glavnini",
+      bulgeInfo:
+        "Gde će verovatno biti većina učesnika, prema vremenima dolaska sa PBP {0}. Tamnija traka je srednja polovina učesnika, svetlija 8 od 10, a linija je srednji učesnik. Ruta se menja od izdanja do izdanja, pa ovo uzmi kao orijentir.",
       label: "Grafikon predviđenog trajanja vožnje u odnosu na udaljenost",
     },
     instructions:

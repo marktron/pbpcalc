@@ -62,5 +62,26 @@ export const pbp2023: EventData = {
     { id: "Y", letter: "Y", start: "2023-08-21T05:30", timeLimit: 84 },
     { id: "Z", letter: "Z", start: "2023-08-21T05:45", timeLimit: 84 },
     { id: "+", letter: "+", start: "2023-08-21T06:00", timeLimit: 84 },
+  ],  // Where the 2023 riders were, from the arrival time of every starter at
+  // each timed control (about 6,400 riders at the start, 5,100 at the
+  // finish; pbpresults.com). Percentiles only: no rider's own times are here.
+  // The untimed stops (Quédillac, St Nicolas-du-Pélem, Gouarec) are left out.
+  field: [
+    { distanceKm: 0, hours: [16.55, 17.57, 18.81, 20.29, 29.07] },
+    { distanceKm: 119, hours: [20.75, 22.71, 24.22, 25.73, 33.63] },
+    { distanceKm: 203, hours: [23.7, 25.97, 27.8, 29.69, 36.44] },
+    { distanceKm: 292.5, hours: [27.55, 30.59, 32.96, 35.32, 40.56] },
+    { distanceKm: 353.5, hours: [30.52, 33.98, 36.55, 39.42, 43.62] },
+    { distanceKm: 435.3, hours: [34.66, 38.55, 42.12, 45.44, 49.3] },
+    { distanceKm: 514.9, hours: [39.01, 43.82, 49.33, 53.79, 57.7] },
+    { distanceKm: 604.3, hours: [43.54, 49.83, 56.84, 59.57, 62.9] },
+    { distanceKm: 697.1, hours: [52.29, 59.26, 63.79, 66.68, 69.79] },
+    { distanceKm: 782.2, hours: [58.43, 64.24, 69.39, 73.08, 78.43] },
+    { distanceKm: 867.3, hours: [63.32, 69.28, 78.2, 81.6, 84.84] },
+    { distanceKm: 928.2, hours: [66.69, 73.39, 82.48, 85.64, 89.16] },
+    { distanceKm: 1017.7, hours: [71.93, 81.51, 88.46, 91.81, 95.08] },
+    { distanceKm: 1099, hours: [78.15, 86.0, 93.6, 97.76, 101.69] },
+    { distanceKm: 1176.9, hours: [82.72, 90.44, 99.69, 104.01, 106.53] },
+    { distanceKm: 1220, hours: [85.01, 92.96, 103.77, 107.04, 109.29] },
   ],
 };
