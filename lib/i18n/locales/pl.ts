@@ -54,7 +54,7 @@ const pl: LocaleFile = {
       bulge: "Główna grupa (szacunek)",
       bulgeAbout: "O głównej grupie",
       bulgeInfo:
-        "Gdzie prawdopodobnie będzie większość uczestników, na podstawie czasów przyjazdu z PBP {0}. Ciemniejszy pas to środkowa połowa uczestników, jaśniejszy to 8 na 10, a linia to środkowy uczestnik. Trasa zmienia się z edycji na edycję, więc traktuj to jako wskazówkę.",
+        "Gdzie prawdopodobnie będzie większość uczestników, na podstawie czasów przyjazdu z PBP {0}. Na każdym punkcie kontrolnym jaśniejszy pas to najkrótszy przedział czasu, w którym przyjechała połowa uczestników, a ciemniejszy to najkrótszy, w którym przyjechał co piąty. Trasa zmienia się z edycji na edycję, więc traktuj to jako wskazówkę.",
       label: "Wykres planowanego czasu od startu względem dystansu",
     },
     instructions:

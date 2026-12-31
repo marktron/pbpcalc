@@ -29,13 +29,15 @@ export interface Wave {
 }
 
 /**
- * When the riders of an edition reached one timed point: the 10th, 25th,
- * 50th, 75th and 90th percentile of their arrival, in hours after 00:00 on
- * the first start day (local time). Counts every rider stamped there.
+ * When one timed point was busiest in an edition: the shortest stretch of
+ * time in which half of the riders stamped there arrived, and the shortest
+ * in which a fifth of them did. Each is a start and an end, in hours after
+ * 00:00 on the first start day (local time).
  */
 export interface FieldPoint {
   distanceKm: number;
-  hours: [p10: number, p25: number, p50: number, p75: number, p90: number];
+  half: [from: number, to: number];
+  fifth: [from: number, to: number];
 }
 
 export interface EventData {

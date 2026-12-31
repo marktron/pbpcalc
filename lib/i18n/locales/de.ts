@@ -49,7 +49,7 @@ const de: LocaleFile = {
       bulge: "Hauptfeld (geschätzt)",
       bulgeAbout: "Mehr zum Hauptfeld",
       bulgeInfo:
-        "Wo die meisten Teilnehmer voraussichtlich sind, nach den Ankunftszeiten von PBP {0}. Das dunklere Band zeigt die mittlere Hälfte der Teilnehmer, das hellere 8 von 10, die Linie den mittleren Teilnehmer. Die Strecke ändert sich von Ausgabe zu Ausgabe, daher nur als Anhaltspunkt.",
+        "Wo die meisten Teilnehmer voraussichtlich sind, nach den Ankunftszeiten von PBP {0}. An jeder Kontrolle zeigt das hellere Band die kürzeste Zeitspanne, in der die Hälfte der Teilnehmer ankam, das dunklere die kürzeste, in der jeder Fünfte ankam. Die Strecke ändert sich von Ausgabe zu Ausgabe, daher nur als Anhaltspunkt.",
       label: "Diagramm der geplanten Gesamtzeit über die Distanz",
     },
     instructions:

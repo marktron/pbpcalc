@@ -28,7 +28,6 @@ export const colors = {
   // The earlier edition's riders: grey, so they sit behind both lines.
   fieldOuter: "rgba(95,108,123,0.13)",
   fieldInner: "rgba(95,108,123,0.2)",
-  fieldMedian: "rgba(95,108,123,0.55)",
 };
 
 /** "≈ 458" for a placeholder distance, "590" for a published one. */
@@ -340,9 +339,10 @@ function limitLine(
 }
 
 /**
- * An earlier edition's riders, drawn behind the plan: a light band holding 8
- * riders in 10, a darker one holding the middle half, and the middle rider
- * as a thin line. Each band is one edge filled up to the next dataset.
+ * Where an earlier edition's riders were thickest, drawn behind the plan: a
+ * light band for the busiest stretch that held half of them, and a darker
+ * one inside it for the busiest that held a fifth. Each band is one edge
+ * filled up to the next dataset.
  */
 function fieldDatasets(
   points: FieldBandPoint[],
@@ -372,11 +372,10 @@ function fieldDatasets(
       ...style,
     }) as ChartDataset<"scatter", ChartPoint[]>;
   return [
-    edge("", (p) => p.p10, { fill: "+1", backgroundColor: colors.fieldOuter }),
-    edge("90", (p) => p.p90, {}),
-    edge("25", (p) => p.p25, { fill: "+1", backgroundColor: colors.fieldInner }),
-    edge("75", (p) => p.p75, {}),
-    edge("50", (p) => p.p50, { borderWidth: 1, borderColor: colors.fieldMedian }),
+    edge("", (p) => p.half[0], { fill: "+1", backgroundColor: colors.fieldOuter }),
+    edge("2", (p) => p.half[1], {}),
+    edge("3", (p) => p.fifth[0], { fill: "+1", backgroundColor: colors.fieldInner }),
+    edge("4", (p) => p.fifth[1], {}),
   ];
 }
 

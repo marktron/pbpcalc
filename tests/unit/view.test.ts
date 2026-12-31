@@ -364,7 +364,9 @@ describe("chart", () => {
       {
         id: "field",
         label: "Estimated bulge",
-        info: expect.stringMatching(/^Where most riders are likely to be, from PBP 2023 arrival times\./),
+        info: expect.stringMatching(
+          /^Where most riders are likely to be, from PBP 2023 arrival times\. At each control, the lighter band is the shortest stretch of time in which half of the riders arrived/,
+        ),
         infoLabel: "About the estimated bulge",
       },
     ]);
@@ -383,42 +385,43 @@ describe("chart", () => {
     expect(DEFAULT_SHOWN).toEqual({ plan: true, limit: true, field: false });
     const hidden = (shown?: typeof DEFAULT_SHOWN) =>
       chartConfig(plan, pbp2023, en, "en", shown).data.datasets.map((d) => d.hidden);
-    expect(hidden()).toEqual([false, false, true, true, true, true, true]);
-    expect(hidden({ plan: true, limit: true, field: true })).toEqual(Array(7).fill(false));
+    expect(hidden()).toEqual([false, false, true, true, true, true]);
+    expect(hidden({ plan: true, limit: true, field: true })).toEqual(Array(6).fill(false));
     expect(hidden({ plan: false, limit: true, field: false })[0]).toBe(true);
     expect(hidden({ plan: true, limit: false, field: false })[1]).toBe(true);
   });
 
-  it("draws the earlier riders behind the plan as two bands and a middle line", () => {
+  it("draws the busiest stretches behind the plan as two bands, with no line", () => {
     const { data } = chartConfig(plan, pbp2023, en, "en");
-    expect(data.datasets).toHaveLength(7);
+    expect(data.datasets).toHaveLength(6);
     // The plan and the limit line keep their places.
     expect(data.datasets[0]!.label).toBe("Projected Time");
     expect(data.datasets[1]!.label).toBe("Control closing times");
     const field = data.datasets.slice(2) as any[];
-    expect(field.map((d) => d.fill)).toEqual(["+1", undefined, "+1", undefined, undefined]);
-    // Wave G left at 17:30; half the 2023 field was at Brest by Tuesday 08:50.
+    // Each band is its lower edge filled up to its upper edge.
+    expect(field.map((d) => d.fill)).toEqual(["+1", undefined, "+1", undefined]);
+    // Wave G left at 17:30; Brest was busiest on Tuesday morning.
     const brest = (d: any) => d.data.find((p: any) => p.x === 604.3).y;
     expect(field.map(brest)).toEqual(
-      [43.54, 62.9, 49.83, 59.57, 56.84].map((h) => expect.closeTo(h - 17.5, 2)),
+      [54.4, 61.34, 56.21, 58.21].map((h) => expect.closeTo(h - 17.5, 2)),
     );
     for (const d of field) {
       expect(d.data).toHaveLength(pbp2023.field!.length);
       expect(d.pointRadius).toBe(0);
       expect(d.pointHitRadius).toBe(0);
+      // Bands only: nothing is stroked.
+      expect(d.borderWidth).toBe(0);
     }
     // The chart tells datasets apart by label when the plan changes.
-    expect(new Set(data.datasets.map((d) => d.label)).size).toBe(7);
-    // Only the middle rider has a stroke.
-    expect(field.map((d) => d.borderWidth)).toEqual([0, 0, 0, 0, 1]);
+    expect(new Set(data.datasets.map((d) => d.label)).size).toBe(6);
   });
 
   it("uses the 2023 riders on the 2027 chart", () => {
     const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
     const { data } = chartConfig(p27, pbp2027, fr, "fr");
-    expect(data.datasets).toHaveLength(7);
+    expect(data.datasets).toHaveLength(6);
     expect(data.datasets[2]!.label).toBe("Gros du peloton (estimation)");
-    expect((data.datasets[6]!.data as any[]).at(-1)).toMatchObject({ x: 1220 });
+    expect((data.datasets[5]!.data as any[]).at(-1)).toMatchObject({ x: 1220 });
   });
 
   it("draws no field, and lists none, when there is none to draw", () => {

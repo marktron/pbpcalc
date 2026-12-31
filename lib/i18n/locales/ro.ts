@@ -52,7 +52,7 @@ const ro: LocaleFile = {
       bulge: "Grosul plutonului (estimare)",
       bulgeAbout: "Despre grosul plutonului",
       bulgeInfo:
-        "Unde se vor afla probabil cei mai mulți participanți, pe baza orelor de sosire de la PBP {0}. Banda închisă este jumătatea din mijloc a participanților, cea deschisă 8 din 10, iar linia este participantul din mijloc. Traseul se schimbă de la o ediție la alta, așa că ia-o ca pe un reper.",
+        "Unde se vor afla probabil cei mai mulți participanți, pe baza orelor de sosire de la PBP {0}. La fiecare punct de control, banda deschisă este cel mai scurt interval în care a sosit jumătate dintre participanți, iar cea închisă cel mai scurt în care a sosit 1 din 5. Traseul se schimbă de la o ediție la alta, așa că ia-o ca pe un reper.",
       label: "Grafic al timpului total estimat în funcție de distanță",
     },
     instructions:

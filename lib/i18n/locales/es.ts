@@ -50,7 +50,7 @@ const es: LocaleFile = {
       bulge: "Grueso del pelotón (estimación)",
       bulgeAbout: "Más sobre el grueso del pelotón",
       bulgeInfo:
-        "Dónde estará probablemente el grueso de los participantes, según las horas de llegada de la PBP {0}. La franja oscura es la mitad central de los participantes, la clara 8 de cada 10, y la línea es el participante mediano. El recorrido cambia de una edición a otra: tómalo como una guía.",
+        "Dónde estará probablemente el grueso de los participantes, según las horas de llegada de la PBP {0}. En cada control, la franja clara es el intervalo más corto en el que llegó la mitad de los participantes, y la oscura el más corto en el que llegó 1 de cada 5. El recorrido cambia de una edición a otra: tómalo como una guía.",
       label: "Gráfico del tiempo previsto según la distancia",
     },
     instructions:

@@ -57,7 +57,7 @@ const sh: LocaleFile = {
       bulge: "Glavnina (procena)",
       bulgeAbout: "O glavnini",
       bulgeInfo:
-        "Gde će verovatno biti većina učesnika, prema vremenima dolaska sa PBP {0}. Tamnija traka je srednja polovina učesnika, svetlija 8 od 10, a linija je srednji učesnik. Ruta se menja od izdanja do izdanja, pa ovo uzmi kao orijentir.",
+        "Gde će verovatno biti većina učesnika, prema vremenima dolaska sa PBP {0}. Na svakoj kontroli svetlija traka je najkraći period u kojem je stigla polovina učesnika, a tamnija najkraći u kojem je stigao svaki peti. Ruta se menja od izdanja do izdanja, pa ovo uzmi kao orijentir.",
       label: "Grafikon predviđenog trajanja vožnje u odnosu na udaljenost",
     },
     instructions:

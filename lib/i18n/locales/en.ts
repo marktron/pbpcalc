@@ -51,7 +51,7 @@ const en = {
       bulge: "Estimated bulge",
       bulgeAbout: "About the estimated bulge",
       bulgeInfo:
-        "Where most riders are likely to be, from PBP {0} arrival times. The darker band is the middle half of the riders, the lighter band is 8 riders in 10, and the line is the middle rider. The route changes between editions, so read it as a guide.",
+        "Where most riders are likely to be, from PBP {0} arrival times. At each control, the lighter band is the shortest stretch of time in which half of the riders arrived, and the darker band is the shortest in which 1 in 5 did. The route changes between editions, so read it as a guide.",
       label: "Chart of projected elapsed time against distance",
     },
     instructions:

@@ -52,7 +52,7 @@ const sv: LocaleFile = {
       bulge: "Huvudfältet (uppskattat)",
       bulgeAbout: "Om huvudfältet",
       bulgeInfo:
-        "Var de flesta cyklister troligen är, utifrån ankomsttiderna i PBP {0}. Det mörka bandet är den mittersta hälften av cyklisterna, det ljusa 8 av 10, och linjen är den mittersta cyklisten. Banan ändras mellan upplagorna, så se det som en fingervisning.",
+        "Var de flesta cyklister troligen är, utifrån ankomsttiderna i PBP {0}. Vid varje kontroll är det ljusa bandet den kortaste tidsperiod då hälften av cyklisterna kom fram, och det mörka den kortaste då var femte kom fram. Banan ändras mellan upplagorna, så se det som en fingervisning.",
       label: "Diagram över beräknad totaltid mot distans",
     },
     instructions:
