@@ -72,7 +72,7 @@ describe("Chart", () => {
   it("explains the bulge in a note behind an info icon, without switching it on", async () => {
     const user = userEvent.setup();
     show();
-    const note = screen.getByText(/^Where most riders are likely to be, from PBP 2023 arrival times\./);
+    const note = screen.getByText(/^When each control is likely to be busiest, from PBP 2023 arrival times\./);
     expect(note).not.toBeVisible();
     expect(screen.getByRole("button", { name: "Estimated bulge" })).toHaveAccessibleDescription(
       /shortest stretch of time in which half of the riders arrived/,

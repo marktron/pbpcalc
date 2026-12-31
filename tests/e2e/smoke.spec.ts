@@ -75,7 +75,7 @@ test("keeps the estimated bulge off until its legend entry is pressed", async ({
 
   // The note opens from the icon and does not switch the bulge off.
   await page.getByLabel("About the estimated bulge").click();
-  await expect(page.getByText(/^Where most riders are likely to be, from PBP 2023/)).toBeVisible();
+  await expect(page.getByText(/^When each control is likely to be busiest, from PBP 2023/)).toBeVisible();
   await expect(bulge).toHaveAttribute("aria-pressed", "true");
   await page.keyboard.press("Escape");
 

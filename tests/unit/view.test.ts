@@ -365,7 +365,7 @@ describe("chart", () => {
         id: "field",
         label: "Estimated bulge",
         info: expect.stringMatching(
-          /^Where most riders are likely to be, from PBP 2023 arrival times\. At each control, the lighter band is the shortest stretch of time in which half of the riders arrived/,
+          /^When each control is likely to be busiest, from PBP 2023 arrival times\. The lighter band is the shortest stretch of time in which half of the riders arrived/,
         ),
         infoLabel: "About the estimated bulge",
       },

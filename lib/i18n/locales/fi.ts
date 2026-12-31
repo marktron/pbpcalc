@@ -53,7 +53,7 @@ const fi: LocaleFile = {
       bulge: "Pääjoukko (arvio)",
       bulgeAbout: "Tietoa pääjoukosta",
       bulgeInfo:
-        "Missä useimmat ajajat todennäköisesti ovat, PBP {0}:n saapumisaikojen perusteella. Kullakin kontrollilla vaalea kaista on lyhin aikaväli, jonka aikana puolet ajajista saapui, ja tumma lyhin, jonka aikana joka viides saapui. Reitti muuttuu kerrasta toiseen, joten pidä tätä suuntaa-antavana.",
+        "Milloin kullakin kontrollilla on todennäköisesti eniten ruuhkaa, PBP {0}:n saapumisaikojen perusteella. Vaalea kaista on lyhin aikaväli, jonka aikana puolet ajajista saapui, ja tumma lyhin, jonka aikana joka viides saapui. Reitti muuttuu kerrasta toiseen, joten pidä tätä suuntaa-antavana.",
       label: "Kaavio arvioidusta matka-ajasta suhteessa matkaan",
     },
     instructions:
