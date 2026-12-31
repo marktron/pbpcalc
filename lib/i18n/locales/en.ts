@@ -48,7 +48,10 @@ const en = {
       projectedFinishTime: "Projected Finish Time",
       limitAverage: "{0} Hour Average",
       closingLine: "Control closing times",
-      fieldBand: "{0} riders (middle 50% and 80%)",
+      bulge: "Estimated bulge",
+      bulgeAbout: "About the estimated bulge",
+      bulgeInfo:
+        "Where most riders are likely to be, from PBP {0} arrival times. The darker band is the middle half of the riders, the lighter band is 8 riders in 10, and the line is the middle rider. The route changes between editions, so read it as a guide.",
       label: "Chart of projected elapsed time against distance",
     },
     instructions:

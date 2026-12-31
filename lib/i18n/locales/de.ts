@@ -46,7 +46,10 @@ const de: LocaleFile = {
       projectedFinishTime: "Geplante Zielzeit",
       limitAverage: "{0}-Stunden-Schnitt",
       closingLine: "Kontrollschluss",
-      fieldBand: "Teilnehmer {0} (mittlere 50 % und 80 %)",
+      bulge: "Hauptfeld (geschätzt)",
+      bulgeAbout: "Mehr zum Hauptfeld",
+      bulgeInfo:
+        "Wo die meisten Teilnehmer voraussichtlich sind, nach den Ankunftszeiten von PBP {0}. Das dunklere Band zeigt die mittlere Hälfte der Teilnehmer, das hellere 8 von 10, die Linie den mittleren Teilnehmer. Die Strecke ändert sich von Ausgabe zu Ausgabe, daher nur als Anhaltspunkt.",
       label: "Diagramm der geplanten Gesamtzeit über die Distanz",
     },
     instructions:

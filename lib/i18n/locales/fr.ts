@@ -46,7 +46,10 @@ const fr: LocaleFile = {
       projectedFinishTime: "Heure d'arrivée prévue",
       limitAverage: "Moyenne pour {0} h",
       closingLine: "Fermeture des contrôles",
-      fieldBand: "Participants {0} (50 % et 80 % centraux)",
+      bulge: "Gros du peloton (estimation)",
+      bulgeAbout: "À propos du gros du peloton",
+      bulgeInfo:
+        "Là où se trouvera sans doute le gros des participants, d'après les heures de passage du PBP {0}. La bande foncée contient la moitié centrale des participants, la bande claire 8 sur 10, et la ligne suit le participant médian. Le parcours change d'une édition à l'autre : c'est un repère, pas une prévision.",
       label: "Graphique du temps écoulé prévu en fonction de la distance",
     },
     instructions:

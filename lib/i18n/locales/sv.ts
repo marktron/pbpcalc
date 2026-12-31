@@ -49,7 +49,10 @@ const sv: LocaleFile = {
       projectedFinishTime: "Beräknad tid i mål",
       limitAverage: "{0}-timmarssnitt",
       closingLine: "Kontrollernas stängningstider",
-      fieldBand: "Cyklister {0} (mittersta 50 % och 80 %)",
+      bulge: "Huvudfältet (uppskattat)",
+      bulgeAbout: "Om huvudfältet",
+      bulgeInfo:
+        "Var de flesta cyklister troligen är, utifrån ankomsttiderna i PBP {0}. Det mörka bandet är den mittersta hälften av cyklisterna, det ljusa 8 av 10, och linjen är den mittersta cyklisten. Banan ändras mellan upplagorna, så se det som en fingervisning.",
       label: "Diagram över beräknad totaltid mot distans",
     },
     instructions:

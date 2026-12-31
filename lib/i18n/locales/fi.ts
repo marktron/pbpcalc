@@ -50,7 +50,10 @@ const fi: LocaleFile = {
       projectedFinishTime: "Arvioitu maaliaika",
       limitAverage: "{0} tunnin keskiarvo",
       closingLine: "Kontrollien sulkeutumisajat",
-      fieldBand: "Ajajat {0} (keskimmäiset 50 % ja 80 %)",
+      bulge: "Pääjoukko (arvio)",
+      bulgeAbout: "Tietoa pääjoukosta",
+      bulgeInfo:
+        "Missä useimmat ajajat todennäköisesti ovat, PBP {0}:n saapumisaikojen perusteella. Tumma kaista on ajajien keskimmäinen puolikas, vaalea 8 ajajaa 10:stä ja viiva keskimmäinen ajaja. Reitti muuttuu kerrasta toiseen, joten pidä tätä suuntaa-antavana.",
       label: "Kaavio arvioidusta matka-ajasta suhteessa matkaan",
     },
     instructions:

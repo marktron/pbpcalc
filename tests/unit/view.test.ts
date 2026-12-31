@@ -4,9 +4,10 @@ import { strings } from "@/lib/i18n";
 import { computePlan, type PlanSettings } from "@/lib/plan";
 import {
   chartConfig,
+  chartLegend,
   chartPoints,
+  DEFAULT_SHOWN,
   distanceLabel,
-  legendLines,
   tableRows,
   tooltipText,
   waveGroups,
@@ -356,39 +357,36 @@ describe("chart", () => {
     ]);
   });
 
-  it("gives both lines a line swatch and the field one block", () => {
-    const { options, data } = chartConfig(plan, pbp2023, en, "en");
-    const chart = { data, isDatasetVisible: () => true };
-    const labels = (options.plugins!.legend!.labels as any).generateLabels(chart);
-    expect(labels.map((l: any) => [l.text, l.pointStyle, l.lineDash])).toEqual([
-      ["Projected Time", "line", []],
-      ["Control closing times", "line", [6, 4]],
-      ["2023 riders (middle 50% and 80%)", "rect", undefined],
+  it("lists the legend: both lines, then the estimated bulge with its note", () => {
+    expect(chartLegend(plan, pbp2023, en)).toEqual([
+      { id: "plan", label: "Projected Time" },
+      { id: "limit", label: "Control closing times" },
+      {
+        id: "field",
+        label: "Estimated bulge",
+        info: expect.stringMatching(/^Where most riders are likely to be, from PBP 2023 arrival times\./),
+        infoLabel: "About the estimated bulge",
+      },
     ]);
+    // An estimated limit line keeps its mark in the legend.
+    const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
+    expect(chartLegend(p27, pbp2027, en)[1]!.label).toBe("≈ Control closing times");
+    expect(chartLegend(p27, pbp2027, fr)[2]!.info).toContain("PBP 2023");
   });
 
-  it("stacks the legend tighter on a phone, with the field's entry on two lines", () => {
-    const { options, data } = chartConfig(plan, pbp2023, en, "en", true);
-    const legend = options.plugins!.legend!.labels as any;
-    expect(legend.padding).toBe(12);
-    const labels = legend.generateLabels({ data, isDatasetVisible: () => true });
-    expect(labels.map((l: any) => l.text)).toEqual([
-      "Projected Time",
-      "Control closing times",
-      ["2023 riders", "(middle 50% and 80%)"],
-    ]);
-    const wide = chartConfig(plan, pbp2023, en, "en").options.plugins!.legend!.labels as any;
-    expect(wide.padding).toBe(28);
+  it("leaves the legend to the page", () => {
+    const { options } = chartConfig(plan, pbp2023, en, "en");
+    expect(options.plugins!.legend).toEqual({ display: false });
   });
 
-  it("can break the field's legend entry before its bracket in every language", () => {
-    for (const [locale, s] of Object.entries(strings)) {
-      const lines = legendLines(s.chart.fieldBand.replace("{0}", "2023"));
-      expect(lines, locale).toHaveLength(2);
-      expect(lines[0], locale).toContain("2023");
-      expect(lines[1], locale).toMatch(/^[(（].*50.*80.*[)）]$/);
-    }
-    expect(legendLines("No bracket")).toEqual(["No bracket"]);
+  it("starts with both lines drawn and the bulge hidden", () => {
+    expect(DEFAULT_SHOWN).toEqual({ plan: true, limit: true, field: false });
+    const hidden = (shown?: typeof DEFAULT_SHOWN) =>
+      chartConfig(plan, pbp2023, en, "en", shown).data.datasets.map((d) => d.hidden);
+    expect(hidden()).toEqual([false, false, true, true, true, true, true]);
+    expect(hidden({ plan: true, limit: true, field: true })).toEqual(Array(7).fill(false));
+    expect(hidden({ plan: false, limit: true, field: false })[0]).toBe(true);
+    expect(hidden({ plan: true, limit: false, field: false })[1]).toBe(true);
   });
 
   it("draws the earlier riders behind the plan as two bands and a middle line", () => {
@@ -415,21 +413,19 @@ describe("chart", () => {
     expect(field.map((d) => d.borderWidth)).toEqual([0, 0, 0, 0, 1]);
   });
 
-  it("uses the 2023 riders on the 2027 chart, named by their year", () => {
+  it("uses the 2023 riders on the 2027 chart", () => {
     const p27 = computePlan(pbp2027, settings({ waveId: "sun-1745" }));
     const { data } = chartConfig(p27, pbp2027, fr, "fr");
     expect(data.datasets).toHaveLength(7);
-    expect(data.datasets[2]!.label).toBe("Participants 2023 (50 % et 80 % centraux)");
+    expect(data.datasets[2]!.label).toBe("Gros du peloton (estimation)");
     expect((data.datasets[6]!.data as any[]).at(-1)).toMatchObject({ x: 1220 });
   });
 
-  it("draws no field when there is none to draw", () => {
+  it("draws no field, and lists none, when there is none to draw", () => {
     const bare = { ...pbp2027, fieldReference: undefined };
     const p27 = computePlan(bare, settings({ waveId: "sun-1745" }));
-    const { data, options } = chartConfig(p27, bare, en, "en");
-    expect(data.datasets).toHaveLength(2);
-    const chart = { data, isDatasetVisible: () => true };
-    expect((options.plugins!.legend!.labels as any).generateLabels(chart)).toHaveLength(2);
+    expect(chartConfig(p27, bare, en, "en").data.datasets).toHaveLength(2);
+    expect(chartLegend(p27, bare, en).map((e) => e.id)).toEqual(["plan", "limit"]);
   });
 
   it("keeps tooltips to the rider's own line", () => {
@@ -437,27 +433,6 @@ describe("chart", () => {
     const filter = options.plugins!.tooltip!.filter as any;
     expect(filter({ datasetIndex: 0 })).toBe(true);
     for (let i = 1; i < 7; i++) expect(filter({ datasetIndex: i })).toBe(false);
-  });
-
-  it("shows and hides the whole field from its one legend entry", () => {
-    const { options, data } = chartConfig(plan, pbp2023, en, "en");
-    const visible = data.datasets.map(() => true);
-    let updates = 0;
-    const chart = {
-      data,
-      isDatasetVisible: (i: number) => visible[i],
-      setDatasetVisibility: (i: number, on: boolean) => (visible[i] = on),
-      update: () => updates++,
-    };
-    const click = options.plugins!.legend!.onClick as any;
-    click({}, { datasetIndex: 2 }, { chart });
-    expect(visible).toEqual([true, true, false, false, false, false, false]);
-    click({}, { datasetIndex: 2 }, { chart });
-    expect(visible.every(Boolean)).toBe(true);
-    // The two lines still toggle on their own.
-    click({}, { datasetIndex: 1 }, { chart });
-    expect(visible).toEqual([true, false, true, true, true, true, true]);
-    expect(updates).toBe(3);
   });
 });
 

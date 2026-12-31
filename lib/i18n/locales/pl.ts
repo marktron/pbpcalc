@@ -51,7 +51,10 @@ const pl: LocaleFile = {
       projectedFinishTime: "Planowany czas ukończenia",
       limitAverage: "Średnia na {0} godz.",
       closingLine: "Godziny zamknięcia PK",
-      fieldBand: "Uczestnicy {0} (środkowe 50% i 80%)",
+      bulge: "Główna grupa (szacunek)",
+      bulgeAbout: "O głównej grupie",
+      bulgeInfo:
+        "Gdzie prawdopodobnie będzie większość uczestników, na podstawie czasów przyjazdu z PBP {0}. Ciemniejszy pas to środkowa połowa uczestników, jaśniejszy to 8 na 10, a linia to środkowy uczestnik. Trasa zmienia się z edycji na edycję, więc traktuj to jako wskazówkę.",
       label: "Wykres planowanego czasu od startu względem dystansu",
     },
     instructions:

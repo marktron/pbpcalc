@@ -50,7 +50,10 @@ const zhHans: LocaleFile = {
       projectedFinishTime: "预计完赛时间",
       limitAverage: "{0}小时均速",
       closingLine: "检查点关门时间",
-      fieldBand: "{0} 年参加者（中间 50% 和 80%）",
+      bulge: "大部队（估计）",
+      bulgeAbout: "关于大部队",
+      bulgeInfo:
+        "根据 PBP {0} 的到达时间，估计大多数参加者所在的位置。深色带是中间一半的参加者，浅色带是十人中的八人，线是居中的参加者。每届路线都有变化，仅供参考。",
       label: "预计用时与距离的关系图",
     },
     instructions:

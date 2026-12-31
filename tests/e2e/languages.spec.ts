@@ -85,6 +85,16 @@ for (const slug of slugs) {
       await expect(page.getByTestId(/^row-/)).toHaveCount(17);
       expect(await overflowing(page), `${width}px`).toEqual([]);
 
+      // The notes behind the info icons, each opened in turn.
+      const notes = page.locator("details:has(> p) > summary");
+      expect(await notes.count()).toBe(2);
+      for (const icon of await notes.all()) {
+        await icon.click();
+        await expect(icon.locator("xpath=following-sibling::p")).toBeVisible();
+        expect(await overflowing(page), `${width}px, ${await icon.getAttribute("aria-label")}`).toEqual([]);
+        await page.keyboard.press("Escape");
+      }
+
       // A plan that is late everywhere shows the longest warning text.
       const speed = page.locator("input").first();
       await speed.fill("12");

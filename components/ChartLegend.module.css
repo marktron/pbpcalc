@@ -1,0 +1,83 @@
+.legend {
+  list-style: none;
+  margin: 0;
+  padding: 4px 16px 18px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px 28px;
+  font-size: 14px;
+}
+.entry {
+  /* The note opens against the entry. */
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  /* At least 24px tall to tap. */
+  min-height: 28px;
+  padding: 2px 4px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  font: inherit;
+  color: var(--blue-dark);
+  cursor: pointer;
+  text-align: left;
+}
+.toggle:hover {
+  background-color: var(--gray-light-translucent);
+}
+/* A hidden series: lighter text (still 4.5:1 on white) and a faded swatch. */
+.toggle[aria-pressed="false"] {
+  color: rgb(108, 119, 132);
+}
+.toggle[aria-pressed="false"] .swatch {
+  opacity: 0.35;
+}
+.swatch {
+  flex: none;
+  width: 30px;
+}
+.plan {
+  height: 3px;
+  border-radius: 2px;
+  background-color: var(--blue-med);
+}
+.limit {
+  height: 0;
+  border-top: 2px dashed var(--red-text);
+}
+.field {
+  height: 14px;
+  border-radius: 2px;
+  background-color: rgba(95, 108, 123, 0.2);
+  /* The middle rider's line, through the band. */
+  background-image: linear-gradient(rgba(95, 108, 123, 0.55), rgba(95, 108, 123, 0.55));
+  background-size: 100% 1px;
+  background-position: center;
+  background-repeat: no-repeat;
+  box-shadow: 0 0 0 3px rgba(95, 108, 123, 0.13);
+}
+@media (max-width: 767px) {
+  .legend {
+    /* The note centres under the whole legend, not its own entry. */
+    position: relative;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+  }
+  .entry {
+    position: static;
+  }
+}
+@media print {
+  .toggle[aria-pressed="false"] {
+    display: none;
+  }
+}

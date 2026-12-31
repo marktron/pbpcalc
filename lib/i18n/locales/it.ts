@@ -46,7 +46,10 @@ const it: LocaleFile = {
       projectedFinishTime: "Tempo finale previsto",
       limitAverage: "Media delle {0} ore",
       closingLine: "Chiusura dei controlli",
-      fieldBand: "Partecipanti {0} (50% e 80% centrali)",
+      bulge: "Grosso del gruppo (stima)",
+      bulgeAbout: "Informazioni sul grosso del gruppo",
+      bulgeInfo:
+        "Dove si troverà probabilmente il grosso dei partecipanti, in base agli orari di arrivo della PBP {0}. La fascia scura è la metà centrale dei partecipanti, quella chiara 8 su 10, e la linea è il partecipante mediano. Il percorso cambia da un'edizione all'altra: prendila come un'indicazione.",
       label: "Grafico del tempo previsto in funzione della distanza",
     },
     instructions:

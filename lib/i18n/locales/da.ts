@@ -49,7 +49,10 @@ const da: LocaleFile = {
       projectedFinishTime: "Forventet sluttid",
       limitAverage: "{0}-timers snit",
       closingLine: "Kontrollernes lukketider",
-      fieldBand: "Ryttere {0} (midterste 50 % og 80 %)",
+      bulge: "Hovedfeltet (anslået)",
+      bulgeAbout: "Om hovedfeltet",
+      bulgeInfo:
+        "Hvor de fleste ryttere sandsynligvis er, ud fra ankomsttiderne i PBP {0}. Det mørke bånd er den midterste halvdel af rytterne, det lyse 8 ud af 10, og linjen er den midterste rytter. Ruten ændrer sig fra gang til gang, så brug det som en rettesnor.",
       label: "Diagram over forventet forløbet tid i forhold til distance",
     },
     instructions:

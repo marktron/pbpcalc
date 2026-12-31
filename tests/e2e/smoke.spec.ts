@@ -45,6 +45,53 @@ test("loads the English page with a plan and a drawn chart", async ({ page }) =>
   expect(painted).toBe(true);
 });
 
+test("keeps the estimated bulge off until its legend entry is pressed", async ({ page }) => {
+  await page.goto("/");
+  const canvas = page.locator("canvas");
+  await expect(canvas).toBeVisible();
+  // Pixels of the bulge: its grey, see-through. (The canvas has no background
+  // of its own, so a translucent fill reads back as its colour and its alpha.)
+  const greys = () =>
+    canvas.evaluate((c: HTMLCanvasElement) => {
+      const { data } = c.getContext("2d")!.getImageData(0, 0, c.width, c.height);
+      let count = 0;
+      for (let i = 0; i < data.length; i += 4) {
+        const near = (v: number, to: number) => Math.abs(v - to) < 14;
+        const alpha = data[i + 3]!;
+        if (alpha > 20 && alpha < 110 && near(data[i]!, 95) && near(data[i + 1]!, 108) && near(data[i + 2]!, 123)) {
+          count++;
+        }
+      }
+      return count;
+    });
+  const bulge = page.getByRole("button", { name: "Estimated bulge" });
+  await expect(page.getByRole("button", { name: "Projected Time" })).toHaveAttribute("aria-pressed", "true");
+  await expect(bulge).toHaveAttribute("aria-pressed", "false");
+  const before = await greys();
+
+  await bulge.click();
+  await expect(bulge).toHaveAttribute("aria-pressed", "true");
+  await expect.poll(greys).toBeGreaterThan(before + 2000);
+
+  // The note opens from the icon and does not switch the bulge off.
+  await page.getByLabel("About the estimated bulge").click();
+  await expect(page.getByText(/^Where most riders are likely to be, from PBP 2023/)).toBeVisible();
+  await expect(bulge).toHaveAttribute("aria-pressed", "true");
+  await page.keyboard.press("Escape");
+
+  await bulge.click();
+  await expect(bulge).toHaveAttribute("aria-pressed", "false");
+  await expect.poll(greys).toBeLessThan(before + 200);
+
+  // Off again after a reload.
+  await bulge.click();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Estimated bulge" })).toHaveAttribute(
+    "aria-pressed",
+    "false",
+  );
+});
+
 test("shows Paris time to a visitor in another timezone", async ({ page }) => {
   await page.goto("/");
   await expect(row(page, "start")).toContainText("Sun 17:45");
@@ -115,7 +162,7 @@ for (const [path, lang, title, day, stopLabel] of [
       `https://pbpcalc.com${path}`,
     );
     // The menu lists every language and marks the current one.
-    await page.locator("summary").click();
+    await page.locator("nav summary").click();
     await expect(page.locator("nav details a")).toHaveCount(LANGUAGES);
     // Flags are SVG, not emoji, so they also show on Windows.
     await expect(page.locator("nav details a svg[data-flag]")).toHaveCount(LANGUAGES);
@@ -190,6 +237,12 @@ test("has no accessibility violations axe can detect", async ({ page }) => {
   };
   await page.goto("/");
   expect(await scan()).toEqual([]);
+
+  // The legend with the bulge on and its note open.
+  await page.getByRole("button", { name: "Estimated bulge" }).click();
+  await page.getByLabel("About the estimated bulge").click();
+  expect(await scan()).toEqual([]);
+  await page.keyboard.press("Escape");
 
   // A plan that is late everywhere shows every warning style.
   await page.getByLabel("Speed (km/h)").fill("12");
