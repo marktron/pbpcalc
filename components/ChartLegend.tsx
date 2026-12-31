@@ -8,13 +8,15 @@ interface Props {
   entries: LegendEntry[];
   shown: SeriesShown;
   onToggle: (id: SeriesId) => void;
+  /** Names the close button of an entry's note. */
+  closeLabel: string;
 }
 
 /**
  * The chart's legend. Each entry is a button that shows or hides its series;
  * a hidden one is drawn lighter. An entry with more to say gets an info icon.
  */
-export default function ChartLegend({ entries, shown, onToggle }: Props) {
+export default function ChartLegend({ entries, shown, onToggle, closeLabel }: Props) {
   return (
     <ul className={styles.legend}>
       {entries.map(({ id, label, info, infoLabel }) => (
@@ -30,7 +32,12 @@ export default function ChartLegend({ entries, shown, onToggle }: Props) {
             {label}
           </button>
           {info && (
-            <InfoNote label={infoLabel ?? label} id={`legend-note-${id}`} align="end">
+            <InfoNote
+              label={infoLabel ?? label}
+              closeLabel={closeLabel}
+              id={`legend-note-${id}`}
+              align="end"
+            >
               {info}
             </InfoNote>
           )}

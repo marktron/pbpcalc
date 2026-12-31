@@ -1,25 +1,34 @@
-.info summary {
-  list-style: none;
+.info {
+  display: inline-flex;
+}
+.icon,
+.close {
   display: flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   /* A 24px target around a 16px icon. */
   width: 24px;
   height: 24px;
+  margin: 0;
+  padding: 0;
+  border: 0;
   border-radius: 50%;
+  background: none;
   color: var(--gray-med);
   cursor: pointer;
+  /* They show their own pressed state. */
+  -webkit-tap-highlight-color: transparent;
 }
-.info summary::-webkit-details-marker {
-  display: none;
-}
-.info summary :global(.icon) {
+.icon :global(.icon),
+.close :global(.icon) {
   width: 16px;
   height: 16px;
   margin: 0;
 }
-.info summary:hover,
-.info[open] summary {
+.icon:hover,
+.icon[aria-expanded="true"],
+.close:hover {
   color: var(--blue-med);
   background-color: var(--blue-light-translucent);
 }
@@ -28,10 +37,14 @@
   left: 0;
   top: calc(100% + 6px);
   z-index: 10;
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   width: max-content;
-  max-width: min(320px, calc(100vw - 70px));
+  max-width: min(340px, calc(100vw - 70px));
   margin: 0;
-  padding: 10px 12px;
+  /* Less on the right and top, where the close button brings its own room. */
+  padding: 10px 6px 10px 12px;
   background-color: #fff;
   border: solid 1px var(--gray-light);
   border-radius: 8px;
@@ -41,6 +54,10 @@
   line-height: 1.45;
   text-align: left;
   color: var(--black);
+  cursor: pointer;
+}
+.close {
+  margin-top: -3px;
 }
 .end {
   left: auto;
@@ -56,7 +73,7 @@
 }
 /* A closed note takes no room: left laid out, it would reach past the edge
    of a narrow page. */
-.info:not([open]) .note {
+.note[hidden] {
   display: none;
 }
 @media print {

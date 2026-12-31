@@ -91,7 +91,7 @@ describe("Chart", () => {
   it("gives only the bulge an info icon", () => {
     show();
     expect(screen.getAllByRole("listitem")).toHaveLength(3);
-    expect(document.querySelectorAll("details")).toHaveLength(1);
+    expect(document.querySelectorAll("button[aria-expanded]")).toHaveLength(1);
   });
 
   it("is worded in the page's language", () => {

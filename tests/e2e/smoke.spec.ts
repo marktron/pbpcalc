@@ -64,8 +64,8 @@ test("keeps the estimated bulge off until its legend entry is pressed", async ({
       }
       return count;
     });
-  const bulge = page.getByRole("button", { name: "Estimated bulge" });
-  await expect(page.getByRole("button", { name: "Projected Time" })).toHaveAttribute("aria-pressed", "true");
+  const bulge = page.getByRole("button", { name: "Estimated bulge", exact: true });
+  await expect(page.getByRole("button", { name: "Projected Time", exact: true })).toHaveAttribute("aria-pressed", "true");
   await expect(bulge).toHaveAttribute("aria-pressed", "false");
   const before = await greys();
 
@@ -86,7 +86,7 @@ test("keeps the estimated bulge off until its legend entry is pressed", async ({
   // Off again after a reload.
   await bulge.click();
   await page.reload();
-  await expect(page.getByRole("button", { name: "Estimated bulge" })).toHaveAttribute(
+  await expect(page.getByRole("button", { name: "Estimated bulge", exact: true })).toHaveAttribute(
     "aria-pressed",
     "false",
   );
@@ -175,7 +175,7 @@ test("opens and closes the about dialog, keeping keyboard focus where it belongs
   page,
 }) => {
   await page.goto("/");
-  const about = page.getByRole("button", { name: "About" });
+  const about = page.getByRole("button", { name: "About", exact: true });
   await about.click();
   const dialog = page.getByRole("dialog", { name: "About this site" });
   await expect(dialog).toBeVisible();
@@ -239,7 +239,7 @@ test("has no accessibility violations axe can detect", async ({ page }) => {
   expect(await scan()).toEqual([]);
 
   // The legend with the bulge on and its note open.
-  await page.getByRole("button", { name: "Estimated bulge" }).click();
+  await page.getByRole("button", { name: "Estimated bulge", exact: true }).click();
   await page.getByLabel("About the estimated bulge").click();
   expect(await scan()).toEqual([]);
   await page.keyboard.press("Escape");
@@ -253,7 +253,7 @@ test("has no accessibility violations axe can detect", async ({ page }) => {
   await page.getByLabel("Language: English").click();
   expect(await scan()).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "About" }).click();
+  await page.getByRole("button", { name: "About", exact: true }).click();
   expect(await scan()).toEqual([]);
 });
 
@@ -261,7 +261,7 @@ test("turns off CSS transitions when the system asks for reduced motion", async 
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const transition = await page
-    .getByRole("button", { name: "About" })
+    .getByRole("button", { name: "About", exact: true })
     .evaluate((el) => getComputedStyle(el).transitionDuration);
   expect(transition).toBe("0s");
 });

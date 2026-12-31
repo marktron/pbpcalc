@@ -96,7 +96,7 @@ export default function Chart({ plan, event, strings, locale }: Props) {
           aria-label={strings.chart.label}
         />
       </div>
-      <ChartLegend entries={legend} shown={shown} onToggle={toggle} />
+      <ChartLegend entries={legend} shown={shown} onToggle={toggle} closeLabel={strings.nav.close} />
     </div>
   );
 }

@@ -91,7 +91,11 @@ export default function GeneralControls({
             />
             {s.settings.nightSlowdown}
           </label>
-          <InfoNote label={s.settings.nightSlowdownAbout} id="nightSlowdownHint">
+          <InfoNote
+            label={s.settings.nightSlowdownAbout}
+            closeLabel={s.nav.close}
+            id="nightSlowdownHint"
+          >
             {nightHint}
           </InfoNote>
         </span>
